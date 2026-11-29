@@ -164,7 +164,7 @@ export function ProductPreview() {
   return (
     <figure className="shot walkthrough" ref={preview} data-playing={playing}>
       <figcaption className="shot-caption">
-        <span>{t.hero.cap}</span>
+        <span>{t.workspace.title}</span>
         <span className="walkthrough-toolbar" role="group" aria-label={demo.controls}>
           <button type="button" onClick={() => setPlaybackPreference(!wantsPlayback)}>
             <Icon name={wantsPlayback ? "pause" : "play"} />
@@ -288,7 +288,7 @@ export function ProductPreview() {
           </div>
         )}
       </div>
-      <p className="walkthrough-note">{demo.note}</p>
+      <div className="walkthrough-note"><p>{t.workspace.lead}</p><span>{demo.note}</span></div>
     </figure>
   );
 }

@@ -10,17 +10,10 @@ export interface Dict {
   theme: { system: string; light: string; dark: string };
   hero: {
     category: string;
-    /** The two lines of the headline. */
-    title: readonly [string, string];
+    title: string;
     lead: string;
     github: string;
     deploy: string;
-    cap: string;
-    demo: {
-      caption: string;
-      prompt: readonly (string | { kind: "file" | "connector"; name: string })[];
-      references: string;
-    };
   };
   workspace: {
     title: string;
@@ -60,6 +53,13 @@ export interface Dict {
         rows: readonly [string, string, string, string];
       };
     };
+  };
+  workflows: {
+    title: string;
+    lead: string;
+    finance: { title: string; desc: string; output: string };
+    operations: { title: string; desc: string; output: string };
+    engineering: { title: string; desc: string };
   };
   map: {
     trace: { label: string; all: string; access: string; systems: string; execution: string };

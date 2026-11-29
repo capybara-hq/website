@@ -1,23 +1,17 @@
 import type { Dict } from "./types";
 
 export const en: Dict = {
-  nav: { map: "Architecture", features: "Features", workspace: "Demo", plugins: "Plugins", deploy: "Deploy", docs: "Docs", contact: "Community" },
+  nav: { map: "Architecture", features: "Use cases", workspace: "Demo", plugins: "Plugins", deploy: "Deploy", docs: "Docs", contact: "Community" },
   theme: { system: "System", light: "Light", dark: "Dark" },
   hero: {
     category: "Open-source enterprise AI agent platform",
-    title: ["Agents your teams build", "Rules you control"],
-    lead: "Build agents with your company’s tools, models, and skills. Share them with your team, set which actions require approval, and see what ran.",
+    title: "AI agents for everyday work",
+    lead: "Bring your teams, files, and business tools into one workspace. Let agents prepare the work and keep people in charge of what gets sent or changed.",
     github: "View on GitHub",
     deploy: "Try with Docker",
-    cap: "Capybara workspace · interactive demo",
-    demo: {
-      caption: "Conversation draft",
-      prompt: ["Send ", { kind: "file", name: "Financial report.xlsx" }, " to Stella on ", { kind: "connector", name: "Slack" }, "."],
-      references: "Reference files and connectors",
-    },
   },
   workspace: {
-    title: "From source data to Slack",
+    title: "Finance workspace · From ledgers to Slack",
     lead: "A finance agent turns three monthly ledgers into a workbook. Preview it in the conversation, then approve sending it to Stella on Slack.",
     walkthrough: {
       controls: "Demo playback",
@@ -53,6 +47,24 @@ export const en: Dict = {
         headers: ["Month", "Revenue", "Expenses", "Net income"],
         rows: ["April", "May", "June", "Total"],
       },
+    },
+  },
+  workflows: {
+    title: "From everyday tasks to work you can share",
+    lead: "Give an agent the context it needs, review its work together, and hand off the result.",
+    finance: {
+      title: "Finance",
+      desc: "Turn monthly ledgers into a report. Open the spreadsheet in the conversation, review the totals, and approve the Slack handoff.",
+      output: "Quarterly financial report",
+    },
+    operations: {
+      title: "Operations",
+      desc: "Schedule an agent to pull together project updates and open decisions. Review the briefing before the weekly team meeting.",
+      output: "Weekly operations briefing",
+    },
+    engineering: {
+      title: "Engineering",
+      desc: "Hand a GitHub issue to an agent and review the proposed code change with your team.",
     },
   },
   map: {

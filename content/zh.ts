@@ -1,23 +1,17 @@
 import type { Dict } from "./types";
 
 export const zh: Dict = {
-  nav: { map: "架构", features: "特性", workspace: "演示", plugins: "插件", deploy: "部署", docs: "文档", contact: "社区" },
+  nav: { map: "架构", features: "使用场景", workspace: "演示", plugins: "插件", deploy: "部署", docs: "文档", contact: "社区" },
   theme: { system: "跟随系统", light: "浅色", dark: "深色" },
   hero: {
     category: "开源企业智能体平台",
-    title: ["团队共建智能体", "规则由你掌控"],
-    lead: "用企业自己的工具、模型和技能搭建智能体。团队可以共享智能体、设置哪些操作需要审批，并查看每次运行的记录。",
+    title: "让智能体参与团队日常工作",
+    lead: "把团队、文件和业务工具放在同一个工作区。智能体准备材料，关键的发送和修改由人确认。",
     github: "查看 GitHub",
     deploy: "用 Docker 试用",
-    cap: "Capybara 工作区 · 交互演示",
-    demo: {
-      caption: "对话草稿",
-      prompt: ["把 ", { kind: "file", name: "财务报告.xlsx" }, " 通过 ", { kind: "connector", name: "Slack" }, " 发给 Stella。"],
-      references: "引用文件和组织连接器",
-    },
   },
   workspace: {
-    title: "从月度账目到 Slack",
+    title: "财务工作区 · 从月度账目到 Slack",
     lead: "财务智能体把三个月的账目汇总成报表。你可以在对话中预览，确认后再通过 Slack 发给 Stella。",
     walkthrough: {
       controls: "演示播放控制",
@@ -53,6 +47,24 @@ export const zh: Dict = {
         headers: ["月份", "收入", "支出", "净收入"],
         rows: ["四月", "五月", "六月", "合计"],
       },
+    },
+  },
+  workflows: {
+    title: "把日常任务变成团队交付",
+    lead: "给智能体所需的资料，和同事一起审阅，再把结果交给下一位。",
+    finance: {
+      title: "财务",
+      desc: "把月度账目整理成报表，在对话里打开表格、核对合计，确认后通过 Slack 交付。",
+      output: "季度财务报告",
+    },
+    operations: {
+      title: "运营",
+      desc: "让智能体定时整理项目进展和待决事项，在团队周会前审阅简报。",
+      output: "运营周报",
+    },
+    engineering: {
+      title: "工程",
+      desc: "把一个 GitHub Issue 交给智能体，再和同事一起审查它提出的代码改动。",
     },
   },
   map: {
