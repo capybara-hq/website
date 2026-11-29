@@ -10,7 +10,7 @@ export default function Home() {
     <SiteProvider>
       <IconSprite />
       <Header />
-      <main className="wrap">
+      <main className="wrap hero-wrap">
         <Hero />
       </main>
       <Overview />

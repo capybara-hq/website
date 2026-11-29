@@ -1,4 +1,4 @@
-// Pixel art from Capybara's design package (logo §3, working line, 5x7 wordmark face).
+// Pixel art from Capybara's design package (logo §3 and 5x7 wordmark face).
 
 /** The capybara logo: 14x10 cells, `X` filled, `O` the eye (left empty). */
 export const LOGO: readonly string[] = [
@@ -13,13 +13,6 @@ export const LOGO: readonly string[] = [
   "..XX..X..XX...",
   "..XX..X..XX...",
 ];
-
-/** The walking capybara (design package working-line.tsx): body rows 0-7 and two leg frames. */
-export const WALKER = {
-  body: LOGO.slice(0, 8),
-  legsA: LOGO.slice(8),
-  legsB: ["...XX.X.XX....", "...XX.X.XX...."],
-} as const;
 
 /** A 5x7 pixel face, only the letters of the wordmark. */
 export const FONT: Record<string, readonly string[]> = {

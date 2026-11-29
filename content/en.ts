@@ -4,11 +4,20 @@ export const en: Dict = {
   nav: { map: "Overview", features: "Features", plugins: "Plugins", deploy: "Deploy", docs: "Docs", contact: "Work with us" },
   theme: { system: "System", light: "Light", dark: "Dark" },
   hero: {
-    title: ["Enterprise AI agents", "your teams build together"],
-    lead: "Capybara is open source and runs on your infrastructure. Employees build agents with company tools, share what works as skills and templates, and operate under approval policies with an audit trail.",
+    category: "Open-source enterprise AI agent platform",
+    title: ["Your teams build the agents.", "You set the rules."],
+    lead: "Connect company systems, share what works, and run agents with approvals and audit trails on your own infrastructure.",
     star: "Star on GitHub",
     deploy: "Try with Docker",
-    cap: "/chat/9f3a · sample data",
+    cap: "Capybara workspace · sample data",
+    releases: "Releases",
+    demo: {
+      caption: "Example workflow",
+      task: "Reconcile the September ledger",
+      checked: "Statement checked against the ledger",
+      approval: "Awaiting approval",
+      action: "Post two reconciliation entries to the ledger",
+    },
   },
   map: {
     title: "Where it sits in your company",

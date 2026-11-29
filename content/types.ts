@@ -7,12 +7,15 @@ export interface Dict {
   nav: { map: string; features: string; plugins: string; deploy: string; docs: string; contact: string };
   theme: { system: string; light: string; dark: string };
   hero: {
+    category: string;
     /** The two lines of the headline. */
     title: readonly [string, string];
     lead: string;
     star: string;
     deploy: string;
     cap: string;
+    releases: string;
+    demo: { caption: string; task: string; checked: string; approval: string; action: string };
   };
   map: {
     title: string;

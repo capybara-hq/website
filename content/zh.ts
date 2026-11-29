@@ -4,11 +4,20 @@ export const zh: Dict = {
   nav: { map: "全景", features: "特性", plugins: "插件", deploy: "部署", docs: "文档", contact: "合作" },
   theme: { system: "跟随系统", light: "浅色", dark: "深色" },
   hero: {
-    title: ["让团队一起建设", "企业智能体平台"],
-    lead: "Capybara 开源、可自托管。员工用公司的模型和工具搭建智能体，把跑通的流程沉淀为技能和模板；管理员配置审批规则，并通过记录审计。",
+    category: "开源企业智能体平台",
+    title: ["团队搭建智能体，", "你来制定规则。"],
+    lead: "接入公司的系统，让团队自由创建和分享智能体。审批、审计和运行环境都由你掌控。",
     star: "在 GitHub 上 Star",
     deploy: "用 Docker 试用",
-    cap: "/chat/9f3a · 示例数据",
+    cap: "Capybara 工作区 · 示例数据",
+    releases: "发布版本",
+    demo: {
+      caption: "流程示例",
+      task: "核对九月账目",
+      checked: "已将对账单与账簿核对",
+      approval: "等待审批",
+      action: "将两笔对账分录写入账簿",
+    },
   },
   map: {
     title: "它在公司里的位置",

@@ -1,72 +1,72 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { WALKER, cells } from "@/lib/bitmaps";
+import { useEffect, useState } from "react";
 import { Icon } from "./icons";
+import { LogoMark } from "./pixel";
 import { ProductPreview } from "./ProductPreview";
 import { useSite } from "./site";
 
+const RELEASES = "https://github.com/capybara-hq/core/releases";
 const RELEASES_API = "https://api.github.com/repos/capybara-hq/core/releases?per_page=1";
 
-/** The latest core release tag, fetched in the browser; "GitHub" until (or unless) it arrives. */
-function useLatestRelease(): string {
-  const [tag, setTag] = useState("GitHub");
+function useLatestRelease(): string | undefined {
+  const [tag, setTag] = useState<string>();
   useEffect(() => {
-    let live = true;
-    fetch(RELEASES_API)
-      .then((r) => (r.ok ? r.json() : []))
-      .then((list: Array<{ tag_name?: string }>) => {
-        if (live && list[0]?.tag_name) setTag(list[0].tag_name);
+    const controller = new AbortController();
+    fetch(RELEASES_API, { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : []))
+      .then((releases: Array<{ tag_name?: string }>) => {
+        if (!controller.signal.aborted) setTag(releases[0]?.tag_name);
       })
       .catch(() => {});
-    return () => {
-      live = false;
-    };
+    return () => controller.abort();
   }, []);
   return tag;
 }
 
-/** The working-line capybara walking along the top edge of the stage and back. */
-function Walker() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const fit = () => el.style.setProperty("--walk", `${(el.parentElement?.clientWidth ?? 0) - 42 - 48}px`);
-    fit();
-    addEventListener("resize", fit);
-    return () => removeEventListener("resize", fit);
-  }, []);
+function ApprovalPreview() {
+  const { t } = useSite();
+  const { demo } = t.hero;
+
   return (
-    <div className="walker" aria-hidden="true" ref={ref}>
-      <svg className="px" width="42" height="30" viewBox="0 0 14 10">
-        <path fill="currentColor" d={cells(WALKER.body)} />
-        <path fill="currentColor" data-frame="1" d={cells(WALKER.legsA, 8)} />
-        <path fill="currentColor" data-frame="2" d={cells(WALKER.legsB, 8)} />
-      </svg>
-    </div>
+    <figure className="approval-preview">
+      <div className="approval-art" aria-hidden="true">
+        <LogoMark className="px approval-mark" width={280} height={200} />
+      </div>
+      <figcaption className="approval-panel">
+        <span className="approval-caption">{demo.caption}</span>
+        <p className="approval-task">{demo.task}</p>
+        <ol className="approval-events">
+          <li>
+            <span className="approval-event-icon" aria-hidden="true"><Icon name="check" /></span>
+            <span>{demo.checked}</span>
+          </li>
+          <li>
+            <span className="approval-event-icon" aria-hidden="true"><Icon name="shield" /></span>
+            <div>
+              <strong>{demo.approval}</strong>
+              <p>{demo.action}</p>
+            </div>
+          </li>
+        </ol>
+      </figcaption>
+    </figure>
   );
 }
 
 export function Hero() {
   const { t } = useSite();
   const release = useLatestRelease();
+
   return (
     <div className="hero">
-      <a className="note" href="https://github.com/capybara-hq/core/releases">
-        <span className="sq" />
-        <span>{release}</span>
-      </a>
       <div className="hero-top">
-        <h1>
-          <span>
-            {t.hero.title[0]}
-            <br />
-            {t.hero.title[1]}
-          </span>
-          <span className="caret" aria-hidden="true" />
-        </h1>
-        <div className="hero-side">
+        <div className="hero-copy">
+          <p className="hero-category">{t.hero.category}</p>
+          <h1>
+            <span>{t.hero.title[0]}</span>
+            <span>{t.hero.title[1]}</span>
+          </h1>
           <p className="lead">{t.hero.lead}</p>
           <div className="ctas">
             <a className="btn primary" href="https://github.com/capybara-hq/core">
@@ -79,18 +79,15 @@ export function Hero() {
             </a>
           </div>
         </div>
+        <ApprovalPreview />
       </div>
-      <div className="stage">
-        <span className="corner tl" />
-        <span className="corner tr" />
-        <span className="corner bl" />
-        <span className="corner br" />
-        <span className="stage-cap">{t.hero.cap}</span>
-        <Walker />
-        <figure className="shot">
-          <ProductPreview />
-        </figure>
-      </div>
+      <figure className="shot">
+        <figcaption className="shot-caption">
+          <span>{t.hero.cap}</span>
+          <a href={RELEASES}>{release ?? t.hero.releases}</a>
+        </figcaption>
+        <ProductPreview />
+      </figure>
     </div>
   );
 }
