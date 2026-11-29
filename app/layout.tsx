@@ -4,12 +4,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.capybarahq.com"),
-  title: "Capybara · 一个企业所有人一起养大的智能体平台",
-  description: "Capybara 是开源、可自托管的企业智能体平台。装在你自己的服务器上，连着公司里的系统和人；谁都可以给它加插件、写技能。",
+  title: "Capybara · 开源企业智能体平台",
+  description: "开源、可自托管的企业智能体平台。员工共建智能体、技能和模板，管理员配置审批并查看审计记录。",
   alternates: { canonical: "https://www.capybarahq.com/" },
   openGraph: {
-    title: "Capybara",
-    description: "The open-source, self-hosted agent platform your whole company raises together.",
+    title: "Capybara · Open-source enterprise AI agent platform",
+    description: "Build and share agents with company tools, approval policies and audit trails. Run Capybara on your infrastructure.",
     url: "https://www.capybarahq.com/",
   },
 };

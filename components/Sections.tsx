@@ -116,22 +116,18 @@ export function Deploy() {
         </ol>
         <div className="code">
           <div className="code-top">
-            <span>bash</span>
+            <a href="https://github.com/capybara-hq/core/releases">{t.deploy.releases}</a>
             <button type="button" className="copy" onClick={copy}>
               <Icon name="copy" />
               <span>{copied ? t.deploy.copied : t.deploy.copy}</span>
             </button>
           </div>
           <pre ref={cmd}>
-            <span className="p">$ </span>git clone https://github.com/capybara-hq/core.git{"\n"}
-            <span className="p">$ </span>cd core/docker{"\n"}
-            <span className="p">$ </span>
+            <span className="p">$ </span>git clone --branch '&lt;release-tag&gt;' https://github.com/capybara-hq/core.git &amp;&amp;{"\n"}
+            cd core/docker &amp;&amp;{"\n"}
             {SECRETS}
-            {"\n"}
-            <span className="p">$ </span>docker compose up -d{"\n"}
-            <span className="o">
-              <b>✓</b> web  ready  http://localhost:3000
-            </span>
+            {" &&\n"}
+            docker compose up -d
           </pre>
         </div>
       </div>

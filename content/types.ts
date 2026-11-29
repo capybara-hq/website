@@ -71,6 +71,7 @@ export interface Dict {
     steps: ReadonlyArray<{ title: string; desc: Rich }>;
     copy: string;
     copied: string;
+    releases: string;
   };
   contact: {
     title: string;
