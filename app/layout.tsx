@@ -4,7 +4,7 @@ import "./globals.css";
 
 const title = "Capybara · Open-source enterprise AI agent platform";
 const description =
-  "Build and share agents with company tools, approval policies and audit trails. Run Capybara on your infrastructure.";
+  "Build and share AI agents with your company’s tools and models. Set approval policies, inspect run history, and self-host Capybara.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.capybarahq.com"),
