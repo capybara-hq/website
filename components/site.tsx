@@ -40,17 +40,15 @@ function applyTheme(theme: Theme) {
 }
 
 export function SiteProvider({ children }: { children: ReactNode }) {
-  // The static HTML is rendered in Chinese with the system theme; the stored choice (or the
-  // browser language) takes over once the page runs. The theme itself is already on <html>,
-  // applied before paint by the inline script in the layout.
-  const [lang, setLangState] = useState<Lang>("zh");
+  // The static HTML is rendered in English. Restore an explicit language choice after hydration.
+  const [lang, setLangState] = useState<Lang>("en");
   const [theme, setThemeState] = useState<Theme>("system");
 
   useEffect(() => {
     const t = document.documentElement.dataset.theme;
     setThemeState(t === "light" || t === "dark" ? t : "system");
     const l = read("lang");
-    setLangState(l === "zh" || l === "en" ? l : navigator.language.startsWith("zh") ? "zh" : "en");
+    if (l === "zh" || l === "en") setLangState(l);
   }, []);
 
   useEffect(() => {

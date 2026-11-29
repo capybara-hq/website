@@ -32,8 +32,8 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 function LangSeg() {
   const { lang, setLang } = useSite();
   const options: [Lang, string][] = [
-    ["zh", "中"],
     ["en", "EN"],
+    ["zh", "中"],
   ];
   return (
     <div className="seg" role="group" aria-label="Language">

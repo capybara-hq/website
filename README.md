@@ -2,8 +2,8 @@
 
 The source of [capybarahq.com](https://capybarahq.com), the website of
 [Capybara](https://github.com/capybara-hq/core), the open-source enterprise AI agent platform.
-The site introduces the platform, its plugin ecosystem and deployment options in English and
-Simplified Chinese.
+The site introduces the platform, its plugin ecosystem and deployment options in English by
+default, with a Simplified Chinese language option.
 
 Deployed on Vercel from `main`; every pull request gets a preview deployment.
 
