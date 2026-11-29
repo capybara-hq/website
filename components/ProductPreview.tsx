@@ -9,15 +9,15 @@ import { useSite } from "./site";
 
 const MOMENTS = [
   { time: 0, scene: "draft" },
-  { time: 650, scene: "think" },
-  { time: 1800, scene: "read" },
-  { time: 3150, scene: "write" },
-  { time: 4700, scene: "attach" },
-  { time: 5350, scene: "point" },
-  { time: 6200, scene: "preview" },
-  { time: 8800, scene: "approve" },
-  { time: 10700, scene: "upload" },
-  { time: 12300, scene: "sent" },
+  { time: 2400, scene: "think" },
+  { time: 3550, scene: "read" },
+  { time: 4900, scene: "write" },
+  { time: 6450, scene: "attach" },
+  { time: 7100, scene: "point" },
+  { time: 7950, scene: "preview" },
+  { time: 10550, scene: "approve" },
+  { time: 12450, scene: "upload" },
+  { time: 14050, scene: "sent" },
 ] as const;
 const LOOP_DURATION = MOMENTS[MOMENTS.length - 1].time + 2500;
 const VISIBLE_FRACTION = 0.15;

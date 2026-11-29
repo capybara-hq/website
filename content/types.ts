@@ -73,13 +73,10 @@ export interface Dict {
     gate: string;
     web: string;
     webSub: string;
-    webNarrow: string;
     im: string;
     id: string;
-    idNarrow: string;
     sso: string;
     models: string;
-    modelsNarrow: string;
     internal: string;
     store: string;
     storeSub: string;
@@ -93,7 +90,6 @@ export interface Dict {
     outside: string;
     cloud: string;
     saas: string;
-    saasNarrow: string;
   };
   features: {
     title: string;
@@ -113,13 +109,14 @@ export interface Dict {
     authorGuide: string;
     marketplace: string;
     workspace: {
-      example: string;
+      example: string; navigation: string;
       cases: Record<"operations" | "support", {
-        name: string; title: string; updated: string;
-        metrics: readonly [string, string, string];
+        name: string; title: string; period: string; updated: string;
+        minutes?: string;
+        metrics: readonly { label: string; detail: string }[];
         chart: string; categories: readonly string[];
-        queue: string; items: readonly [string, string, string];
-        notes: readonly [string, string, string];
+        legend?: readonly [string, string];
+        queue: string; items: readonly { title: string; owner: string; status: string }[];
         sources: string;
       }>;
     };

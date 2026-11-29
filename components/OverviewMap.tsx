@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import type { Dict } from "@/content/types";
+import { Icon } from "./icons";
 import { LogoMark } from "./pixel";
 import { useSite } from "./site";
 
 // The overview map: the kernel in the middle, the clients, systems and devices around it, the
-// outside world beyond a controlled gate. Two layouts drawn from the same pieces: wide (900px
-// and up) and narrow (below). Squares mark what the kernel ships (solid) and what a plugin
+// outside world beyond a controlled gate. The wide diagram gives way to a reflowing layout when
+// there is too little room for its labels. Squares mark what the kernel ships (solid) and what a plugin
 // provides (socket). The selected view highlights the associated routes.
 
 type LogoName =
@@ -81,38 +82,6 @@ function LNode(p: { x: number; y: number; w: number; h: number; title: string; l
 /** The solid (kernel) or socket (plugin) square in a tile's top-right corner. */
 function Mark({ x, y, plug }: { x: number; y: number; plug: boolean }) {
   return <rect className={plug ? "sock" : "solid"} x={x} y={y} width={7} height={7} />;
-}
-
-/** A narrow-layout tile: icon on top, title below. */
-function Tile(p: { x: number; y: number; w: number; icon: string; title: string; plug: boolean; cls?: string }) {
-  return (
-    <>
-      <g className={p.cls ?? "node"}>
-        <rect x={p.x} y={p.y} width={p.w} height={64} rx={10} />
-        <use className="ico" href={`#i-${p.icon}`} x={p.x + 12} y={p.y + 12} width={18} height={18} />
-        <text className="t sm" x={p.x + 12} y={p.y + 50}>
-          {p.title}
-        </text>
-      </g>
-      <Mark x={p.x + p.w - 17} y={p.y + 10} plug={p.plug} />
-    </>
-  );
-}
-
-/** A narrow-layout tile with logos on top; `plug: null` draws no mark. */
-function LTile(p: { x: number; y: number; w: number; logos: LogoName[]; title: string; plug: boolean | null; cls?: string }) {
-  return (
-    <>
-      <g className={p.cls ?? "node"}>
-        <rect x={p.x} y={p.y} width={p.w} height={64} rx={10} />
-        <Logos names={p.logos} x={p.x + 12} y={p.y + 12} />
-        <text className="t sm" x={p.x + 12} y={p.y + 50}>
-          {p.title}
-        </text>
-      </g>
-      {p.plug !== null && <Mark x={p.x + p.w - 17} y={p.y + 10} plug={p.plug} />}
-    </>
-  );
 }
 
 /** The extension point's name over a node, after its kernel or plugin square. */
@@ -259,43 +228,63 @@ function WideMap({ m }: { m: Dict["map"] }) {
   );
 }
 
-// Narrow layout --------------------------------------------------------------------------
-const N_TOP = ["M68 132V176", "M180 132V176", "M292 132V176"];
-const N_SYS = ["M68 480V528", "M180 480V528", "M292 480V528"];
-const N_DEV = ["M124 480V614H68V636", "M236 480V614H292V636"];
-const N_PLUGIN = ["M180 592V636"];
-const N_OUT = ["M344 454H350V752H212", "M180 759V788H96V808", "M180 788H264V808"];
+type CompactNode = readonly [title: string, detail: string, plugin?: boolean];
 
-function NarrowMap({ m }: { m: Dict["map"] }) {
+function CompactGroup({ title, route, nodes }: {
+  title: string; route: Exclude<Mode, "all">; nodes: readonly CompactNode[];
+}) {
   return (
-    <svg className="map map-narrow" viewBox="0 0 360 876" role="img" aria-labelledby="map-title-n">
-      <title id="map-title-n">{m.title}</title>
-      <Frame w={358} h={751} ox={16} oy={15} legend={[16, 108, 44]} m={m} />
-      <g className="core">
-        <rect x={16} y={176} width={328} height={304} rx={14} />
-      </g>
-      <Links paths={N_TOP} mode="access" />
-      <Links paths={N_SYS} mode="systems" />
-      <Links paths={N_PLUGIN} mode="systems" />
-      <Links paths={N_DEV} mode="execution" />
-      <Links paths={N_OUT} mode="systems" external />
-      <Kernel x={16} y={176} w={328} gap={52} m={m} />
-      <Tile x={16} y={68} w={104} icon="monitor" title={m.webNarrow} plug={false} />
-      <LTile x={128} y={68} w={104} logos={IM} title={m.im} plug />
-      <LTile x={240} y={68} w={104} logos={SSO} title={m.idNarrow} plug />
-      <LTile x={16} y={528} w={104} logos={SELF_MODELS} title={m.modelsNarrow} plug />
-      <LTile x={128} y={528} w={104} logos={CONNECTORS} title={m.internal} plug />
-      <LTile x={240} y={528} w={104} logos={STORES} title={m.store} plug />
-      <Tile x={16} y={636} w={104} icon="laptop" title={m.laptop} plug={false} />
-      <Tile x={128} y={636} w={104} icon="plus2" title={m.yours} plug cls="node yours" />
-      <LTile x={240} y={636} w={104} logos={SANDBOXES} title={m.sandbox} plug />
-      <rect className="gate" x={148} y={745} width={64} height={14} rx={3} />
-      <text className="cap" x={220} y={784}>
-        {m.gate}
-      </text>
-      <LTile x={16} y={808} w={160} logos={CLOUD_MODELS} title={m.cloud} plug={null} cls="node dim" />
-      <LTile x={184} y={808} w={160} logos={SAAS} title={m.saasNarrow} plug={null} cls="node dim" />
-    </svg>
+    <div className="compact-map-group" data-route={route}>
+      <h3>{title}</h3>
+      <ul>
+        {nodes.map(([name, detail, plugin]) => (
+          <li key={name}>
+            {plugin !== undefined && <span className="compact-map-marker" data-plugin={plugin} aria-hidden="true" />}
+            <div><strong>{name}</strong>{detail && <p>{detail}</p>}</div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function CompactMap({ m }: { m: Dict["map"] }) {
+  return (
+    <div className="map-compact">
+      <div className="compact-map-boundary">
+        <div className="compact-map-header">
+          <span><Icon name="shield" />{m.edge}</span>
+          <span><i className="compact-map-marker" aria-hidden="true" />{m.legendCore}</span>
+          <span><i className="compact-map-marker" data-plugin="true" aria-hidden="true" />{m.legendPlugin}</span>
+        </div>
+        <CompactGroup title={m.trace.access} route="access" nodes={[
+          [m.web, m.webSub, false], [m.im, "Slack · Lark · Telegram", true], [m.id, m.sso, true],
+        ]} />
+        <div className="compact-map-kernel">
+          <h3><LogoMark width={26} height={19} />{m.kernel}</h3>
+          <dl>
+            {[[m.run, m.runV], [m.ctx, m.ctxV], [m.gov, m.govV], [m.plat, m.platV]].map(([label, detail]) => (
+              <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <div className="compact-map-branches">
+          <CompactGroup title={m.trace.systems} route="systems" nodes={[
+            [m.models, "vLLM · Ollama", true], [m.internal, "MCP · OpenAPI", true], [m.store, m.storeSub, true],
+            [m.market, m.marketSub, false], [m.yours, m.yoursSub, true],
+          ]} />
+          <CompactGroup title={m.trace.execution} route="execution" nodes={[
+            [m.laptop, "capybara-device", false], [m.sandbox, `Docker · E2B · ${m.own}`, true],
+          ]} />
+        </div>
+      </div>
+      <div className="compact-map-egress"><Icon name="shield" />{m.gate}</div>
+      <div className="compact-map-outside">
+        <CompactGroup title={m.outside} route="systems" nodes={[
+          [m.cloud, "Anthropic · OpenAI"], [m.saas, "Google Workspace · GitHub · Notion"],
+        ]} />
+      </div>
+    </div>
   );
 }
 
@@ -313,7 +302,7 @@ export function OverviewMap() {
         ))}
       </div>
       <WideMap m={t.map} />
-      <NarrowMap m={t.map} />
+      <CompactMap m={t.map} />
     </div>
   );
 }
