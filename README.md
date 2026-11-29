@@ -19,7 +19,7 @@ pnpm build   # static site in out/
 ```
 
 Copy lives in `content/zh.ts` and `content/en.ts`. The workspace walkthrough is a DOM simulation
-of a sample GitHub issue, browser check, and optional Projects plugin update.
+of an agent generating a financial report, opening the workbook preview, and sharing it through Slack.
 
 For English site copy, use sentence case for headings, navigation, and button labels. Keep
 official spellings such as GitHub, OpenAI, and MCP. Use end punctuation for paragraphs and

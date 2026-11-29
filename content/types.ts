@@ -26,29 +26,32 @@ export interface Dict {
     title: string;
     lead: string;
     walkthrough: {
-      label: string;
+      controls: string;
       play: string;
       pause: string;
-      restart: string;
-      steps: readonly [string, string, string, string];
-      contextLabel: string;
-      device: string;
-      project: string;
-      projectName: string;
-      projectOption: string;
-      noProject: string;
-      issue: string;
-      issueId: string;
+      replay: string;
+      agent: string;
+      request: string;
+      file: string;
+      attachment: string;
+      composer: string;
       running: string;
+      sent: string;
+      delivered: string;
       note: string;
-      setup: { description: string; run: string };
-      fix: { thought: string; plan: string; read: string; change: string; verify: string };
-      browser: {
-        title: string; preview: string; checking: string; checkedStatus: string;
-        opened: string; checked: string; comparison: string; before: string; after: string;
-        formTitle: string; email: string; send: string; passed: string; failed: string; next: string;
+      think: { label: string; detail: string };
+      read: { label: string; detail: string };
+      write: { label: string; detail: string };
+      waiting: string;
+      approval: string;
+      allow: string;
+      upload: string;
+      preview: {
+        title: string;
+        sheet: string;
+        headers: readonly [string, string, string, string];
+        rows: readonly [string, string, string, string];
       };
-      progress: { project: string; summary: string; result: string; draft: string; post: string; keep: string; posted: string; saved: string };
     };
   };
   map: {

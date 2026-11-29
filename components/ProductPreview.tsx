@@ -1,198 +1,196 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
 import { LogoMark } from "./pixel";
 import { useSite } from "./site";
 
-const SCENES = ["setup", "fix", "browser", "progress"] as const;
-const DEVICES = ["MacBook Pro", "Linux workstation"] as const;
-const SCENE_DURATION = 3800;
-const STEP_DURATION = 1200;
+const MOMENTS = [
+  { time: 0, scene: "draft" },
+  { time: 650, scene: "think" },
+  { time: 1800, scene: "read" },
+  { time: 3150, scene: "write" },
+  { time: 4700, scene: "attach" },
+  { time: 5350, scene: "point" },
+  { time: 6200, scene: "preview" },
+  { time: 8800, scene: "approve" },
+  { time: 10700, scene: "upload" },
+  { time: 12300, scene: "sent" },
+] as const;
+
+const MONTHLY_AMOUNTS = [
+  { revenue: 92400, expenses: 61700 },
+  { revenue: 103200, expenses: 68400 },
+  { revenue: 112800, expenses: 73900 },
+];
+const TOTAL = MONTHLY_AMOUNTS.reduce(
+  (sum, row) => ({ revenue: sum.revenue + row.revenue, expenses: sum.expenses + row.expenses }),
+  { revenue: 0, expenses: 0 },
+);
 
 export function ProductPreview() {
-  const { t } = useSite();
+  const { lang, t } = useSite();
   const { walkthrough: demo } = t.workspace;
-  const [active, setActive] = useState(0);
+  const elapsed = useRef(0);
+  const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [device, setDevice] = useState<string>(DEVICES[0]);
-  const [useProject, setUseProject] = useState(true);
-  const [stepFinished, setStepFinished] = useState(false);
-  const [browserView, setBrowserView] = useState<"follow" | "before" | "after">("follow");
-  const [posted, setPosted] = useState(false);
-  const last = SCENES.length - 1;
-  const scene = SCENES[active];
-  const running = (scene === "fix" || scene === "browser") && !stepFinished;
-  const verified = scene === "progress" || (scene === "browser" && stepFinished);
-  const showFix = browserView === "after" || (browserView === "follow" && verified);
+  const lastFrame = MOMENTS.length - 1;
+  const scene = MOMENTS[frame].scene;
+  const sent = scene === "sent";
+  const showFile = frame >= 4;
+  const showPreview = frame >= 6;
+  const uploading = scene === "upload";
+  const confirming = scene === "approve";
+  const number = new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US");
 
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setTimeout(() => {
-      if (active === last) {
+    let previous = performance.now();
+    let animation: number;
+
+    function tick(now: number) {
+      elapsed.current += Math.max(0, Math.min(now - previous, 100));
+      previous = now;
+      const nextFrame = MOMENTS.findLastIndex(({ time }) => time <= elapsed.current);
+      setFrame(nextFrame);
+      if (nextFrame === lastFrame) {
         setPlaying(false);
-      } else {
-        setStepFinished(false);
-        setBrowserView("follow");
-        setActive(active + 1);
+        return;
       }
-    }, SCENE_DURATION);
-    return () => window.clearTimeout(timer);
-  }, [active, last, playing]);
-
-  useEffect(() => {
-    if (!running) return;
-    const timer = window.setTimeout(() => setStepFinished(true), STEP_DURATION);
-    return () => window.clearTimeout(timer);
-  }, [scene, running]);
-
-  function goTo(index: number) {
-    setPlaying(false);
-    if (index === active) return;
-    setStepFinished(false);
-    setBrowserView("follow");
-    setActive(index);
-  }
-
-  function togglePlayback() {
-    if (!playing && active === last) {
-      setActive(0);
-      setStepFinished(false);
-      setBrowserView("follow");
-      setPosted(false);
+      animation = requestAnimationFrame(tick);
     }
-    setPlaying(!playing);
+
+    animation = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animation);
+  }, [lastFrame, playing]);
+
+  function replay() {
+    elapsed.current = 0;
+    setFrame(0);
+    setPlaying(true);
   }
 
-  const timeline = [
-    { id: "think", icon: "spark", title: demo.fix.thought, detail: demo.fix.plan, visible: active > 0, busy: scene === "fix" && running },
-    { id: "issue", icon: "github", title: demo.fix.read, detail: demo.issueId, visible: active > 0, busy: false },
-    { id: "patch", icon: "laptop", title: demo.fix.change, detail: "contact.css", visible: active > 1 || (scene === "fix" && stepFinished), busy: false },
-    { id: "browser", icon: "monitor", title: demo.browser.opened, detail: "browser_navigate · browser_viewport", visible: active > 1, busy: scene === "browser" && running },
-    { id: "verify", icon: "check", title: demo.browser.checked, detail: "browser_snapshot", visible: verified, busy: false },
-  ];
+  const tools = [
+    { scene: "think", icon: "spark", ...demo.think },
+    { scene: "read", icon: "db", ...demo.read },
+    { scene: "write", icon: "box", ...demo.write },
+  ] as const;
 
   return (
-    <div className="walkthrough">
-      <div className="walkthrough-toolbar">
-        <div className="walkthrough-steps" role="group" aria-label={demo.label}>
-          {demo.steps.map((step, index) => (
-            <button key={SCENES[index]} type="button" aria-pressed={active === index} onClick={() => goTo(index)}>
-              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{step}
-            </button>
-          ))}
-        </div>
-        <button className="walkthrough-play" type="button" onClick={togglePlayback}>
-          {playing ? demo.pause : active === last ? demo.restart : demo.play}
+    <div className="walkthrough" data-playing={playing}>
+      <div className="walkthrough-toolbar" role="group" aria-label={demo.controls}>
+        <button className="walkthrough-play" type="button" onClick={() => sent ? replay() : setPlaying(!playing)}>
+          <Icon name={playing ? "pause" : "play"} />
+          {playing ? demo.pause : demo.play}
+        </button>
+        <button className="walkthrough-replay" type="button" onClick={replay}>
+          <Icon name="replay" />
+          {demo.replay}
         </button>
       </div>
-      <div className="demo-workspace">
-        <div className="demo-conversation" role="region" aria-label={demo.contextLabel}>
+
+      <div className="demo-workspace" data-preview={showPreview}>
+        <div className="demo-conversation" role="region" aria-label={demo.agent}>
           <div className="demo-pane-heading">
             <LogoMark width={24} height={17} />
             <span>Capybara</span><span className="demo-divider" aria-hidden="true">/</span>
-            <h3>{demo.contextLabel}</h3>
+            <h3>{demo.agent}</h3>
           </div>
           <div className="demo-panel">
-            <div className="demo-message">
-              <span><Icon name="github" />{demo.issueId}</span>
-              <p>{demo.issue}</p>
-            </div>
-            {scene === "setup" ? (
-              <>
-                <p className="demo-description">{demo.setup.description}</p>
-                <div className="demo-fields">
-                  <label>
-                    {demo.device}
-                    <select value={device} onChange={(event) => {
-                      setPlaying(false);
-                      setDevice(event.target.value);
-                      setPosted(false);
-                    }}>
-                      {DEVICES.map((name) => <option key={name}>{name}</option>)}
-                    </select>
-                  </label>
-                  <label>
-                    {demo.project}
-                    <select value={useProject ? "projects" : "none"} onChange={(event) => {
-                      setPlaying(false);
-                      setUseProject(event.target.value === "projects");
-                      setPosted(false);
-                    }}>
-                      <option value="projects">{demo.projectOption}</option>
-                      <option value="none">{demo.noProject}</option>
-                    </select>
-                  </label>
-                </div>
-              </>
-            ) : (
+            {frame > 0 && <p className="demo-message">{demo.request}</p>}
+            {frame > 0 && (
               <div className="demo-run">
-                <div className="demo-run-label" role="status">
-                  {running ? <span className="demo-spinner" aria-hidden="true" /> : <Icon name="check" />}
-                  {running ? demo.running : demo.steps[active]}
-                </div>
-                <ol className="demo-log" aria-label={demo.label}>
-                  {timeline.filter((entry) => entry.visible).map((entry) => (
-                    <li key={entry.id} data-busy={entry.busy}>
-                      <span className="demo-log-mark" aria-hidden="true">{entry.busy ? <span className="demo-spinner" /> : <Icon name={entry.icon} />}</span>
-                      <div><strong>{entry.title}</strong><p>{entry.detail}</p></div>
+                <p className="demo-run-label" role="status">
+                  {sent ? <Icon name="check" /> : <span className="demo-spinner" aria-hidden="true" />}
+                  {sent ? demo.sent : confirming ? demo.waiting : demo.running}
+                </p>
+                <ol className="demo-log">
+                  {tools.slice(0, frame).map((tool) => (
+                    <li key={tool.scene} data-busy={scene === tool.scene}>
+                      <span className="demo-log-mark" aria-hidden="true">
+                        <Icon name={tool.icon} />
+                      </span>
+                      <div><strong>{tool.label}</strong><p>{tool.detail}</p></div>
                     </li>
                   ))}
                 </ol>
-                {scene === "fix" && stepFinished && (
-                  <pre className="demo-diff"><code><span className="diff-old">{"-  min-width: 560px;\n"}</span><span className="diff-new">+  min-width: 0;</span></code></pre>
+              </div>
+            )}
+            {showFile && (
+              <div className="demo-attachment" data-selected={showPreview}>
+                <span className="demo-file-badge" aria-hidden="true">XLSX</span>
+                <span><strong>{demo.file}</strong><small>{demo.attachment}</small></span>
+                <Icon name="arrow" />
+                {(scene === "point" || scene === "preview") && (
+                  <svg className="demo-pointer" data-clicked={showPreview} viewBox="0 0 28 28" aria-hidden="true">
+                    <path d="M4 3 25 15l-10 2-5 8Z" />
+                  </svg>
                 )}
               </div>
             )}
-            {scene === "progress" && (
-              <div className="demo-progress">
-                <p className="demo-progress-title"><Icon name={useProject ? "box" : "check"} />{useProject ? demo.progress.project : demo.progress.summary}</p>
-                <p>{demo.progress.result}</p>
-                <p role="status">{posted ? useProject ? demo.progress.posted : demo.progress.saved : demo.progress.draft}</p>
+            {confirming && (
+              <div className="demo-approval">
+                <Icon name="shield" />
+                <span>{demo.approval}</span>
+                <span className="demo-approve" aria-hidden="true">
+                  {demo.allow}
+                  <svg className="demo-approve-pointer demo-pointer" viewBox="0 0 28 28">
+                    <path d="M4 3 25 15l-10 2-5 8Z" />
+                  </svg>
+                </span>
               </div>
             )}
-            <div className="demo-composer">
-              {scene !== "setup" && <p className="demo-run-context"><Icon name="laptop" />{device}<span aria-hidden="true">·</span>{useProject ? demo.projectName : demo.noProject}</p>}
-              {scene === "setup" && <button className="demo-action" type="button" onClick={() => goTo(1)}>{demo.setup.run}<Icon name="send" /></button>}
-              {scene === "fix" && <button className="demo-action" type="button" disabled={running} onClick={() => goTo(2)}>{demo.fix.verify}<Icon name="arrow" /></button>}
-              {scene === "browser" && <button className="demo-action" type="button" disabled={running} onClick={() => goTo(3)}>{demo.browser.next}<Icon name="arrow" /></button>}
-              {scene === "progress" && !posted && (
-                <button className="demo-action" type="button" onClick={() => { setPlaying(false); setPosted(true); }}>
-                  {useProject ? demo.progress.post : demo.progress.keep}<Icon name="check" />
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="demo-browser" role="region" aria-label={demo.browser.title}>
-          <div className="demo-pane-heading">
-            <Icon name="monitor" />
-            <h3>{demo.browser.title}</h3>
-          </div>
-          <div className="demo-browser-bar">
-            <code>localhost:3000/contact</code>
-            <span>375 px</span>
-          </div>
-          <div className="demo-browser-state">
-            <span>{scene === "browser" && running ? demo.browser.checking : verified ? demo.browser.checkedStatus : demo.browser.preview}</span>
-            <div role="group" aria-label={demo.browser.comparison}>
-              <button type="button" aria-pressed={!showFix} onClick={() => { setPlaying(false); setBrowserView("before"); }}>{demo.browser.before}</button>
-              <button type="button" aria-pressed={showFix} onClick={() => { setPlaying(false); setBrowserView("after"); }}>{demo.browser.after}</button>
-            </div>
-          </div>
-          <div className="demo-browser-canvas">
-            <div className="demo-browser-body" data-fixed={showFix}>
-              <div className="demo-page" aria-hidden="true">
-                <strong>{demo.browser.formTitle}</strong>
-                <span>{demo.browser.email}</span>
-                <span>{demo.browser.send}</span>
+            {(uploading || sent) && (
+              <div className="demo-delivery" data-sent={sent}>
+                <img src="/logos/slack.svg" width={16} height={16} alt="" />
+                <div><strong>Slack</strong><p>{sent ? demo.delivered : demo.upload}</p></div>
+                {sent ? <Icon name="check" /> : <span className="demo-spinner" aria-hidden="true" />}
               </div>
+            )}
+            <div className="demo-composer" data-draft={frame === 0} aria-hidden="true">
+              <span>{frame === 0 ? demo.request : demo.composer}</span>
+              <span className="demo-composer-send"><Icon name="send" /></span>
             </div>
-            <p className="demo-metric" data-passed={showFix} role="status">
-              <Icon name={showFix ? "check" : "box"} />{showFix ? demo.browser.passed : demo.browser.failed}
-            </p>
           </div>
         </div>
+
+        {showPreview && (
+          <div className="demo-preview" role="region" aria-label={demo.preview.title}>
+            <div className="demo-pane-heading">
+              <h3>{demo.preview.title}</h3>
+              <span className="demo-preview-close" aria-hidden="true"><Icon name="x" /></span>
+            </div>
+            <div className="demo-workbook">
+              <div className="demo-workbook-title">
+                <span className="demo-file-badge" aria-hidden="true">XLSX</span>
+                <strong>{demo.file}</strong>
+              </div>
+              <table className="demo-sheet" aria-label={demo.preview.sheet}>
+                <thead>
+                  <tr className="demo-columns" aria-hidden="true">
+                    <td />{["A", "B", "C", "D"].map((letter) => <td key={letter}>{letter}</td>)}
+                  </tr>
+                  <tr>
+                    <td className="demo-row-number" aria-hidden="true">1</td>
+                    {demo.preview.headers.map((column) => <th key={column} scope="col">{column}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...MONTHLY_AMOUNTS, TOTAL].map(({ revenue, expenses }, index) => (
+                    <tr key={index} className={index === MONTHLY_AMOUNTS.length ? "demo-sheet-total" : undefined}>
+                      <td className="demo-row-number" aria-hidden="true">{index + 2}</td>
+                      <th scope="row">{demo.preview.rows[index]}</th>
+                      <td>{number.format(revenue)}</td>
+                      <td>{number.format(expenses)}</td>
+                      <td>{number.format(revenue - expenses)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="demo-sheet-footer"><span>{demo.preview.sheet}</span><span>USD</span></div>
+            </div>
+          </div>
+        )}
       </div>
       <p className="walkthrough-note">{demo.note}</p>
     </div>
