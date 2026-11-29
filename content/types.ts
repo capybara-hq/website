@@ -5,12 +5,6 @@ export type Rich = ReadonlyArray<string | { code: string }>;
 
 export type Lang = "zh" | "en";
 
-interface WalkthroughScene {
-  title: string;
-  image: string;
-  description: string;
-}
-
 export interface Dict {
   nav: { map: string; features: string; workspace: string; plugins: string; deploy: string; docs: string; contact: string };
   theme: { system: string; light: string; dark: string };
@@ -22,7 +16,11 @@ export interface Dict {
     github: string;
     deploy: string;
     cap: string;
-    demo: { caption: string; task: string; checked: string; approval: string; action: string };
+    demo: {
+      caption: string;
+      prompt: readonly (string | { kind: "file" | "connector"; name: string })[];
+      references: string;
+    };
   };
   workspace: {
     title: string;
@@ -32,7 +30,24 @@ export interface Dict {
       play: string;
       pause: string;
       restart: string;
-      scenes: readonly [WalkthroughScene, WalkthroughScene, WalkthroughScene, WalkthroughScene];
+      steps: readonly [string, string, string, string];
+      contextLabel: string;
+      device: string;
+      project: string;
+      projectName: string;
+      projectOption: string;
+      noProject: string;
+      issue: string;
+      issueId: string;
+      issueSource: string;
+      note: string;
+      setup: { description: string; run: string };
+      fix: { read: string; change: string; verify: string };
+      browser: {
+        opened: string; checked: string; comparison: string; before: string; after: string;
+        formTitle: string; email: string; send: string; passed: string; failed: string; next: string;
+      };
+      progress: { project: string; summary: string; result: string; draft: string; post: string; keep: string; posted: string; saved: string };
     };
   };
   map: {
@@ -99,6 +114,7 @@ export interface Dict {
     steps: ReadonlyArray<{ title: string; desc: Rich }>;
     copy: string;
     copied: string;
+    copyFailed: string;
     releases: string;
   };
   contact: {

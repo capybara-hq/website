@@ -1,38 +1,43 @@
 "use client";
 
+import { Fragment } from "react";
+
 import { Icon } from "./icons";
 import { LogoMark } from "./pixel";
 import { ProductPreview } from "./ProductPreview";
 import { useSite } from "./site";
 
-const DEMO_VERSION = "v0.1.0-rc.148";
-const DEMO_RELEASE = `https://github.com/capybara-hq/core/releases/tag/${DEMO_VERSION}`;
-
-function ApprovalPreview() {
+function ComposerPreview() {
   const { t } = useSite();
   const { demo } = t.hero;
 
   return (
-    <figure className="approval-preview">
-      <div className="approval-art" aria-hidden="true">
-        <LogoMark className="px approval-mark" width={280} height={200} />
+    <figure className="composer-preview">
+      <div className="composer-art" aria-hidden="true">
+        <LogoMark className="px composer-mark" width={280} height={200} />
       </div>
-      <figcaption className="approval-panel">
-        <span className="approval-caption">{demo.caption}</span>
-        <p className="approval-task">{demo.task}</p>
-        <ol className="approval-events">
-          <li>
-            <span className="approval-event-icon" aria-hidden="true"><Icon name="check" /></span>
-            <span>{demo.checked}</span>
-          </li>
-          <li>
-            <span className="approval-event-icon" aria-hidden="true"><Icon name="shield" /></span>
-            <div>
-              <strong>{demo.approval}</strong>
-              <p>{demo.action}</p>
-            </div>
-          </li>
-        </ol>
+      <figcaption className="composer-panel">
+        <span className="composer-caption">{demo.caption}</span>
+        <div className="composer-draft">
+          <p>
+            {demo.prompt.map((part, index) => typeof part === "string" ? (
+              <Fragment key={index}>{part}</Fragment>
+            ) : (
+              <span key={part.kind} className="composer-token">
+                {part.kind === "file" ? (
+                  <span aria-hidden="true" className="composer-file">XLSX</span>
+                ) : (
+                  <img src="/logos/slack.svg" alt="" width={15} height={15} />
+                )}
+                {part.name}
+              </span>
+            ))}
+          </p>
+          <div className="composer-tools">
+            <span><kbd>@</kbd> {demo.references}</span>
+            <span className="composer-send" aria-hidden="true"><Icon name="send" /></span>
+          </div>
+        </div>
       </figcaption>
     </figure>
   );
@@ -62,7 +67,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <ApprovalPreview />
+        <ComposerPreview />
       </div>
     </div>
   );
@@ -81,7 +86,6 @@ export function Workspace() {
         <figure className="shot">
           <figcaption className="shot-caption">
             <span>{t.hero.cap}</span>
-            <a href={DEMO_RELEASE}>{DEMO_VERSION}</a>
           </figcaption>
           <ProductPreview />
         </figure>

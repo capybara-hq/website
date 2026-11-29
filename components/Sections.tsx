@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Rich } from "@/content/types";
 import { MARKETPLACE, PLUGIN_GROUPS, type PluginGroup } from "@/lib/plugins";
 import { Icon } from "./icons";
@@ -81,26 +81,50 @@ export function Plugins() {
   );
 }
 
-const SECRETS = `{
-    echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
-    echo "CAPYBARA_MASTER_KEY=$(openssl rand -base64 32)"
-    echo "CAPYBARA_S3_ACCESS_KEY=$(openssl rand -hex 24)"
-    echo "CAPYBARA_S3_SECRET_KEY=$(openssl rand -hex 24)"
-    echo "CAPYBARA_SETUP_TOKEN=$(openssl rand -hex 16)"
-  } > .env`;
+type ShellToken = string | readonly [string, "command" | "option" | "value" | "variable" | "operator"];
+const CREDENTIALS = [
+  ["POSTGRES_PASSWORD", "-hex", "24"],
+  ["CAPYBARA_MASTER_KEY", "-base64", "32"],
+  ["CAPYBARA_S3_ACCESS_KEY", "-hex", "24"],
+  ["CAPYBARA_S3_SECRET_KEY", "-hex", "24"],
+  ["CAPYBARA_SETUP_TOKEN", "-hex", "16"],
+] as const;
+
+const SHELL_LINES: readonly (readonly ShellToken[])[] = [
+  [["git", "command"], " clone ", ["--branch", "option"], " ", ["'<release-tag>'", "value"],
+    " ", ["https://github.com/capybara-hq/core.git", "value"], " ", ["&&", "operator"]],
+  [["cd", "command"], " ", ["core/docker", "value"], " ", ["&&", "operator"]],
+  [["{", "operator"]],
+  ...CREDENTIALS.map(([name, option, size]): ShellToken[] => [
+    "    ", ["echo", "command"], ' "', [name, "variable"], "=", ["$(", "operator"],
+    ["openssl", "command"], " rand ", [option, "option"], " ", [size, "value"], [")", "operator"], '"',
+  ]),
+  [["}", "operator"], " ", [">", "operator"], " ", [".env", "value"], " ", ["&&", "operator"]],
+  [["docker", "command"], " compose up ", ["-d", "option"]],
+];
+
+const SHELL_SCRIPT = SHELL_LINES
+  .map((line) => line.map((token) => typeof token === "string" ? token : token[0]).join(""))
+  .join("\n");
 
 export function Deploy() {
   const { t } = useSite();
-  const cmd = useRef<HTMLPreElement>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "copyFailed">("idle");
+  useEffect(() => {
+    if (copyStatus === "idle") return;
+    const timer = window.setTimeout(() => setCopyStatus("idle"), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copyStatus]);
+
   const copy = async () => {
-    const text = (cmd.current?.innerText ?? "").replace(/^\$ /gm, "");
     try {
-      await navigator.clipboard.writeText(text);
-    } catch {}
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+      await navigator.clipboard.writeText(SHELL_SCRIPT);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("copyFailed");
+    }
   };
+
   return (
     <Section id="deploy" title={t.deploy.title} lead={t.deploy.lead}>
       <div className="body deploy">
@@ -121,16 +145,18 @@ export function Deploy() {
             <a href="https://github.com/capybara-hq/core/releases">{t.deploy.releases}</a>
             <button type="button" className="copy" onClick={copy}>
               <Icon name="copy" />
-              <span>{copied ? t.deploy.copied : t.deploy.copy}</span>
+              <span aria-live="polite">{copyStatus === "idle" ? t.deploy.copy : t.deploy[copyStatus]}</span>
             </button>
           </div>
-          <pre ref={cmd}>
-            <span className="p">$ </span>git clone --branch '&lt;release-tag&gt;' https://github.com/capybara-hq/core.git &amp;&amp;{"\n"}
-            cd core/docker &amp;&amp;{"\n"}
-            {SECRETS}
-            {" &&\n"}
-            docker compose up -d
-          </pre>
+          <pre><code>{SHELL_LINES.map((line, row) => (
+            <span key={row}>
+              {row === 0 && <span className="p" aria-hidden="true">$ </span>}
+              {line.map((token, index) => typeof token === "string"
+                ? token
+                : <span key={index} className={`shell-${token[1]}`}>{token[0]}</span>)}
+              {row < SHELL_LINES.length - 1 && "\n"}
+            </span>
+          ))}</code></pre>
         </div>
       </div>
     </Section>

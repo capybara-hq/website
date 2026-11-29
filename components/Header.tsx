@@ -11,8 +11,8 @@ const DOCS = "https://github.com/capybara-hq/core#readme";
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useSite();
   const links: [string, string][] = [
-    ["#features", t.nav.features],
     ["#workspace", t.nav.workspace],
+    ["#features", t.nav.features],
     ["#map", t.nav.map],
     ["#plugins", t.nav.plugins],
     ["#deploy", t.nav.deploy],

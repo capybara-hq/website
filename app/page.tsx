@@ -12,8 +12,8 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Features />
         <Workspace />
+        <Features />
         <Overview />
         <Plugins />
         <Deploy />

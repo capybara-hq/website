@@ -18,10 +18,8 @@ pnpm dev     # http://localhost:3000
 pnpm build   # static site in out/
 ```
 
-Copy lives in `content/zh.ts` and `content/en.ts`. The workspace walkthrough uses captures in
-`public/app/` from Capybara v0.1.0-rc.148 with the official Projects plugin v0.1.0-rc.7.
-Desktop and mobile frames show a synthetic Finance task, a scripted model's conversation, a
-human approval gate, and a completed evaluation replay.
+Copy lives in `content/zh.ts` and `content/en.ts`. The workspace walkthrough is a DOM simulation
+of a sample GitHub issue, browser check, and optional Projects plugin update.
 
 For English site copy, use sentence case for headings, navigation, and button labels. Keep
 official spellings such as GitHub, OpenAI, and MCP. Use end punctuation for paragraphs and
