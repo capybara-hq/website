@@ -12,6 +12,7 @@ export const zh: Dict = {
   },
   workspace: {
     title: "财务工作区 · 从月度账目到 Slack",
+    shortTitle: "财务工作区",
     lead: "财务智能体把三个月的账目汇总成报表。你可以在对话中预览，确认后再通过 Slack 发给 Stella。",
     walkthrough: {
       controls: "演示播放控制",

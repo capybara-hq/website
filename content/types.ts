@@ -17,6 +17,7 @@ export interface Dict {
   };
   workspace: {
     title: string;
+    shortTitle: string;
     lead: string;
     walkthrough: {
       controls: string;

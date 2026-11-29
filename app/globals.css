@@ -91,6 +91,14 @@ nav.links a:hover { color: var(--ink); }
 .btn.secondary:hover { background: var(--hover); border-color: var(--line-strong); }
 .shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
 .shot-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 7px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font: 500 12px/1.5 var(--mono); }
+.walkthrough .shot-caption { flex-wrap: nowrap; }
+.walkthrough-title { min-width: 0; }
+.walkthrough-title-short { display: none; }
+@media (max-width: 560px) {
+  .walkthrough .shot-caption { gap: 8px; padding-inline: 12px; }
+  .walkthrough-title-full { display: none; }
+  .walkthrough-title-short { display: inline; }
+}
 .walkthrough-toolbar { display: inline-flex; flex: none; align-items: center; gap: 12px; margin-inline-start: auto; }
 .walkthrough-toolbar button { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding-inline: 3px; border-radius: 3px; font: 400 12px/1.4 var(--sans); }
 .walkthrough-toolbar button:first-child { min-width: 54px; }
@@ -147,6 +155,7 @@ nav.links a:hover { color: var(--ink); }
 .demo-thread, .demo-workbook { overflow-x: hidden; scrollbar-width: none; }
 .demo-thread::-webkit-scrollbar, .demo-workbook::-webkit-scrollbar { display: none; }
 .demo-thread:focus-visible { outline-offset: -2px; }
+.demo-thread[data-scrolled="true"]:not(:focus-visible) { mask-image: linear-gradient(to bottom, transparent, #000 16px); }
 .demo-thread > * { flex: none; }
 .demo-message { align-self: flex-end; max-width: min(100%, 375px); padding: 9px 12px; border-radius: 9px 9px 2px 9px; background: var(--selected); font-size: 13px; }
 .demo-run-label { display: flex; gap: 8px; align-items: center; color: var(--ink); font-size: 13px; font-weight: 600; }

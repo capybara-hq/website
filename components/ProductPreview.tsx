@@ -139,7 +139,10 @@ export function ProductPreview() {
   return (
     <figure className="shot walkthrough" ref={preview} data-playing={playing}>
       <figcaption className="shot-caption">
-        <span>{t.workspace.title}</span>
+        <span className="walkthrough-title">
+          <span className="walkthrough-title-full">{t.workspace.title}</span>
+          <span className="walkthrough-title-short">{t.workspace.shortTitle}</span>
+        </span>
         <span className="walkthrough-toolbar" role="group" aria-label={demo.controls}>
           <button type="button" onClick={() => setPlaybackPreference(!wantsPlayback)}>
             <Icon name={wantsPlayback ? "pause" : "play"} />
@@ -171,7 +174,16 @@ export function ProductPreview() {
           </div>
           <div className="demo-panel" data-draft={draft}>
             {!draft && (
-              <div className="demo-thread" ref={transcript} role="group" tabIndex={0} aria-label={demo.shell.session}>
+              <div
+                className="demo-thread"
+                ref={transcript}
+                role="group"
+                tabIndex={0}
+                aria-label={demo.shell.session}
+                onScroll={({ currentTarget }) => {
+                  currentTarget.dataset.scrolled = String(currentTarget.scrollTop > 1);
+                }}
+              >
                 <p className="demo-message">{demo.request}</p>
                 <div className="demo-run">
                   <p className="demo-run-label">

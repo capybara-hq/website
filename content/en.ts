@@ -12,6 +12,7 @@ export const en: Dict = {
   },
   workspace: {
     title: "Finance workspace · From ledgers to Slack",
+    shortTitle: "Finance workspace",
     lead: "A finance agent turns three monthly ledgers into a workbook. Preview it in the conversation, then approve sending it to Stella on Slack.",
     walkthrough: {
       controls: "Demo playback",
