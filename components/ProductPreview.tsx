@@ -18,6 +18,8 @@ const MOMENTS = [
   { time: 10700, scene: "upload" },
   { time: 12300, scene: "sent" },
 ] as const;
+const LOOP_DURATION = MOMENTS[MOMENTS.length - 1].time + 2500;
+const VISIBLE_FRACTION = 0.15;
 
 const MONTHLY_AMOUNTS = [
   { revenue: 92400, expenses: 61700 },
@@ -95,10 +97,14 @@ function DemoComposer({ demo, draft }: { demo: Demo; draft: boolean }) {
 export function ProductPreview() {
   const { lang, t } = useSite();
   const { walkthrough: demo } = t.workspace;
+  const preview = useRef<HTMLElement>(null);
   const elapsed = useRef(0);
   const [frame, setFrame] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const lastFrame = MOMENTS.length - 1;
+  const [visible, setVisible] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const [playbackPreference, setPlaybackPreference] = useState<boolean | null>(null);
+  const wantsPlayback = playbackPreference ?? !reducedMotion;
+  const playing = wantsPlayback && visible;
   const scene = MOMENTS[frame].scene;
   const draft = scene === "draft";
   const sent = scene === "sent";
@@ -109,30 +115,44 @@ export function ProductPreview() {
   const number = new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US");
 
   useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setReducedMotion(motion.matches);
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
+    return () => motion.removeEventListener("change", syncMotion);
+  }, []);
+
+  useEffect(() => {
+    if (!preview.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.intersectionRatio >= VISIBLE_FRACTION);
+    }, { threshold: VISIBLE_FRACTION });
+    observer.observe(preview.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!playing) return;
     let previous = performance.now();
     let animation: number;
 
     function tick(now: number) {
-      elapsed.current += Math.max(0, Math.min(now - previous, 100));
+      const delta = Math.max(0, Math.min(now - previous, 100));
+      elapsed.current = (elapsed.current + delta) % LOOP_DURATION;
       previous = now;
       const nextFrame = MOMENTS.findLastIndex(({ time }) => time <= elapsed.current);
       setFrame(nextFrame);
-      if (nextFrame === lastFrame) {
-        setPlaying(false);
-        return;
-      }
       animation = requestAnimationFrame(tick);
     }
 
     animation = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animation);
-  }, [lastFrame, playing]);
+  }, [playing]);
 
   function replay() {
     elapsed.current = 0;
     setFrame(0);
-    setPlaying(true);
+    setPlaybackPreference(true);
   }
 
   const tools = [
@@ -142,17 +162,20 @@ export function ProductPreview() {
   ] as const;
 
   return (
-    <div className="walkthrough" data-playing={playing}>
-      <div className="walkthrough-toolbar" role="group" aria-label={demo.controls}>
-        <button className="walkthrough-play" type="button" onClick={() => sent ? replay() : setPlaying(!playing)}>
-          <Icon name={playing ? "pause" : "play"} />
-          {playing ? demo.pause : demo.play}
-        </button>
-        <button className="walkthrough-replay" type="button" onClick={replay}>
-          <Icon name="replay" />
-          {demo.replay}
-        </button>
-      </div>
+    <figure className="shot walkthrough" ref={preview} data-playing={playing}>
+      <figcaption className="shot-caption">
+        <span>{t.hero.cap}</span>
+        <span className="walkthrough-toolbar" role="group" aria-label={demo.controls}>
+          <button type="button" onClick={() => setPlaybackPreference(!wantsPlayback)}>
+            <Icon name={wantsPlayback ? "pause" : "play"} />
+            {wantsPlayback ? demo.pause : demo.play}
+          </button>
+          <button type="button" onClick={replay}>
+            <Icon name="replay" />
+            {demo.replay}
+          </button>
+        </span>
+      </figcaption>
 
       <div className="demo-workspace" data-preview={showPreview}>
         <DemoSidebar demo={demo} draft={draft} />
@@ -175,7 +198,7 @@ export function ProductPreview() {
             {frame > 0 && <p className="demo-message">{demo.request}</p>}
             {frame > 0 && (
               <div className="demo-run">
-                <p className="demo-run-label" role="status">
+                <p className="demo-run-label">
                   {sent ? <Icon name="check" /> : <span className="demo-spinner" aria-hidden="true" />}
                   {sent ? demo.sent : confirming ? demo.waiting : demo.running}
                 </p>
@@ -266,6 +289,6 @@ export function ProductPreview() {
         )}
       </div>
       <p className="walkthrough-note">{demo.note}</p>
-    </div>
+    </figure>
   );
 }

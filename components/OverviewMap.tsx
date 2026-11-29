@@ -200,10 +200,12 @@ function Frame({ w, h, ox, oy, legend, m }: { w: number; h: number; ox: number; 
 }
 
 // Wide layout ----------------------------------------------------------------------------
-const W_ACCESS = ["M236 132H292", "M236 228H292", "M236 324H292"];
-const W_SYSTEMS = ["M236 420H292", "M604 132H652", "M604 228H652", "M604 324H652", "M604 420H652"];
-const W_EXECUTION = ["M354 428V484", "M550 428V484"];
-const W_OUT = ["M864 132H936", "M864 228H936"];
+const W_KERNEL_TOP = 104;
+const W_KERNEL_BOTTOM = 440;
+const W_ACCESS = ["M236 140H292", "M236 228H292", "M236 316H292"];
+const W_SYSTEMS = ["M236 404H292", "M604 140H652", "M604 228H652", "M604 316H652", "M604 404H652"];
+const W_EXECUTION = [`M354 ${W_KERNEL_BOTTOM}V484`, `M550 ${W_KERNEL_BOTTOM}V484`];
+const W_OUT = ["M864 140H936", "M864 228H936"];
 
 function WideMap({ m }: { m: Dict["map"] }) {
   return (
@@ -211,47 +213,47 @@ function WideMap({ m }: { m: Dict["map"] }) {
       <title id="map-title">{m.title}</title>
       <Frame w={884} h={560} ox={24} oy={19} legend={[600, 724, 24]} m={m} />
       <g className="core">
-        <rect x={292} y={104} width={312} height={324} rx={14} />
+        <rect x={292} y={W_KERNEL_TOP} width={312} height={W_KERNEL_BOTTOM - W_KERNEL_TOP} rx={14} />
       </g>
       <Links paths={W_ACCESS} mode="access" />
       <Links paths={W_SYSTEMS} mode="systems" />
       <Links paths={W_EXECUTION} mode="execution" />
       <Links paths={W_OUT} mode="systems" external />
-      <Kernel x={292} y={104} w={312} gap={56} m={m} />
-      <End x={292} y={132} plug={false} />
-      <End x={292} y={420} plug={false} />
+      <Kernel x={292} y={110} w={312} gap={56} m={m} />
+      <End x={292} y={140} plug={false} />
+      <End x={292} y={404} plug={false} />
       <End x={354} y={484} plug={false} />
-      {([[292, 228], [292, 324], [652, 132], [652, 228], [652, 324], [652, 420], [550, 484]] as const).map(([x, y]) => (
+      {([[292, 228], [292, 316], [652, 140], [652, 228], [652, 316], [652, 404], [550, 484]] as const).map(([x, y]) => (
         <End key={`${x},${y}`} x={x} y={y} plug />
       ))}
       <rect className="gate" x={878} y={112} width={14} height={136} rx={3} />
-      <text className="cap" x={868} y={270} textAnchor="end">
+      <text className="cap" x={868} y={268} textAnchor="end">
         {m.gate}
       </text>
-      <Tag x={24} y={96} text="web" plug={false} />
-      <Node x={24} y={104} w={212} h={56} icon="monitor" title={m.web} sub={m.webSub} />
+      <Tag x={24} y={104} text="web" plug={false} />
+      <Node x={24} y={112} w={212} h={56} icon="monitor" title={m.web} sub={m.webSub} />
       <Tag x={24} y={192} text="channel" />
       <LNode x={24} y={200} w={212} h={56} title={m.im} logos={IM} />
-      <Tag x={24} y={288} text="identity · directory" />
-      <LNode x={24} y={296} w={212} h={56} title={m.id} logos={SSO} tail={m.sso} />
-      <Tag x={652} y={96} text="model-provider" />
-      <LNode x={652} y={104} w={212} h={56} title={m.models} logos={SELF_MODELS} tail="vLLM · Ollama" />
+      <Tag x={24} y={280} text="identity · directory" />
+      <LNode x={24} y={288} w={212} h={56} title={m.id} logos={SSO} tail={m.sso} />
+      <Tag x={652} y={104} text="model-provider" />
+      <LNode x={652} y={112} w={212} h={56} title={m.models} logos={SELF_MODELS} tail="vLLM · Ollama" />
       <Tag x={652} y={192} text="connector" />
       <LNode x={652} y={200} w={212} h={56} title={m.internal} logos={CONNECTORS} tail="MCP · OpenAPI" />
-      <Tag x={652} y={288} text="object-store" />
-      <LNode x={652} y={296} w={212} h={56} title={m.store} logos={STORES} tail={m.storeSub} />
-      <Tag x={24} y={384} text="marketplace" plug={false} />
-      <Node x={24} y={392} w={212} h={56} icon="store" title={m.market} sub={m.marketSub} />
-      <Tag x={652} y={384} text="your-plugin" />
-      <Node x={652} y={392} w={212} h={56} icon="plus2" title={m.yours} sub={m.yoursSub} cls="node yours" />
+      <Tag x={652} y={280} text="object-store" />
+      <LNode x={652} y={288} w={212} h={56} title={m.store} logos={STORES} tail={m.storeSub} />
+      <Tag x={24} y={368} text="marketplace" plug={false} />
+      <Node x={24} y={376} w={212} h={56} icon="store" title={m.market} sub={m.marketSub} />
+      <Tag x={652} y={368} text="your-plugin" />
+      <Node x={652} y={376} w={212} h={56} icon="plus2" title={m.yours} sub={m.yoursSub} cls="node yours" />
       <Tag x={260} y={476} text="device" plug={false} />
       <Node x={260} y={484} w={188} h={56} icon="laptop" title={m.laptop} sub="capybara-device" ix={14} />
       <Tag x={456} y={476} text="sandbox" />
       <LNode x={456} y={484} w={188} h={56} title={m.sandbox} logos={SANDBOXES} tail={m.own} />
-      <text className="cap" x={936} y={96}>
+      <text className="cap" x={936} y={104}>
         {m.outside}
       </text>
-      <LNode x={936} y={104} w={192} h={56} title={m.cloud} logos={CLOUD_MODELS} cls="node dim" />
+      <LNode x={936} y={112} w={192} h={56} title={m.cloud} logos={CLOUD_MODELS} cls="node dim" />
       <LNode x={936} y={200} w={192} h={56} title={m.saas} logos={SAAS} cls="node dim" />
     </svg>
   );

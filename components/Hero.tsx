@@ -83,12 +83,7 @@ export function Workspace() {
           <h2>{t.workspace.title}</h2>
           <p>{t.workspace.lead}</p>
         </div>
-        <figure className="shot">
-          <figcaption className="shot-caption">
-            <span>{t.hero.cap}</span>
-          </figcaption>
-          <ProductPreview />
-        </figure>
+        <ProductPreview />
       </div>
     </section>
   );
