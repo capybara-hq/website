@@ -56,38 +56,53 @@ function ApprovalPreview() {
 
 export function Hero() {
   const { t } = useSite();
-  const release = useLatestRelease();
 
   return (
     <div className="hero">
-      <div className="hero-top">
+      <div className="wrap hero-top">
         <div className="hero-copy">
           <p className="hero-category">{t.hero.category}</p>
           <h1>
-            <span>{t.hero.title[0]}</span>
+            <span>{t.hero.title[0]}</span>{" "}
             <span>{t.hero.title[1]}</span>
           </h1>
           <p className="lead">{t.hero.lead}</p>
           <div className="ctas">
-            <a className="btn primary" href="https://github.com/capybara-hq/core">
-              <Icon name="star" />
-              <span>{t.hero.star}</span>
-            </a>
-            <a className="btn secondary" href="#deploy">
+            <a className="btn primary" href="#deploy">
               <span>{t.hero.deploy}</span>
               <Icon name="arrow" />
+            </a>
+            <a className="btn secondary" href="https://github.com/capybara-hq/core">
+              <Icon name="github" />
+              <span>{t.hero.github}</span>
             </a>
           </div>
         </div>
         <ApprovalPreview />
       </div>
-      <figure className="shot">
-        <figcaption className="shot-caption">
-          <span>{t.hero.cap}</span>
-          <a href={RELEASES}>{release ?? t.hero.releases}</a>
-        </figcaption>
-        <ProductPreview />
-      </figure>
     </div>
+  );
+}
+
+export function Workspace() {
+  const { t } = useSite();
+  const release = useLatestRelease();
+
+  return (
+    <section id="workspace">
+      <div className="wrap">
+        <div className="head">
+          <h2>{t.workspace.title}</h2>
+          <p>{t.workspace.lead}</p>
+        </div>
+        <figure className="shot">
+          <figcaption className="shot-caption">
+            <span>{t.hero.cap}</span>
+            <a href={RELEASES}>{release ?? t.hero.releases}</a>
+          </figcaption>
+          <ProductPreview />
+        </figure>
+      </div>
+    </section>
   );
 }

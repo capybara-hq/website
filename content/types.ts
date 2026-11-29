@@ -1,3 +1,5 @@
+import type { PluginGroup } from "@/lib/plugins";
+
 /** A run of text where some parts render as inline `<code>`. */
 export type Rich = ReadonlyArray<string | { code: string }>;
 
@@ -11,12 +13,13 @@ export interface Dict {
     /** The two lines of the headline. */
     title: readonly [string, string];
     lead: string;
-    star: string;
+    github: string;
     deploy: string;
     cap: string;
     releases: string;
     demo: { caption: string; task: string; checked: string; approval: string; action: string };
   };
+  workspace: { title: string; lead: string };
   map: {
     title: string;
     lead: string;
@@ -60,13 +63,19 @@ export interface Dict {
   features: {
     title: string;
     lead: string;
-    items: ReadonlyArray<{ tag: string; title: string; desc: string }>;
+    pillars: readonly [
+      { title: string; desc: string },
+      { title: string; desc: string },
+      { title: string; desc: string },
+    ];
+    items: ReadonlyArray<{ title: string; desc: string }>;
   };
   plugins: {
     title: string;
     lead: string;
-    kinds: ReadonlyArray<{ tag: string; label: string }>;
-    comment: string;
+    groups: Record<PluginGroup, string>;
+    names: Partial<Record<string, string>>;
+    catalog: string;
   };
   deploy: {
     title: string;

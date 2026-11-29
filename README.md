@@ -20,6 +20,10 @@ pnpm build   # static site in out/
 Copy lives in `content/zh.ts` and `content/en.ts`; the live product preview in the hero is
 `public/app/capy-app.js` (Capybara's conversation page, mounted in a shadow root).
 
+For English site copy, use sentence case for headings, navigation, and button labels. Keep
+official spellings such as GitHub, OpenAI, and MCP. Use end punctuation for paragraphs and
+question headings.
+
 ## Contributing
 
 Changes reach `main` through pull requests linked to an issue, like every capybara-hq repository.
