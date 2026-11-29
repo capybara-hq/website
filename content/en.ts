@@ -110,17 +110,30 @@ export const en: Dict = {
   plugins: {
     title: "Build the tools your team needs",
     lead: "Plugins extend Capybara from models, connectors, and execution environments to the pages people work in. Your teams can write their own and install them in your organization.",
-    skill: { title: "Share a skill", desc: "Turn the finance team’s reconciliation rules into a skill so agents can apply the same checks every month." },
-    extension: { title: "Build a plugin", desc: "A teammate can turn connected ledgers and bank statements into a dashboard. Once an admin reviews and enables it, the team can use it inside Capybara." },
+    skill: { title: "Share a skill", desc: "Turn a team’s weekly review checklist into a skill so agents apply the same rules when they prepare an update." },
+    extension: { title: "Build a plugin", desc: "Build a page that brings together project updates or support tickets. An admin can review the plugin and enable it in the team’s workspace." },
     authorGuide: "See an example plugin",
     marketplace: "Official plugins",
-    dashboard: {
-      title: "Finance dashboard",
-      example: "Example plugin",
-      period: "Q2 summary · USD",
-      monthlyRevenue: "Monthly revenue",
-      review: "2 transactions to reconcile",
-      sources: "Sources: monthly ledgers and bank statements",
+    workspace: {
+      example: "Example plugins · Sample data",
+      cases: {
+        operations: {
+          name: "Operations", title: "Operations overview", updated: "Updated by Ops Agent 20 minutes ago",
+          metrics: ["Tasks completed", "On-time delivery", "Open blockers"],
+          chart: "Completed work this week", categories: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+          queue: "Needs attention", items: ["Supplier onboarding", "Regional launch checklist", "Warehouse handoff"],
+          notes: ["Waiting for approval", "Owner needed", "Due today"],
+          sources: "Sources: project tracker and operations inbox",
+        },
+        support: {
+          name: "Support", title: "Customer support queue", updated: "Updated by Support Agent 8 minutes ago",
+          metrics: ["Open tickets", "Median first response", "Resolved today"],
+          chart: "Tickets by priority", categories: ["Urgent", "High", "Normal", "Low"],
+          queue: "Needs a reply", items: ["Export delivery delayed", "Invoice access request", "Workspace invitation failed"],
+          notes: ["Urgent", "High priority", "Normal priority"],
+          sources: "Sources: support inbox and help desk",
+        },
+      },
     },
     groups: {
       models: "Model providers",

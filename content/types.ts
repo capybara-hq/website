@@ -112,13 +112,16 @@ export interface Dict {
     extension: { title: string; desc: string };
     authorGuide: string;
     marketplace: string;
-    dashboard: {
-      title: string;
+    workspace: {
       example: string;
-      period: string;
-      monthlyRevenue: string;
-      review: string;
-      sources: string;
+      cases: Record<"operations" | "support", {
+        name: string; title: string; updated: string;
+        metrics: readonly [string, string, string];
+        chart: string; categories: readonly string[];
+        queue: string; items: readonly [string, string, string];
+        notes: readonly [string, string, string];
+        sources: string;
+      }>;
     };
     groups: Record<PluginGroup, string>;
     names: Partial<Record<string, string>>;

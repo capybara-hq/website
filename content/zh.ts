@@ -110,17 +110,30 @@ export const zh: Dict = {
   plugins: {
     title: "把团队的做法做成工具",
     lead: "从模型、连接器和执行环境，到员工日常使用的页面，Capybara 都能通过插件扩展。团队可以自己编写并在组织里启用。",
-    skill: { title: "共享技能", desc: "把财务团队的对账规则整理成技能，让智能体每个月按同样的口径核对账目。" },
-    extension: { title: "编写插件", desc: "财务同事可以把接入的账目和银行流水汇总成看板。管理员审核并启用后，团队就能在 Capybara 里日常使用。" },
+    skill: { title: "共享技能", desc: "把团队的周度检查清单做成技能，让智能体每次都按同样的规则整理进展。" },
+    extension: { title: "编写插件", desc: "把接入的项目进展或客服工单汇总成页面。管理员审核并启用插件后，团队就能在工作区里直接使用。" },
     authorGuide: "查看插件示例",
     marketplace: "官方插件",
-    dashboard: {
-      title: "财务看板",
-      example: "插件示例",
-      period: "第二季度汇总 · USD",
-      monthlyRevenue: "月度收入",
-      review: "2 笔交易待核对",
-      sources: "数据来源：月度账目和银行流水",
+    workspace: {
+      example: "插件示例 · 示例数据",
+      cases: {
+        operations: {
+          name: "运营", title: "运营总览", updated: "运营智能体于 20 分钟前更新",
+          metrics: ["已完成任务", "准时交付率", "待解决阻塞"],
+          chart: "本周每日完成量", categories: ["周一", "周二", "周三", "周四", "周五"],
+          queue: "待跟进", items: ["供应商入驻", "区域上线检查", "仓库交接"],
+          notes: ["等待审批", "待分配负责人", "今日到期"],
+          sources: "数据来源：项目跟踪器和运营收件箱",
+        },
+        support: {
+          name: "客户支持", title: "客户支持队列", updated: "客服智能体于 8 分钟前更新",
+          metrics: ["待处理工单", "首次响应中位时间", "今日已解决"],
+          chart: "工单优先级分布", categories: ["紧急", "高", "普通", "低"],
+          queue: "待回复", items: ["导出交付延迟", "发票访问申请", "工作区邀请失败"],
+          notes: ["紧急", "高优先级", "普通优先级"],
+          sources: "数据来源：客服收件箱和工单系统",
+        },
+      },
     },
     groups: {
       models: "模型服务",

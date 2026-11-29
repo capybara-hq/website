@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/types";
-import { MONTHLY_AMOUNTS, TOTAL } from "@/lib/finance-demo";
+import { DemoSidebar } from "./DemoSidebar";
 import { Icon } from "./icons";
 import { LogoMark } from "./pixel";
 import { useSite } from "./site";
@@ -22,39 +22,17 @@ const MOMENTS = [
 const LOOP_DURATION = MOMENTS[MOMENTS.length - 1].time + 2500;
 const VISIBLE_FRACTION = 0.15;
 
+const MONTHLY_AMOUNTS = [
+  { revenue: 92400, expenses: 61700 },
+  { revenue: 103200, expenses: 68400 },
+  { revenue: 112800, expenses: 73900 },
+];
+const TOTAL = MONTHLY_AMOUNTS.reduce(
+  (sum, row) => ({ revenue: sum.revenue + row.revenue, expenses: sum.expenses + row.expenses }),
+  { revenue: 0, expenses: 0 },
+);
+
 type Demo = Dict["workspace"]["walkthrough"];
-
-function DemoSidebar({ demo, draft }: { demo: Demo; draft: boolean }) {
-  const { shell } = demo;
-  const navigation = [
-    ["plus", shell.newChat],
-    ["agent", shell.agents],
-    ["spark", shell.skills],
-    ["automations", shell.automations],
-    ["plug", shell.projects],
-    ["more", shell.more],
-  ];
-
-  return (
-    <aside className="demo-sidebar" aria-hidden="true">
-      <div className="demo-brand"><LogoMark width={24} height={17} /><strong>CAPYBARA</strong><Icon name="sidebar" /></div>
-      <div className="demo-org"><span>C</span><strong>Capybara</strong><Icon name="chevron" /></div>
-      <ul className="demo-nav">
-        {navigation.map(([icon, label]) => (
-          <li key={icon} data-active={draft && icon === "plus"}><Icon name={icon} />{label}</li>
-        ))}
-      </ul>
-      <ul className="demo-history">
-        {!draft && <li data-active="true">{shell.session}<Icon name="more" /></li>}
-        {shell.history.map((chat) => <li key={chat}>{chat}</li>)}
-      </ul>
-      <div className="demo-account">
-        <div><Icon name="shield" />{shell.admin}</div>
-        <div><span className="demo-profile">A</span>Alex<span className="demo-theme"><Icon name="sun" /><Icon name="moon" /></span></div>
-      </div>
-    </aside>
-  );
-}
 
 function DemoComposer({ demo, draft }: { demo: Demo; draft: boolean }) {
   return (
@@ -175,7 +153,7 @@ export function ProductPreview() {
       </figcaption>
 
       <div className="demo-workspace" data-preview={showPreview}>
-        <DemoSidebar demo={demo} draft={draft} />
+        <DemoSidebar shell={demo.shell} draft={draft} />
         <div className="demo-conversation" role="region" aria-label={draft ? demo.shell.newChat : demo.shell.session}>
           <div className="demo-pane-heading">
             {draft ? <h3>{demo.shell.newChat}</h3> : (

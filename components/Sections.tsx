@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import type { Rich } from "@/content/types";
-import { MONTHLY_AMOUNTS, TOTAL } from "@/lib/finance-demo";
 import { MARKETPLACE, PLUGIN_GROUPS, type PluginGroup } from "@/lib/plugins";
 import { Icon } from "./icons";
+import { PluginWorkspace } from "./PluginWorkspace";
 import { OverviewMap } from "./OverviewMap";
 import { LogoMark } from "./pixel";
 import { Section } from "./Section";
@@ -55,48 +55,6 @@ export function Features() {
   );
 }
 
-function FinanceDashboard() {
-  const { lang, t } = useSite();
-  const { dashboard } = t.plugins;
-  const { headers, rows } = t.workspace.walkthrough.preview;
-  const number = new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US");
-  const maxRevenue = Math.max(...MONTHLY_AMOUNTS.map(({ revenue }) => revenue));
-
-  return (
-    <figure className="plugin-dashboard">
-      <figcaption className="plugin-dashboard-header">
-        <span><LogoMark width={23} height={16} />{dashboard.title}</span>
-        <span>{dashboard.example}</span>
-      </figcaption>
-      <div className="plugin-dashboard-body">
-        <p className="plugin-dashboard-period">{dashboard.period}</p>
-        <dl className="plugin-metrics">
-          <div><dt>{headers[1]}</dt><dd>{number.format(TOTAL.revenue)}</dd></div>
-          <div><dt>{headers[2]}</dt><dd>{number.format(TOTAL.expenses)}</dd></div>
-        </dl>
-        <div className="plugin-chart">
-          <p>{dashboard.monthlyRevenue}</p>
-          <dl>
-            {MONTHLY_AMOUNTS.map(({ revenue }, index) => (
-              <div key={rows[index]}>
-                <dt>{rows[index]}</dt>
-                <dd>
-                  <span className="plugin-bar" aria-hidden="true"><span style={{ width: `${revenue / maxRevenue * 100}%` }} /></span>
-                  <span>{number.format(revenue)}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-      <div className="plugin-dashboard-footer">
-        <strong><Icon name="automations" />{dashboard.review}</strong>
-        <span>{dashboard.sources}</span>
-      </div>
-    </figure>
-  );
-}
-
 export function Plugins() {
   const { t } = useSite();
   const { plugins } = t;
@@ -117,8 +75,8 @@ export function Plugins() {
               {plugins.authorGuide}<Icon name="arrow" />
             </a>
           </div>
-          <FinanceDashboard />
         </div>
+        <PluginWorkspace />
         <h3 className="plugin-catalog-title">{plugins.marketplace}</h3>
         <div className="plugin-grid">
           {groups.map((key) => (
