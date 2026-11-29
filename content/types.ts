@@ -108,6 +108,18 @@ export interface Dict {
   plugins: {
     title: string;
     lead: string;
+    skill: { title: string; desc: string };
+    extension: { title: string; desc: string };
+    authorGuide: string;
+    marketplace: string;
+    dashboard: {
+      title: string;
+      example: string;
+      period: string;
+      monthlyRevenue: string;
+      review: string;
+      sources: string;
+    };
     groups: Record<PluginGroup, string>;
     names: Partial<Record<string, string>>;
     catalog: string;

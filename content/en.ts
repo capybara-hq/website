@@ -108,8 +108,20 @@ export const en: Dict = {
     ],
   },
   plugins: {
-    title: "Build around the tools you already use",
-    lead: "Choose model providers, connect your business systems, and give agents an environment to run in. The official marketplace includes extensions, connector templates, and skills.",
+    title: "Build the tools your team needs",
+    lead: "Plugins extend Capybara from models, connectors, and execution environments to the pages people work in. Your teams can write their own and install them in your organization.",
+    skill: { title: "Share a skill", desc: "Turn the finance team’s reconciliation rules into a skill so agents can apply the same checks every month." },
+    extension: { title: "Build a plugin", desc: "A teammate can turn connected ledgers and bank statements into a dashboard. Once an admin reviews and enables it, the team can use it inside Capybara." },
+    authorGuide: "See an example plugin",
+    marketplace: "Official plugins",
+    dashboard: {
+      title: "Finance dashboard",
+      example: "Example plugin",
+      period: "Q2 summary · USD",
+      monthlyRevenue: "Monthly revenue",
+      review: "2 transactions to reconcile",
+      sources: "Sources: monthly ledgers and bank statements",
+    },
     groups: {
       models: "Model providers",
       systems: "Systems and connectors",

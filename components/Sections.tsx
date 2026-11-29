@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Rich } from "@/content/types";
+import { MONTHLY_AMOUNTS, TOTAL } from "@/lib/finance-demo";
 import { MARKETPLACE, PLUGIN_GROUPS, type PluginGroup } from "@/lib/plugins";
 import { Icon } from "./icons";
 import { OverviewMap } from "./OverviewMap";
@@ -54,30 +55,90 @@ export function Features() {
   );
 }
 
+function FinanceDashboard() {
+  const { lang, t } = useSite();
+  const { dashboard } = t.plugins;
+  const { headers, rows } = t.workspace.walkthrough.preview;
+  const number = new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US");
+  const maxRevenue = Math.max(...MONTHLY_AMOUNTS.map(({ revenue }) => revenue));
+
+  return (
+    <figure className="plugin-dashboard">
+      <figcaption className="plugin-dashboard-header">
+        <span><LogoMark width={23} height={16} />{dashboard.title}</span>
+        <span>{dashboard.example}</span>
+      </figcaption>
+      <div className="plugin-dashboard-body">
+        <p className="plugin-dashboard-period">{dashboard.period}</p>
+        <dl className="plugin-metrics">
+          <div><dt>{headers[1]}</dt><dd>{number.format(TOTAL.revenue)}</dd></div>
+          <div><dt>{headers[2]}</dt><dd>{number.format(TOTAL.expenses)}</dd></div>
+        </dl>
+        <div className="plugin-chart">
+          <p>{dashboard.monthlyRevenue}</p>
+          <dl>
+            {MONTHLY_AMOUNTS.map(({ revenue }, index) => (
+              <div key={rows[index]}>
+                <dt>{rows[index]}</dt>
+                <dd>
+                  <span className="plugin-bar" aria-hidden="true"><span style={{ width: `${revenue / maxRevenue * 100}%` }} /></span>
+                  <span>{number.format(revenue)}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+      <div className="plugin-dashboard-footer">
+        <strong><Icon name="automations" />{dashboard.review}</strong>
+        <span>{dashboard.sources}</span>
+      </div>
+    </figure>
+  );
+}
+
 export function Plugins() {
   const { t } = useSite();
+  const { plugins } = t;
   const groups = Object.keys(PLUGIN_GROUPS) as PluginGroup[];
 
   return (
-    <Section id="plugins" title={t.plugins.title} lead={t.plugins.lead}>
-      <div className="plugin-grid">
-        {groups.map((key) => (
-          <div className="plugin-group" key={key}>
-            <h3>{t.plugins.groups[key]}</h3>
-            <ul>
-              {PLUGIN_GROUPS[key].map(([name, slug]) => (
-                <li key={slug}>
-                  <a href={`${MARKETPLACE}/tree/main/plugins/${slug}`}>{t.plugins.names[slug] ?? name}</a>
-                </li>
-              ))}
-            </ul>
+    <section id="plugins" aria-labelledby="plugin-title">
+      <div className="wrap">
+        <div className="plugin-story">
+          <div className="plugin-story-copy">
+            <h2 id="plugin-title">{plugins.title}</h2>
+            <p>{plugins.lead}</p>
+            <dl className="plugin-paths">
+              <div><dt>{plugins.skill.title}</dt><dd>{plugins.skill.desc}</dd></div>
+              <div><dt>{plugins.extension.title}</dt><dd>{plugins.extension.desc}</dd></div>
+            </dl>
+            <a className="text-link" href={`${MARKETPLACE}/tree/main/plugins/example-board`}>
+              {plugins.authorGuide}<Icon name="arrow" />
+            </a>
           </div>
-        ))}
+          <FinanceDashboard />
+        </div>
+        <h3 className="plugin-catalog-title">{plugins.marketplace}</h3>
+        <div className="plugin-grid">
+          {groups.map((key) => (
+            <div className="plugin-group" key={key}>
+              <h4>{plugins.groups[key]}</h4>
+              <ul>
+                {PLUGIN_GROUPS[key].map(([name, slug]) => (
+                  <li key={slug}>
+                    <a href={`${MARKETPLACE}/tree/main/plugins/${slug}`}>{plugins.names[slug] ?? name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <a className="text-link" href={MARKETPLACE}>
+          {plugins.catalog}<Icon name="arrow" />
+        </a>
       </div>
-      <a className="text-link" href={MARKETPLACE}>
-        {t.plugins.catalog}<Icon name="arrow" />
-      </a>
-    </Section>
+    </section>
   );
 }
 

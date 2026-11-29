@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/types";
+import { MONTHLY_AMOUNTS, TOTAL } from "@/lib/finance-demo";
 import { Icon } from "./icons";
 import { LogoMark } from "./pixel";
 import { useSite } from "./site";
@@ -20,16 +21,6 @@ const MOMENTS = [
 ] as const;
 const LOOP_DURATION = MOMENTS[MOMENTS.length - 1].time + 2500;
 const VISIBLE_FRACTION = 0.15;
-
-const MONTHLY_AMOUNTS = [
-  { revenue: 92400, expenses: 61700 },
-  { revenue: 103200, expenses: 68400 },
-  { revenue: 112800, expenses: 73900 },
-];
-const TOTAL = MONTHLY_AMOUNTS.reduce(
-  (sum, row) => ({ revenue: sum.revenue + row.revenue, expenses: sum.expenses + row.expenses }),
-  { revenue: 0, expenses: 0 },
-);
 
 type Demo = Dict["workspace"]["walkthrough"];
 
@@ -98,6 +89,7 @@ export function ProductPreview() {
   const { lang, t } = useSite();
   const { walkthrough: demo } = t.workspace;
   const preview = useRef<HTMLElement>(null);
+  const transcript = useRef<HTMLDivElement>(null);
   const elapsed = useRef(0);
   const [frame, setFrame] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -149,6 +141,11 @@ export function ProductPreview() {
     return () => cancelAnimationFrame(animation);
   }, [playing]);
 
+  useEffect(() => {
+    const thread = transcript.current;
+    if (thread) thread.scrollTop = thread.scrollHeight;
+  }, [frame]);
+
   function replay() {
     elapsed.current = 0;
     setFrame(0);
@@ -195,54 +192,56 @@ export function ProductPreview() {
             )}
           </div>
           <div className="demo-panel" data-draft={draft}>
-            {frame > 0 && <p className="demo-message">{demo.request}</p>}
-            {frame > 0 && (
-              <div className="demo-run">
-                <p className="demo-run-label">
-                  {sent ? <Icon name="check" /> : <span className="demo-spinner" aria-hidden="true" />}
-                  {sent ? demo.sent : confirming ? demo.waiting : demo.running}
-                </p>
-                <ol className="demo-log">
-                  {tools.slice(0, frame).map((tool) => (
-                    <li key={tool.scene} data-busy={scene === tool.scene}>
-                      <span className="demo-log-mark" aria-hidden="true">
-                        <Icon name={tool.icon} />
-                      </span>
-                      <div><strong>{tool.label}</strong><p>{tool.detail}</p></div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-            {showFile && (
-              <div className="demo-attachment" data-selected={showPreview}>
-                <span className="demo-file-badge" aria-hidden="true">XLSX</span>
-                <span><strong>{demo.file}</strong><small>{demo.attachment}</small></span>
-                <Icon name="arrow" />
-                {(scene === "point" || scene === "preview") && (
-                  <svg className="demo-pointer" data-clicked={showPreview} viewBox="0 0 28 28" aria-hidden="true">
-                    <path d="M4 3 25 15l-10 2-5 8Z" />
-                  </svg>
+            {!draft && (
+              <div className="demo-thread" ref={transcript} role="group" tabIndex={0} aria-label={demo.shell.session}>
+                <p className="demo-message">{demo.request}</p>
+                <div className="demo-run">
+                  <p className="demo-run-label">
+                    {sent ? <Icon name="check" /> : <span className="demo-spinner" aria-hidden="true" />}
+                    {sent ? demo.sent : confirming ? demo.waiting : demo.running}
+                  </p>
+                  <ol className="demo-log">
+                    {tools.slice(0, frame).map((tool) => (
+                      <li key={tool.scene} data-busy={scene === tool.scene}>
+                        <span className="demo-log-mark" aria-hidden="true">
+                          <Icon name={tool.icon} />
+                        </span>
+                        <div><strong>{tool.label}</strong><p>{tool.detail}</p></div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                {showFile && (
+                  <div className="demo-attachment" data-selected={showPreview}>
+                    <span className="demo-file-badge" aria-hidden="true">XLSX</span>
+                    <span><strong>{demo.file}</strong><small>{demo.attachment}</small></span>
+                    <Icon name="arrow" />
+                    {(scene === "point" || scene === "preview") && (
+                      <svg className="demo-pointer" data-clicked={showPreview} viewBox="0 0 28 28" aria-hidden="true">
+                        <path d="M4 3 25 15l-10 2-5 8Z" />
+                      </svg>
+                    )}
+                  </div>
                 )}
-              </div>
-            )}
-            {confirming && (
-              <div className="demo-approval">
-                <Icon name="shield" />
-                <span>{demo.approval}</span>
-                <span className="demo-approve" aria-hidden="true">
-                  {demo.allow}
-                  <svg className="demo-approve-pointer demo-pointer" viewBox="0 0 28 28">
-                    <path d="M4 3 25 15l-10 2-5 8Z" />
-                  </svg>
-                </span>
-              </div>
-            )}
-            {(uploading || sent) && (
-              <div className="demo-delivery" data-sent={sent}>
-                <img src="/logos/slack.svg" width={16} height={16} alt="" />
-                <div><strong>Slack</strong><p>{sent ? demo.delivered : demo.upload}</p></div>
-                {sent ? <Icon name="check" /> : <span className="demo-spinner" aria-hidden="true" />}
+                {confirming && (
+                  <div className="demo-approval">
+                    <Icon name="shield" />
+                    <span>{demo.approval}</span>
+                    <span className="demo-approve" aria-hidden="true">
+                      {demo.allow}
+                      <svg className="demo-approve-pointer demo-pointer" viewBox="0 0 28 28">
+                        <path d="M4 3 25 15l-10 2-5 8Z" />
+                      </svg>
+                    </span>
+                  </div>
+                )}
+                {(uploading || sent) && (
+                  <div className="demo-delivery" data-sent={sent}>
+                    <img src="/logos/slack.svg" width={16} height={16} alt="" />
+                    <div><strong>Slack</strong><p>{sent ? demo.delivered : demo.upload}</p></div>
+                    {sent ? <Icon name="check" /> : <span className="demo-spinner" aria-hidden="true" />}
+                  </div>
+                )}
               </div>
             )}
             <DemoComposer demo={demo} draft={draft} />
@@ -260,7 +259,7 @@ export function ProductPreview() {
               </span>
             </div>
             <div className="demo-sheet-tabs" aria-hidden="true"><span>{demo.preview.sheet}</span><small>USD</small></div>
-            <div className="demo-workbook">
+            <div className="demo-workbook" role="group" tabIndex={0} aria-label={demo.preview.sheet}>
               <table className="demo-sheet" aria-label={demo.preview.sheet}>
                 <thead>
                   <tr className="demo-columns" aria-hidden="true">

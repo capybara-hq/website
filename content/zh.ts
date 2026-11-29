@@ -108,8 +108,20 @@ export const zh: Dict = {
     ],
   },
   plugins: {
-    title: "围绕你已有的工具扩展平台",
-    lead: "选择模型服务、接入业务系统，并为智能体配置执行环境。官方插件市场提供扩展、连接器模板和技能。",
+    title: "把团队的做法做成工具",
+    lead: "从模型、连接器和执行环境，到员工日常使用的页面，Capybara 都能通过插件扩展。团队可以自己编写并在组织里启用。",
+    skill: { title: "共享技能", desc: "把财务团队的对账规则整理成技能，让智能体每个月按同样的口径核对账目。" },
+    extension: { title: "编写插件", desc: "财务同事可以把接入的账目和银行流水汇总成看板。管理员审核并启用后，团队就能在 Capybara 里日常使用。" },
+    authorGuide: "查看插件示例",
+    marketplace: "官方插件",
+    dashboard: {
+      title: "财务看板",
+      example: "插件示例",
+      period: "第二季度汇总 · USD",
+      monthlyRevenue: "月度收入",
+      review: "2 笔交易待核对",
+      sources: "数据来源：月度账目和银行流水",
+    },
     groups: {
       models: "模型服务",
       systems: "业务系统与连接器",
