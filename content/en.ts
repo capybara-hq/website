@@ -40,6 +40,13 @@ export const en: Dict = {
       approval: "Allow Slack to send the report to Stella?",
       allow: "Allow once",
       upload: "Uploading to Stella’s direct messages…",
+      shell: {
+        newChat: "New chat", agents: "Agents", skills: "Skills · Connectors", automations: "Automations",
+        projects: "Projects", more: "More", admin: "Admin console",
+        greeting: "Good morning, Alex", chooseAgent: "Choose an agent to get started",
+        session: "Q2 financial report", history: ["Invoice reconciliation", "Review monthly expenses", "Vendor summary"],
+        freeMode: "Free mode", approvalMode: "Request approval",
+      },
       preview: {
         title: "File preview",
         sheet: "Q2 summary",

@@ -40,6 +40,13 @@ export const zh: Dict = {
       approval: "允许 Slack 把报告发给 Stella？",
       allow: "允许一次",
       upload: "正在向 Stella 的私信上传表格…",
+      shell: {
+        newChat: "新会话", agents: "智能体", skills: "技能 · 连接器", automations: "自动化",
+        projects: "项目", more: "更多", admin: "管理后台",
+        greeting: "早上好，Alex", chooseAgent: "选一个智能体开始",
+        session: "第二季度财务报告", history: ["发票核对", "月度支出审查", "供应商汇总"],
+        freeMode: "自由模式", approvalMode: "请求批准",
+      },
       preview: {
         title: "文件预览",
         sheet: "第二季度汇总",

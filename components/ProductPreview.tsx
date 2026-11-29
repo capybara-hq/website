@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Dict } from "@/content/types";
 import { Icon } from "./icons";
 import { LogoMark } from "./pixel";
 import { useSite } from "./site";
@@ -28,6 +29,69 @@ const TOTAL = MONTHLY_AMOUNTS.reduce(
   { revenue: 0, expenses: 0 },
 );
 
+type Demo = Dict["workspace"]["walkthrough"];
+
+function DemoSidebar({ demo, draft }: { demo: Demo; draft: boolean }) {
+  const { shell } = demo;
+  const navigation = [
+    ["plus", shell.newChat],
+    ["agent", shell.agents],
+    ["spark", shell.skills],
+    ["automations", shell.automations],
+    ["plug", shell.projects],
+    ["more", shell.more],
+  ];
+
+  return (
+    <aside className="demo-sidebar" aria-hidden="true">
+      <div className="demo-brand"><LogoMark width={24} height={17} /><strong>CAPYBARA</strong><Icon name="sidebar" /></div>
+      <div className="demo-org"><span>C</span><strong>Capybara</strong><Icon name="chevron" /></div>
+      <ul className="demo-nav">
+        {navigation.map(([icon, label]) => (
+          <li key={icon} data-active={draft && icon === "plus"}><Icon name={icon} />{label}</li>
+        ))}
+      </ul>
+      <ul className="demo-history">
+        {!draft && <li data-active="true">{shell.session}<Icon name="more" /></li>}
+        {shell.history.map((chat) => <li key={chat}>{chat}</li>)}
+      </ul>
+      <div className="demo-account">
+        <div><Icon name="shield" />{shell.admin}</div>
+        <div><span className="demo-profile">A</span>Alex<span className="demo-theme"><Icon name="sun" /><Icon name="moon" /></span></div>
+      </div>
+    </aside>
+  );
+}
+
+function DemoComposer({ demo, draft }: { demo: Demo; draft: boolean }) {
+  return (
+    <div className="demo-compose-area" aria-hidden="true">
+      {draft && (
+        <div className="demo-welcome">
+          <div className="demo-greeting">
+            <LogoMark width={29} height={21} />
+            <div><strong>{demo.shell.greeting}</strong><p>{demo.shell.chooseAgent}</p></div>
+          </div>
+          <span className="demo-agent-chip"><Icon name="agent" />{demo.agent}</span>
+        </div>
+      )}
+      <div className="demo-device">
+        <span><Icon name="laptop" />MacBook-Pro.local{draft && <Icon name="chevron" />}</span>
+        {draft && <span>{demo.shell.freeMode}<Icon name="chevron" /></span>}
+      </div>
+      <div className="demo-composer" data-draft={draft}>
+        <p>{draft ? demo.request : demo.composer}</p>
+        <div className="demo-composer-tools">
+          <Icon name="plus" />
+          <span className="demo-approval-mode"><Icon name="shield" />{demo.shell.approvalMode}<Icon name="chevron" /></span>
+          <span className="demo-model">DeepSeek Flash<Icon name="chevron" /></span>
+          <span className="demo-composer-send"><Icon name="send" /></span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProductPreview() {
   const { lang, t } = useSite();
   const { walkthrough: demo } = t.workspace;
@@ -36,6 +100,7 @@ export function ProductPreview() {
   const [playing, setPlaying] = useState(false);
   const lastFrame = MOMENTS.length - 1;
   const scene = MOMENTS[frame].scene;
+  const draft = scene === "draft";
   const sent = scene === "sent";
   const showFile = frame >= 4;
   const showPreview = frame >= 6;
@@ -90,13 +155,23 @@ export function ProductPreview() {
       </div>
 
       <div className="demo-workspace" data-preview={showPreview}>
-        <div className="demo-conversation" role="region" aria-label={demo.agent}>
+        <DemoSidebar demo={demo} draft={draft} />
+        <div className="demo-conversation" role="region" aria-label={draft ? demo.shell.newChat : demo.shell.session}>
           <div className="demo-pane-heading">
-            <LogoMark width={24} height={17} />
-            <span>Capybara</span><span className="demo-divider" aria-hidden="true">/</span>
-            <h3>{demo.agent}</h3>
+            {draft ? <h3>{demo.shell.newChat}</h3> : (
+              <>
+                <span className="demo-breadcrumb-org">capybara</span><span className="demo-breadcrumb-org" aria-hidden="true">/</span>
+                <span className="demo-breadcrumb-agent"><Icon name="agent" />{demo.agent}</span><span aria-hidden="true">/</span>
+                <h3>{demo.shell.session}</h3>
+                <span className="demo-pane-tools" aria-hidden="true">
+                  <Icon name="sidebar" />
+                  <span data-active={showPreview}><Icon name="file" /></span>
+                  <Icon name="plug" />
+                </span>
+              </>
+            )}
           </div>
-          <div className="demo-panel">
+          <div className="demo-panel" data-draft={draft}>
             {frame > 0 && <p className="demo-message">{demo.request}</p>}
             {frame > 0 && (
               <div className="demo-run">
@@ -147,24 +222,22 @@ export function ProductPreview() {
                 {sent ? <Icon name="check" /> : <span className="demo-spinner" aria-hidden="true" />}
               </div>
             )}
-            <div className="demo-composer" data-draft={frame === 0} aria-hidden="true">
-              <span>{frame === 0 ? demo.request : demo.composer}</span>
-              <span className="demo-composer-send"><Icon name="send" /></span>
-            </div>
+            <DemoComposer demo={demo} draft={draft} />
           </div>
         </div>
 
         {showPreview && (
           <div className="demo-preview" role="region" aria-label={demo.preview.title}>
             <div className="demo-pane-heading">
-              <h3>{demo.preview.title}</h3>
-              <span className="demo-preview-close" aria-hidden="true"><Icon name="x" /></span>
+              <span className="demo-preview-format" aria-hidden="true">XLSX</span>
+              <h3>{demo.file}</h3>
+              <span className="demo-file-version" aria-hidden="true">v1</span>
+              <span className="demo-pane-tools" aria-hidden="true">
+                <Icon name="download" /><Icon name="expand" /><Icon name="x" />
+              </span>
             </div>
+            <div className="demo-sheet-tabs" aria-hidden="true"><span>{demo.preview.sheet}</span><small>USD</small></div>
             <div className="demo-workbook">
-              <div className="demo-workbook-title">
-                <span className="demo-file-badge" aria-hidden="true">XLSX</span>
-                <strong>{demo.file}</strong>
-              </div>
               <table className="demo-sheet" aria-label={demo.preview.sheet}>
                 <thead>
                   <tr className="demo-columns" aria-hidden="true">
@@ -187,7 +260,7 @@ export function ProductPreview() {
                   ))}
                 </tbody>
               </table>
-              <div className="demo-sheet-footer"><span>{demo.preview.sheet}</span><span>USD</span></div>
+              <div className="demo-sheet-blank" aria-hidden="true" />
             </div>
           </div>
         )}

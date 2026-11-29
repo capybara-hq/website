@@ -46,6 +46,13 @@ export interface Dict {
       approval: string;
       allow: string;
       upload: string;
+      shell: {
+        newChat: string; agents: string; skills: string; automations: string;
+        projects: string; more: string; admin: string;
+        greeting: string; chooseAgent: string;
+        session: string; history: readonly string[];
+        freeMode: string; approvalMode: string;
+      };
       preview: {
         title: string;
         sheet: string;
