@@ -1,28 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Icon } from "./icons";
 import { LogoMark } from "./pixel";
 import { ProductPreview } from "./ProductPreview";
 import { useSite } from "./site";
 
-const RELEASES = "https://github.com/capybara-hq/core/releases";
-const RELEASES_API = "https://api.github.com/repos/capybara-hq/core/releases?per_page=1";
-
-function useLatestRelease(): string | undefined {
-  const [tag, setTag] = useState<string>();
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(RELEASES_API, { signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : []))
-      .then((releases: Array<{ tag_name?: string }>) => {
-        if (!controller.signal.aborted) setTag(releases[0]?.tag_name);
-      })
-      .catch(() => {});
-    return () => controller.abort();
-  }, []);
-  return tag;
-}
+const DEMO_VERSION = "v0.1.0-rc.148";
+const DEMO_RELEASE = `https://github.com/capybara-hq/core/releases/tag/${DEMO_VERSION}`;
 
 function ApprovalPreview() {
   const { t } = useSite();
@@ -86,7 +70,6 @@ export function Hero() {
 
 export function Workspace() {
   const { t } = useSite();
-  const release = useLatestRelease();
 
   return (
     <section id="workspace">
@@ -98,7 +81,7 @@ export function Workspace() {
         <figure className="shot">
           <figcaption className="shot-caption">
             <span>{t.hero.cap}</span>
-            <a href={RELEASES}>{release ?? t.hero.releases}</a>
+            <a href={DEMO_RELEASE}>{DEMO_VERSION}</a>
           </figcaption>
           <ProductPreview />
         </figure>

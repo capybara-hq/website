@@ -12,6 +12,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useSite();
   const links: [string, string][] = [
     ["#features", t.nav.features],
+    ["#workspace", t.nav.workspace],
     ["#map", t.nav.map],
     ["#plugins", t.nav.plugins],
     ["#deploy", t.nav.deploy],

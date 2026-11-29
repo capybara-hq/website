@@ -1,86 +1,73 @@
 "use client";
 
-import Script from "next/script";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useResolvedTheme, useSite } from "./site";
+import { useEffect, useState } from "react";
+import { useSite } from "./site";
 
-interface CapyApp {
-  fonts: string;
-  css: string;
-  zh: string;
-  en: string;
-}
+const SCENES = ["assign", "run", "approve", "replay"] as const;
+const SCENE_DURATION = 3600;
 
-declare global {
-  interface Window {
-    CAPY_APP?: CapyApp;
-  }
-}
-
-/**
- * The live product preview: Capybara's real conversation page (DOM and scoped CSS from
- * /app/capy-app.js) mounted in a shadow root, matched to the page's theme and language.
- */
 export function ProductPreview() {
-  const { lang } = useSite();
-  const theme = useResolvedTheme();
-  const hostRef = useRef<HTMLDivElement>(null);
-  const renderedLang = useRef<string | null>(null);
-  const [app, setApp] = useState<CapyApp | null>(null);
-  const [size, setSize] = useState<"" | "medium" | "narrow">("");
-
-  const onLoad = useCallback(() => {
-    const capy = window.CAPY_APP;
-    if (!capy) return;
-    if (!document.getElementById("capy-fonts")) {
-      const f = document.createElement("style");
-      f.id = "capy-fonts";
-      f.textContent = capy.fonts;
-      document.head.append(f);
-    }
-    setApp(capy);
-  }, []);
-
-  // The script may already be there (client navigation, strict-mode remount).
-  useEffect(() => {
-    if (window.CAPY_APP) onLoad();
-  }, [onLoad]);
-
-  // Size classes by the frame's own width, not the window's: full above 1040, no side panel
-  // from 720, conversation only below.
-  useEffect(() => {
-    const host = hostRef.current;
-    if (!host?.parentElement) return;
-    const fit = () => {
-      const w = host.clientWidth;
-      setSize(w < 720 ? "narrow" : w < 1040 ? "medium" : "");
-    };
-    const ro = new ResizeObserver(fit);
-    ro.observe(host.parentElement);
-    return () => ro.disconnect();
-  }, []);
+  const { lang, t } = useSite();
+  const { walkthrough } = t.workspace;
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const last = SCENES.length - 1;
 
   useEffect(() => {
-    const host = hostRef.current;
-    if (!host || !app) return;
-    const root = host.shadowRoot ?? host.attachShadow({ mode: "open" });
-    if (renderedLang.current !== lang) {
-      root.innerHTML = `<style>${app.css}</style>${app[lang]}`;
-      renderedLang.current = lang;
-    }
-  }, [app, lang]);
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      if (active === last) setPlaying(false);
+      else setActive(active + 1);
+    }, SCENE_DURATION);
+    return () => window.clearTimeout(timer);
+  }, [active, last, playing]);
+
+  function togglePlayback() {
+    if (!playing && active === last) setActive(0);
+    setPlaying(!playing);
+  }
 
   return (
-    <>
-      <div
-        id="app"
-        ref={hostRef}
-        className={size ? `app-host ${size}` : "app-host"}
-        data-theme={app ? theme : undefined}
-        role="img"
-        aria-label="Capybara"
-      />
-      <Script src="/app/capy-app.js" strategy="afterInteractive" onLoad={onLoad} />
-    </>
+    <div className="walkthrough">
+      <div className="walkthrough-toolbar">
+        <div className="walkthrough-steps" role="group" aria-label={walkthrough.label}>
+          {walkthrough.scenes.map((scene, index) => (
+            <button
+              key={SCENES[index]}
+              type="button"
+              aria-pressed={active === index}
+              onClick={() => {
+                setPlaying(false);
+                setActive(index);
+              }}
+            >
+              <span aria-hidden="true">{index + 1}</span>
+              {scene.title}
+            </button>
+          ))}
+        </div>
+        <button className="walkthrough-play" type="button" onClick={togglePlayback}>
+          {playing ? walkthrough.pause : active === last ? walkthrough.restart : walkthrough.play}
+        </button>
+      </div>
+      <div className="walkthrough-screen">
+        {SCENES.map((scene, index) => (
+          <picture key={scene} data-active={active === index} aria-hidden={active !== index}>
+            <source media="(max-width: 560px)" srcSet={`/app/${lang}-${scene}-mobile.webp`} />
+            <img
+              src={`/app/${lang}-${scene}.webp`}
+              alt={walkthrough.scenes[index].image}
+              loading="lazy"
+              decoding="async"
+              width={1300}
+              height={790}
+            />
+          </picture>
+        ))}
+      </div>
+      <p className="walkthrough-note" aria-live={playing ? "off" : "polite"}>
+        {walkthrough.scenes[active].description}
+      </p>
+    </div>
   );
 }

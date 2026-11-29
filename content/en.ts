@@ -1,7 +1,7 @@
 import type { Dict } from "./types";
 
 export const en: Dict = {
-  nav: { map: "Architecture", features: "Features", plugins: "Plugins", deploy: "Deploy", docs: "Docs", contact: "Community" },
+  nav: { map: "Architecture", features: "Features", workspace: "Demo", plugins: "Plugins", deploy: "Deploy", docs: "Docs", contact: "Community" },
   theme: { system: "System", light: "Light", dark: "Dark" },
   hero: {
     category: "Open-source enterprise AI agent platform",
@@ -10,7 +10,6 @@ export const en: Dict = {
     github: "View on GitHub",
     deploy: "Try with Docker",
     cap: "Capybara workspace · sample data",
-    releases: "Releases",
     demo: {
       caption: "Example workflow",
       task: "Reconcile the September ledger",
@@ -20,10 +19,23 @@ export const en: Dict = {
     },
   },
   workspace: {
-    title: "See the work as it happens",
-    lead: "Follow the conversation, tool calls, files and background work in one workspace.",
+    title: "From assignment to replay",
+    lead: "Follow a Finance task through the Capybara workspace, from the first handoff to a replay of the agent run.",
+    walkthrough: {
+      label: "Workflow steps",
+      play: "Play demo",
+      pause: "Pause",
+      restart: "Restart demo",
+      scenes: [
+        { title: "Assign", image: "A Finance project item assigned to the Close assistant", description: "Assign a project item to a responsible person and an agent. The assignment opens a conversation for that task." },
+        { title: "Run", image: "The Close assistant working in the item’s conversation", description: "The agent works in the item’s conversation and records its progress." },
+        { title: "Approve", image: "A pending approval for the project item", description: "Moving the item to Ready requires a human decision. The item waits at the gate until a reviewer approves it." },
+        { title: "Replay", image: "Completed replay in Evals showing a difference in tool calls", description: "Compare the candidate’s tool calls and response with the original. A full replay uses recorded tool results and makes no live tool calls." },
+      ],
+    },
   },
   map: {
+    trace: { label: "Highlight connections", all: "All routes", access: "Access", systems: "Systems", execution: "Execution" },
     title: "Choose where everything runs",
     lead: "People use Capybara on the web, on desktop and mobile, or in chat. This example shows how models, tools and devices can connect inside or outside your network.",
     edge: "Your infrastructure",

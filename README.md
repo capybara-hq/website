@@ -2,8 +2,9 @@
 
 The source of [capybarahq.com](https://capybarahq.com), the website of
 [Capybara](https://github.com/capybara-hq/core), the open-source enterprise AI agent platform.
-The site introduces the platform, its plugin ecosystem and deployment options in English by
-default, with a Simplified Chinese language option.
+The site introduces the platform, its plugin ecosystem, and deployment options in English and
+Simplified Chinese. First-time visitors see Chinese when their browser prefers Chinese, and English
+otherwise. The site remembers a manual language selection.
 
 Deployed on Vercel from `main`; every pull request gets a preview deployment.
 
@@ -17,8 +18,10 @@ pnpm dev     # http://localhost:3000
 pnpm build   # static site in out/
 ```
 
-Copy lives in `content/zh.ts` and `content/en.ts`; the live product preview in the hero is
-`public/app/capy-app.js` (Capybara's conversation page, mounted in a shadow root).
+Copy lives in `content/zh.ts` and `content/en.ts`. The workspace walkthrough uses captures in
+`public/app/` from Capybara v0.1.0-rc.148 with the official Projects plugin v0.1.0-rc.7.
+Desktop and mobile frames show a synthetic Finance task, a scripted model's conversation, a
+human approval gate, and a completed evaluation replay.
 
 For English site copy, use sentence case for headings, navigation, and button labels. Keep
 official spellings such as GitHub, OpenAI, and MCP. Use end punctuation for paragraphs and

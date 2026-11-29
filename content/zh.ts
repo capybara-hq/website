@@ -1,7 +1,7 @@
 import type { Dict } from "./types";
 
 export const zh: Dict = {
-  nav: { map: "架构", features: "特性", plugins: "插件", deploy: "部署", docs: "文档", contact: "社区" },
+  nav: { map: "架构", features: "特性", workspace: "演示", plugins: "插件", deploy: "部署", docs: "文档", contact: "社区" },
   theme: { system: "跟随系统", light: "浅色", dark: "深色" },
   hero: {
     category: "开源企业智能体平台",
@@ -10,7 +10,6 @@ export const zh: Dict = {
     github: "查看 GitHub",
     deploy: "用 Docker 试用",
     cap: "Capybara 工作区 · 示例数据",
-    releases: "发布版本",
     demo: {
       caption: "流程示例",
       task: "核对九月账目",
@@ -20,10 +19,23 @@ export const zh: Dict = {
     },
   },
   workspace: {
-    title: "看得到工作如何推进",
-    lead: "在同一个工作区查看对话、工具调用、文件和后台任务。",
+    title: "从项目指派到运行回放",
+    lead: "跟着一项财务任务，看看它如何在 Capybara 里从指派推进到回放。",
+    walkthrough: {
+      label: "流程步骤",
+      play: "播放演示",
+      pause: "暂停",
+      restart: "重新播放",
+      scenes: [
+        { title: "项目指派", image: "项目任务指派给结账助手", description: "为事项选择负责人和执行智能体。指派后，平台为该事项开启对话。" },
+        { title: "智能体执行", image: "结账助手在事项对话中工作", description: "智能体在事项对应的对话中开展工作并记录进展。" },
+        { title: "人工审批", image: "项目事项中等待处理的审批请求", description: "事项进入就绪状态前需要人工确认。审批通过后，才能跨过该关卡。" },
+        { title: "运行回放", image: "评测页面显示回放已完成，并标出工具调用差异", description: "将候选方案的工具调用和回答与原始运行比较。完整回放使用记录的工具结果，不再次调用真实工具。" },
+      ],
+    },
   },
   map: {
+    trace: { label: "高亮连接路径", all: "全部路径", access: "访问", systems: "业务系统", execution: "执行环境" },
     title: "决定每项能力在哪里运行",
     lead: "员工可以通过网页、桌面、手机和聊天软件使用 Capybara。图中展示了模型、工具和设备如何在内网或外部环境中接入。",
     edge: "自有基础设施",

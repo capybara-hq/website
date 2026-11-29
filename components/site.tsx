@@ -40,15 +40,17 @@ function applyTheme(theme: Theme) {
 }
 
 export function SiteProvider({ children }: { children: ReactNode }) {
-  // The static HTML is rendered in English. Restore an explicit language choice after hydration.
+  // Restore an explicit choice or detect the browser language after the static HTML hydrates.
   const [lang, setLangState] = useState<Lang>("en");
   const [theme, setThemeState] = useState<Theme>("system");
 
   useEffect(() => {
     const t = document.documentElement.dataset.theme;
     setThemeState(t === "light" || t === "dark" ? t : "system");
-    const l = read("lang");
-    if (l === "zh" || l === "en") setLangState(l);
+    const storedLanguage = read("lang");
+    const browserLanguage = navigator.language || navigator.languages?.[0] || "";
+    const detectedLanguage = /^(zh|cmn|yue)(-|$)/i.test(browserLanguage) ? "zh" : "en";
+    setLangState(storedLanguage === "zh" || storedLanguage === "en" ? storedLanguage : detectedLanguage);
   }, []);
 
   useEffect(() => {
@@ -74,18 +76,4 @@ export function useSite(): Site {
   const site = useContext(SiteContext);
   if (!site) throw new Error("useSite outside SiteProvider");
   return site;
-}
-
-/** The theme actually shown: the chosen one, or the system's when following it. */
-export function useResolvedTheme(): "light" | "dark" {
-  const { theme } = useSite();
-  const [systemLight, setSystemLight] = useState(false);
-  useEffect(() => {
-    const mq = matchMedia("(prefers-color-scheme: light)");
-    const update = () => setSystemLight(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  return theme === "system" ? (systemLight ? "light" : "dark") : theme;
 }
