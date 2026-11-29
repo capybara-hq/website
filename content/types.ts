@@ -39,11 +39,12 @@ export interface Dict {
       noProject: string;
       issue: string;
       issueId: string;
-      issueSource: string;
+      running: string;
       note: string;
       setup: { description: string; run: string };
-      fix: { read: string; change: string; verify: string };
+      fix: { thought: string; plan: string; read: string; change: string; verify: string };
       browser: {
+        title: string; preview: string; checking: string; checkedStatus: string;
         opened: string; checked: string; comparison: string; before: string; after: string;
         formTitle: string; email: string; send: string; passed: string; failed: string; next: string;
       };
