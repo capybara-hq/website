@@ -1,7 +1,7 @@
 import type { Dict } from "./types";
 
 export const en: Dict = {
-  nav: { map: "Architecture", features: "Use cases", workspace: "Demo", plugins: "Plugins", deploy: "Deploy", docs: "Docs", contact: "Community" },
+  nav: { map: "Architecture", features: "Features", workspace: "Demo", plugins: "Plugins", deploy: "Deploy", docs: "Docs", contact: "Community" },
   theme: { system: "System", light: "Light", dark: "Dark" },
   hero: {
     category: "Open-source enterprise AI agent platform",
@@ -47,24 +47,6 @@ export const en: Dict = {
         headers: ["Month", "Revenue", "Expenses", "Net income"],
         rows: ["April", "May", "June", "Total"],
       },
-    },
-  },
-  workflows: {
-    title: "From everyday tasks to work you can share",
-    lead: "Give an agent the context it needs, review its work together, and hand off the result.",
-    finance: {
-      title: "Finance",
-      desc: "Turn monthly ledgers into a report. Open the spreadsheet in the conversation, review the totals, and approve the Slack handoff.",
-      output: "Quarterly financial report",
-    },
-    operations: {
-      title: "Operations",
-      desc: "Schedule an agent to pull together project updates and open decisions. Review the briefing before the weekly team meeting.",
-      output: "Weekly operations briefing",
-    },
-    engineering: {
-      title: "Engineering",
-      desc: "Hand a GitHub issue to an agent and review the proposed code change with your team.",
     },
   },
   map: {
@@ -120,7 +102,7 @@ export const en: Dict = {
       { title: "Assign work to people and agents", desc: "The Projects plugin lets you assign an item to a person and optionally an agent. Require sign-off at specific workflow stages and keep decisions and artifacts with the item." },
       { title: "Run agents on schedules and events", desc: "Schedule recurring tasks or respond to events from installed plugins. For example, a project assignment can start work in that item’s conversation." },
       { title: "Carry work across conversations", desc: "Reference files from your personal library in a conversation. With the Memory plugin, an agent can recall notes from its past work with you." },
-      { title: "Work in a browser", desc: "Use the Browser plugin to let agents work in a browser on a connected device. Follow the live view and take over when your input is needed." },
+      { title: "Work in a browser", desc: "Use the Browser plugin to let agents work in a browser on a connected device. Follow the live view and take over when needed. For example, an engineering team can use it to verify a code change in a local preview." },
       { title: "Connect systems with the right credentials", desc: "Connect internal APIs through MCP or OpenAPI. Depending on the connector, use shared credentials or let members authorize their own accounts." },
       { title: "Work from the tools teams already use", desc: "Work in the web app or connect Slack, Lark, and Telegram through channel plugins. The desktop and mobile clients open your own Capybara deployment." },
     ],

@@ -54,13 +54,6 @@ export interface Dict {
       };
     };
   };
-  workflows: {
-    title: string;
-    lead: string;
-    finance: { title: string; desc: string; output: string };
-    operations: { title: string; desc: string; output: string };
-    engineering: { title: string; desc: string };
-  };
   map: {
     trace: { label: string; all: string; access: string; systems: string; execution: string };
     title: string;

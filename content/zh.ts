@@ -1,7 +1,7 @@
 import type { Dict } from "./types";
 
 export const zh: Dict = {
-  nav: { map: "架构", features: "使用场景", workspace: "演示", plugins: "插件", deploy: "部署", docs: "文档", contact: "社区" },
+  nav: { map: "架构", features: "平台能力", workspace: "演示", plugins: "插件", deploy: "部署", docs: "文档", contact: "社区" },
   theme: { system: "跟随系统", light: "浅色", dark: "深色" },
   hero: {
     category: "开源企业智能体平台",
@@ -47,24 +47,6 @@ export const zh: Dict = {
         headers: ["月份", "收入", "支出", "净收入"],
         rows: ["四月", "五月", "六月", "合计"],
       },
-    },
-  },
-  workflows: {
-    title: "把日常任务变成团队交付",
-    lead: "给智能体所需的资料，和同事一起审阅，再把结果交给下一位。",
-    finance: {
-      title: "财务",
-      desc: "把月度账目整理成报表，在对话里打开表格、核对合计，确认后通过 Slack 交付。",
-      output: "季度财务报告",
-    },
-    operations: {
-      title: "运营",
-      desc: "让智能体定时整理项目进展和待决事项，在团队周会前审阅简报。",
-      output: "运营周报",
-    },
-    engineering: {
-      title: "工程",
-      desc: "把一个 GitHub Issue 交给智能体，再和同事一起审查它提出的代码改动。",
     },
   },
   map: {
@@ -120,7 +102,7 @@ export const zh: Dict = {
       { title: "把工作分配给成员和智能体", desc: "用项目协作插件为事项指定负责人，也可以指定执行智能体。在指定阶段要求人工确认，并把决策和交付物留在该事项中。" },
       { title: "按时间或事件触发工作", desc: "按时间表运行周期任务，也可以响应已安装插件发出的事件。例如，收到项目指派后，智能体可以在该事项的对话中开始工作。" },
       { title: "让文件和经验随工作延续", desc: "在对话里引用个人文件库中的资料。启用记忆插件后，智能体还可以回顾与你以往协作的笔记。" },
-      { title: "在浏览器中工作", desc: "启用浏览器插件后，智能体可使用成员已连接设备上的浏览器。成员可实时查看，并在需要时接管。" },
+      { title: "在浏览器中工作", desc: "启用浏览器插件后，智能体可使用成员已连接设备上的浏览器。成员可实时查看，并在需要时接管。例如，工程团队可以在本地预览中验证代码改动。" },
       { title: "按成员授权连接器", desc: "通过 MCP 或 OpenAPI 接入内部接口。根据连接器的配置，可以使用共享凭据，也可以由成员授权自己的账号。" },
       { title: "从团队已有的工具开始", desc: "使用网页工作区，或通过渠道插件接入 Slack、飞书和 Telegram。桌面和移动客户端都可以打开你自己的 Capybara 部署。" },
     ],

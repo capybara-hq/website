@@ -294,19 +294,6 @@ h2 { font-size: clamp(32px, 4.2vw, 62px); line-height: 1.06; font-weight: 600; l
 .more-features article { padding: 16px 0 0; border-top: 1px solid var(--line); }
 .more-features h3, .plugin-group h3 { font-size: 17px; font-weight: 600; }
 .more-features p { margin-top: 6px; font-size: 14px; }
-#workflows { background: var(--panel-2); }
-.workflow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.workflow-card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
-.workflow-card h3 { font-size: clamp(22px, 2.4vw, 34px); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; }
-.workflow-card p { max-width: 38ch; margin: 12px 0 24px; color: var(--muted); }
-.workflow-output { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; max-width: 100%; margin-top: auto; padding: 7px 10px; border-radius: 6px; background: var(--selected); color: var(--muted); font: 500 12px/1.4 var(--mono); }
-a.workflow-output { color: var(--ink); }
-a.workflow-output:hover { color: var(--accent); }
-.workflow-engineering { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; }
-.workflow-engineering h3 { font-size: inherit; font-weight: 600; }
-.workflow-engineering p { color: var(--muted); }
-
-
 /* The overview map */
 .map-wrap {
   --bg: #211814;
@@ -484,7 +471,6 @@ footer { padding: 0 0 0; font-size: 13px; color: var(--faint); }
   .hero-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .hero h1, .hero:lang(zh-CN) h1 { font-size: clamp(38px, 8vw, 58px); }
   .hero .ctas { margin-top: 16px; }
-  .workflow-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 @media (max-width: 640px) {
   .pillars, .more-features, .plugin-grid { grid-template-columns: 1fr; }

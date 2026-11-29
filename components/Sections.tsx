@@ -26,39 +26,6 @@ export function Overview() {
   );
 }
 
-export function Workflows() {
-  const { t } = useSite();
-  const { title, lead, finance, operations, engineering } = t.workflows;
-
-  return (
-    <Section id="workflows" title={title} lead={lead}>
-      <div className="workflow-grid">
-        <article className="workflow-card">
-          <h3>{finance.title}</h3>
-          <p>{finance.desc}</p>
-          <a className="workflow-output" href="#workspace">
-            <Icon name="file" />
-            <span>{finance.output}</span>
-            <Icon name="arrow" />
-          </a>
-        </article>
-        <article className="workflow-card">
-          <h3>{operations.title}</h3>
-          <p>{operations.desc}</p>
-          <div className="workflow-output">
-            <Icon name="file" />
-            <span>{operations.output}</span>
-          </div>
-        </article>
-      </div>
-      <article className="workflow-engineering">
-        <h3>{engineering.title}</h3>
-        <p>{engineering.desc}</p>
-      </article>
-    </Section>
-  );
-}
-
 export function Features() {
   const { t } = useSite();
   const { pillars, items } = t.features;

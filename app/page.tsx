@@ -2,7 +2,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { IconSprite } from "@/components/icons";
-import { Contact, Deploy, Features, Overview, Plugins, Workflows } from "@/components/Sections";
+import { Contact, Deploy, Features, Overview, Plugins } from "@/components/Sections";
 import { SiteProvider } from "@/components/site";
 
 export default function Home() {
@@ -12,7 +12,6 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Workflows />
         <Features />
         <Overview />
         <Plugins />
