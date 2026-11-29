@@ -1,20 +1,68 @@
+import type { PluginGroup } from "@/lib/plugins";
+
 /** A run of text where some parts render as inline `<code>`. */
 export type Rich = ReadonlyArray<string | { code: string }>;
 
 export type Lang = "zh" | "en";
 
 export interface Dict {
-  nav: { map: string; features: string; plugins: string; deploy: string; docs: string; contact: string };
+  nav: { map: string; features: string; workspace: string; plugins: string; deploy: string; docs: string; contact: string };
   theme: { system: string; light: string; dark: string };
   hero: {
+    category: string;
     /** The two lines of the headline. */
     title: readonly [string, string];
     lead: string;
-    star: string;
+    github: string;
     deploy: string;
     cap: string;
+    demo: {
+      caption: string;
+      prompt: readonly (string | { kind: "file" | "connector"; name: string })[];
+      references: string;
+    };
+  };
+  workspace: {
+    title: string;
+    lead: string;
+    walkthrough: {
+      controls: string;
+      play: string;
+      pause: string;
+      replay: string;
+      agent: string;
+      request: string;
+      file: string;
+      attachment: string;
+      composer: string;
+      running: string;
+      sent: string;
+      delivered: string;
+      note: string;
+      think: { label: string; detail: string };
+      read: { label: string; detail: string };
+      write: { label: string; detail: string };
+      waiting: string;
+      approval: string;
+      allow: string;
+      upload: string;
+      shell: {
+        newChat: string; agents: string; skills: string; automations: string;
+        projects: string; more: string; admin: string;
+        greeting: string; chooseAgent: string;
+        session: string; history: readonly string[];
+        freeMode: string; approvalMode: string;
+      };
+      preview: {
+        title: string;
+        sheet: string;
+        headers: readonly [string, string, string, string];
+        rows: readonly [string, string, string, string];
+      };
+    };
   };
   map: {
+    trace: { label: string; all: string; access: string; systems: string; execution: string };
     title: string;
     lead: string;
     edge: string;
@@ -57,13 +105,19 @@ export interface Dict {
   features: {
     title: string;
     lead: string;
-    items: ReadonlyArray<{ tag: string; title: string; desc: string }>;
+    pillars: readonly [
+      { title: string; desc: string },
+      { title: string; desc: string },
+      { title: string; desc: string },
+    ];
+    items: ReadonlyArray<{ title: string; desc: string }>;
   };
   plugins: {
     title: string;
     lead: string;
-    kinds: ReadonlyArray<{ tag: string; label: string }>;
-    comment: string;
+    groups: Record<PluginGroup, string>;
+    names: Partial<Record<string, string>>;
+    catalog: string;
   };
   deploy: {
     title: string;
@@ -71,6 +125,8 @@ export interface Dict {
     steps: ReadonlyArray<{ title: string; desc: Rich }>;
     copy: string;
     copied: string;
+    copyFailed: string;
+    releases: string;
   };
   contact: {
     title: string;

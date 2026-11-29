@@ -2,14 +2,19 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
+const title = "Capybara · Open-source enterprise AI agent platform";
+const description =
+  "Build and share AI agents with your company’s tools and models. Set approval policies, inspect run history, and self-host Capybara.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.capybarahq.com"),
-  title: "Capybara · 一个企业所有人一起养大的智能体平台",
-  description: "Capybara 是开源、可自托管的企业智能体平台。装在你自己的服务器上，连着公司里的系统和人；谁都可以给它加插件、写技能。",
+  title,
+  description,
   alternates: { canonical: "https://www.capybarahq.com/" },
   openGraph: {
-    title: "Capybara",
-    description: "The open-source, self-hosted agent platform your whole company raises together.",
+    title,
+    description,
+    locale: "en_US",
     url: "https://www.capybarahq.com/",
   },
 };
@@ -21,7 +26,7 @@ const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t=
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="zh-CN" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

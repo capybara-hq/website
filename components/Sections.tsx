@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Rich } from "@/content/types";
+import { MARKETPLACE, PLUGIN_GROUPS, type PluginGroup } from "@/lib/plugins";
 import { Icon } from "./icons";
 import { OverviewMap } from "./OverviewMap";
+import { LogoMark } from "./pixel";
 import { Section } from "./Section";
 import { useSite } from "./site";
 
@@ -18,7 +20,7 @@ function RichText({ parts }: { parts: Rich }) {
 export function Overview() {
   const { t } = useSite();
   return (
-    <Section id="map" n="01" title={t.map.title} lead={t.map.lead}>
+    <Section id="map" title={t.map.title} lead={t.map.lead}>
       <OverviewMap />
     </Section>
   );
@@ -26,17 +28,26 @@ export function Overview() {
 
 export function Features() {
   const { t } = useSite();
+  const { pillars, items } = t.features;
+  const icons = ["shield", "users", "building"];
+
   return (
-    <Section id="features" n="02" title={t.features.title} lead={t.features.lead}>
-      <div className="body feats">
-        {t.features.items.map((f) => (
-          <div className="feat" key={f.tag}>
-            <span className="tag">{f.tag}</span>
-            <div>
-              <h3>{f.title}</h3>
-              <p>{f.desc}</p>
-            </div>
-          </div>
+    <Section id="features" title={t.features.title} lead={t.features.lead}>
+      <div className="pillars">
+        {pillars.map((feature, index) => (
+          <article className="pillar" key={feature.title}>
+            <span className="pillar-icon" aria-hidden="true"><Icon name={icons[index]} /></span>
+            <h3>{feature.title}</h3>
+            <p>{feature.desc}</p>
+          </article>
+        ))}
+      </div>
+      <div className="more-features">
+        {items.map((feature) => (
+          <article key={feature.title}>
+            <h3>{feature.title}</h3>
+            <p>{feature.desc}</p>
+          </article>
         ))}
       </div>
     </Section>
@@ -45,68 +56,83 @@ export function Features() {
 
 export function Plugins() {
   const { t } = useSite();
+  const groups = Object.keys(PLUGIN_GROUPS) as PluginGroup[];
+
   return (
-    <Section id="plugins" n="03" title={t.plugins.title} lead={t.plugins.lead}>
-      <div className="body grow">
-        <ul className="kinds">
-          {t.plugins.kinds.map((k) => (
-            <li key={k.tag}>
-              <span className="tag">{k.tag}</span>
-              <span>{k.label}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="code">
-          <div className="code-top">
-            <span>~/plugins/crm</span>
+    <Section id="plugins" title={t.plugins.title} lead={t.plugins.lead}>
+      <div className="plugin-grid">
+        {groups.map((key) => (
+          <div className="plugin-group" key={key}>
+            <h3>{t.plugins.groups[key]}</h3>
+            <ul>
+              {PLUGIN_GROUPS[key].map(([name, slug]) => (
+                <li key={slug}>
+                  <a href={`${MARKETPLACE}/tree/main/plugins/${slug}`}>{t.plugins.names[slug] ?? name}</a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <pre>
-            <span className="p">$ </span>npx capybara-plugin check{"\n"}
-            <span className="o">
-              <b>✓</b> plugin.json  extension  2 skills  1 connector
-            </span>
-            {"\n"}
-            <span className="p">$ </span>npx capybara-plugin pack{"\n"}
-            <span className="o">
-              <b>✓</b> capybara-hq-plugin-crm-0.1.0.tgz  sha512 ok
-            </span>
-            {"\n"}
-            <span className="c">{t.plugins.comment}</span>
-          </pre>
-        </div>
+        ))}
       </div>
+      <a className="text-link" href={MARKETPLACE}>
+        {t.plugins.catalog}<Icon name="arrow" />
+      </a>
     </Section>
   );
 }
 
-const SECRETS = `{
-    echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
-    echo "CAPYBARA_MASTER_KEY=$(openssl rand -base64 32)"
-    echo "CAPYBARA_S3_ACCESS_KEY=$(openssl rand -hex 24)"
-    echo "CAPYBARA_S3_SECRET_KEY=$(openssl rand -hex 24)"
-    echo "CAPYBARA_SETUP_TOKEN=$(openssl rand -hex 16)"
-  } > .env`;
+type ShellToken = string | readonly [string, "command" | "option" | "value" | "variable" | "operator"];
+const CREDENTIALS = [
+  ["POSTGRES_PASSWORD", "-hex", "24"],
+  ["CAPYBARA_MASTER_KEY", "-base64", "32"],
+  ["CAPYBARA_S3_ACCESS_KEY", "-hex", "24"],
+  ["CAPYBARA_S3_SECRET_KEY", "-hex", "24"],
+  ["CAPYBARA_SETUP_TOKEN", "-hex", "16"],
+] as const;
+
+const SHELL_LINES: readonly (readonly ShellToken[])[] = [
+  [["git", "command"], " clone ", ["--branch", "option"], " ", ["'<release-tag>'", "value"],
+    " ", ["https://github.com/capybara-hq/core.git", "value"], " ", ["&&", "operator"]],
+  [["cd", "command"], " ", ["core/docker", "value"], " ", ["&&", "operator"]],
+  [["{", "operator"]],
+  ...CREDENTIALS.map(([name, option, size]): ShellToken[] => [
+    "    ", ["echo", "command"], ' "', [name, "variable"], "=", ["$(", "operator"],
+    ["openssl", "command"], " rand ", [option, "option"], " ", [size, "value"], [")", "operator"], '"',
+  ]),
+  [["}", "operator"], " ", [">", "operator"], " ", [".env", "value"], " ", ["&&", "operator"]],
+  [["docker", "command"], " compose up ", ["-d", "option"]],
+];
+
+const SHELL_SCRIPT = SHELL_LINES
+  .map((line) => line.map((token) => typeof token === "string" ? token : token[0]).join(""))
+  .join("\n");
 
 export function Deploy() {
   const { t } = useSite();
-  const cmd = useRef<HTMLPreElement>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "copyFailed">("idle");
+  useEffect(() => {
+    if (copyStatus === "idle") return;
+    const timer = window.setTimeout(() => setCopyStatus("idle"), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copyStatus]);
+
   const copy = async () => {
-    const text = (cmd.current?.innerText ?? "").replace(/^\$ /gm, "");
     try {
-      await navigator.clipboard.writeText(text);
-    } catch {}
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+      await navigator.clipboard.writeText(SHELL_SCRIPT);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("copyFailed");
+    }
   };
+
   return (
-    <Section id="deploy" n="04" title={t.deploy.title} lead={t.deploy.lead}>
+    <Section id="deploy" title={t.deploy.title} lead={t.deploy.lead}>
       <div className="body deploy">
         <ol className="steps">
           {t.deploy.steps.map((s) => (
             <li key={s.title}>
               <div>
-                <h4>{s.title}</h4>
+                <h3>{s.title}</h3>
                 <p>
                   <RichText parts={s.desc} />
                 </p>
@@ -116,23 +142,21 @@ export function Deploy() {
         </ol>
         <div className="code">
           <div className="code-top">
-            <span>bash</span>
+            <a href="https://github.com/capybara-hq/core/releases">{t.deploy.releases}</a>
             <button type="button" className="copy" onClick={copy}>
               <Icon name="copy" />
-              <span>{copied ? t.deploy.copied : t.deploy.copy}</span>
+              <span aria-live="polite">{copyStatus === "idle" ? t.deploy.copy : t.deploy[copyStatus]}</span>
             </button>
           </div>
-          <pre ref={cmd}>
-            <span className="p">$ </span>git clone https://github.com/capybara-hq/core.git{"\n"}
-            <span className="p">$ </span>cd core/docker{"\n"}
-            <span className="p">$ </span>
-            {SECRETS}
-            {"\n"}
-            <span className="p">$ </span>docker compose up -d{"\n"}
-            <span className="o">
-              <b>✓</b> web  ready  http://localhost:3000
+          <pre><code>{SHELL_LINES.map((line, row) => (
+            <span key={row}>
+              {row === 0 && <span className="p" aria-hidden="true">$ </span>}
+              {line.map((token, index) => typeof token === "string"
+                ? token
+                : <span key={index} className={`shell-${token[1]}`}>{token[0]}</span>)}
+              {row < SHELL_LINES.length - 1 && "\n"}
             </span>
-          </pre>
+          ))}</code></pre>
         </div>
       </div>
     </Section>
@@ -142,8 +166,9 @@ export function Deploy() {
 export function Contact() {
   const { t } = useSite();
   return (
-    <Section id="contact" n="05" title={t.contact.title} lead={t.contact.lead}>
-      <div className="body">
+    <Section id="contact" title={t.contact.title} lead={t.contact.lead}>
+      <div className="contact-mark" aria-hidden="true"><LogoMark width={196} height={140} /></div>
+      <div>
         <div className="contact">
           {t.contact.items.map((c) => (
             <div key={c.title}>

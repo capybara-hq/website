@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { Dict } from "@/content/types";
 import { LogoMark } from "./pixel";
 import { useSite } from "./site";
@@ -7,7 +8,7 @@ import { useSite } from "./site";
 // The overview map: the kernel in the middle, the clients, systems and devices around it, the
 // outside world beyond a controlled gate. Two layouts drawn from the same pieces: wide (900px
 // and up) and narrow (below). Squares mark what the kernel ships (solid) and what a plugin
-// provides (socket); packets run along the links.
+// provides (socket). The selected view highlights the associated routes.
 
 type LogoName =
   | "slack" | "lark" | "telegram" | "deepseek" | "qwen" | "connector-mcp" | "connector-openapi"
@@ -131,31 +132,17 @@ function End({ x, y, plug }: { x: number; y: number; plug: boolean }) {
   return <rect className={plug ? "sock" : "solid"} x={x - 3.5} y={y - 3.5} width={7} height={7} />;
 }
 
-/** Packets running along links, one per path, starts staggered by `step`. */
-function Packets({ paths, dur, cls = "pk", reverse = false, step = 0 }: { paths: string[]; dur: number; cls?: string; reverse?: boolean; step?: number }) {
-  return (
-    <>
-      {paths.map((d, i) => {
-        const begin = `${(step * i + (reverse ? dur / 2 : 0)).toFixed(2)}s`;
-        return (
-          <rect key={i} className={cls} x={-3} y={-3} width={6} height={6}>
-            {reverse ? (
-              <animateMotion dur={`${dur}s`} repeatCount="indefinite" begin={begin} path={d} keyPoints="1;0" keyTimes="0;1" calcMode="linear" />
-            ) : (
-              <animateMotion dur={`${dur}s`} repeatCount="indefinite" begin={begin} path={d} />
-            )}
-          </rect>
-        );
-      })}
-    </>
-  );
-}
+const MODES = ["access", "systems", "execution"] as const;
+type Mode = "all" | (typeof MODES)[number];
 
-function Links({ paths, out = false }: { paths: string[]; out?: boolean }) {
+function Links({ paths, mode, external = false }: { paths: readonly string[]; mode: Exclude<Mode, "all">; external?: boolean }) {
   return (
-    <g className={out ? "links out" : "links"}>
+    <g className={external ? "links out" : "links"} data-mode={mode}>
       {paths.map((d) => (
-        <path key={d} d={d} />
+        <path key={d} d={d} pathLength={1} />
+      ))}
+      {!external && paths.map((d) => (
+        <path key={`${d}-pulse`} className="link-pulse" d={d} pathLength={1} />
       ))}
     </g>
   );
@@ -213,9 +200,12 @@ function Frame({ w, h, ox, oy, legend, m }: { w: number; h: number; ox: number; 
 }
 
 // Wide layout ----------------------------------------------------------------------------
-const W_CORE = ["M236 132H292", "M236 420H292"];
-const W_PLUG = ["M236 228H292", "M236 324H292", "M604 132H652", "M604 228H652", "M604 324H652", "M604 420H652", "M354 428V484", "M550 428V484"];
-const W_OUT = ["M864 132H936", "M864 228H936"];
+const W_KERNEL_TOP = 104;
+const W_KERNEL_BOTTOM = 440;
+const W_ACCESS = ["M236 140H292", "M236 228H292", "M236 316H292"];
+const W_SYSTEMS = ["M236 404H292", "M604 140H652", "M604 228H652", "M604 316H652", "M604 404H652"];
+const W_EXECUTION = [`M354 ${W_KERNEL_BOTTOM}V484`, `M550 ${W_KERNEL_BOTTOM}V484`];
+const W_OUT = ["M864 140H936", "M864 228H936"];
 
 function WideMap({ m }: { m: Dict["map"] }) {
   return (
@@ -223,53 +213,47 @@ function WideMap({ m }: { m: Dict["map"] }) {
       <title id="map-title">{m.title}</title>
       <Frame w={884} h={560} ox={24} oy={19} legend={[600, 724, 24]} m={m} />
       <g className="core">
-        <rect x={292} y={104} width={312} height={324} rx={14} />
+        <rect x={292} y={W_KERNEL_TOP} width={312} height={W_KERNEL_BOTTOM - W_KERNEL_TOP} rx={14} />
       </g>
-      <Links paths={[...W_CORE, ...W_PLUG]} />
-      <Links paths={W_OUT} out />
-      <g className="flow">
-        <Packets paths={[W_CORE[0], ...W_PLUG.slice(0, 2)]} dur={2.4} step={0.7} />
-        <Packets paths={W_PLUG.slice(2, 6)} dur={2.2} step={0.45} />
-        <Packets paths={W_PLUG.slice(2, 6)} dur={2.2} cls="pk dim" reverse step={0.45} />
-        <Packets paths={W_PLUG.slice(6)} dur={2.0} step={0.9} />
-        <Packets paths={[W_CORE[1]]} dur={3.2} cls="pk dim" />
-        <Packets paths={["M604 132H936", "M604 228H936"]} dur={4.8} cls="pk out" step={2.0} />
-      </g>
-      <Kernel x={292} y={104} w={312} gap={56} m={m} />
-      <End x={292} y={132} plug={false} />
-      <End x={292} y={420} plug={false} />
+      <Links paths={W_ACCESS} mode="access" />
+      <Links paths={W_SYSTEMS} mode="systems" />
+      <Links paths={W_EXECUTION} mode="execution" />
+      <Links paths={W_OUT} mode="systems" external />
+      <Kernel x={292} y={110} w={312} gap={56} m={m} />
+      <End x={292} y={140} plug={false} />
+      <End x={292} y={404} plug={false} />
       <End x={354} y={484} plug={false} />
-      {([[292, 228], [292, 324], [652, 132], [652, 228], [652, 324], [652, 420], [550, 484]] as const).map(([x, y]) => (
+      {([[292, 228], [292, 316], [652, 140], [652, 228], [652, 316], [652, 404], [550, 484]] as const).map(([x, y]) => (
         <End key={`${x},${y}`} x={x} y={y} plug />
       ))}
       <rect className="gate" x={878} y={112} width={14} height={136} rx={3} />
-      <text className="cap" x={868} y={270} textAnchor="end">
+      <text className="cap" x={868} y={268} textAnchor="end">
         {m.gate}
       </text>
-      <Tag x={24} y={96} text="web" plug={false} />
-      <Node x={24} y={104} w={212} h={56} icon="monitor" title={m.web} sub={m.webSub} />
+      <Tag x={24} y={104} text="web" plug={false} />
+      <Node x={24} y={112} w={212} h={56} icon="monitor" title={m.web} sub={m.webSub} />
       <Tag x={24} y={192} text="channel" />
       <LNode x={24} y={200} w={212} h={56} title={m.im} logos={IM} />
-      <Tag x={24} y={288} text="identity · directory" />
-      <LNode x={24} y={296} w={212} h={56} title={m.id} logos={SSO} tail={m.sso} />
-      <Tag x={652} y={96} text="model-provider" />
-      <LNode x={652} y={104} w={212} h={56} title={m.models} logos={SELF_MODELS} tail="vLLM · Ollama" />
+      <Tag x={24} y={280} text="identity · directory" />
+      <LNode x={24} y={288} w={212} h={56} title={m.id} logos={SSO} tail={m.sso} />
+      <Tag x={652} y={104} text="model-provider" />
+      <LNode x={652} y={112} w={212} h={56} title={m.models} logos={SELF_MODELS} tail="vLLM · Ollama" />
       <Tag x={652} y={192} text="connector" />
       <LNode x={652} y={200} w={212} h={56} title={m.internal} logos={CONNECTORS} tail="MCP · OpenAPI" />
-      <Tag x={652} y={288} text="object-store" />
-      <LNode x={652} y={296} w={212} h={56} title={m.store} logos={STORES} tail={m.storeSub} />
-      <Tag x={24} y={384} text="marketplace" plug={false} />
-      <Node x={24} y={392} w={212} h={56} icon="store" title={m.market} sub={m.marketSub} />
-      <Tag x={652} y={384} text="your-plugin" />
-      <Node x={652} y={392} w={212} h={56} icon="plus2" title={m.yours} sub={m.yoursSub} cls="node yours" />
+      <Tag x={652} y={280} text="object-store" />
+      <LNode x={652} y={288} w={212} h={56} title={m.store} logos={STORES} tail={m.storeSub} />
+      <Tag x={24} y={368} text="marketplace" plug={false} />
+      <Node x={24} y={376} w={212} h={56} icon="store" title={m.market} sub={m.marketSub} />
+      <Tag x={652} y={368} text="your-plugin" />
+      <Node x={652} y={376} w={212} h={56} icon="plus2" title={m.yours} sub={m.yoursSub} cls="node yours" />
       <Tag x={260} y={476} text="device" plug={false} />
       <Node x={260} y={484} w={188} h={56} icon="laptop" title={m.laptop} sub="capybara-device" ix={14} />
       <Tag x={456} y={476} text="sandbox" />
       <LNode x={456} y={484} w={188} h={56} title={m.sandbox} logos={SANDBOXES} tail={m.own} />
-      <text className="cap" x={936} y={96}>
+      <text className="cap" x={936} y={104}>
         {m.outside}
       </text>
-      <LNode x={936} y={104} w={192} h={56} title={m.cloud} logos={CLOUD_MODELS} cls="node dim" />
+      <LNode x={936} y={112} w={192} h={56} title={m.cloud} logos={CLOUD_MODELS} cls="node dim" />
       <LNode x={936} y={200} w={192} h={56} title={m.saas} logos={SAAS} cls="node dim" />
     </svg>
   );
@@ -278,7 +262,9 @@ function WideMap({ m }: { m: Dict["map"] }) {
 // Narrow layout --------------------------------------------------------------------------
 const N_TOP = ["M68 132V176", "M180 132V176", "M292 132V176"];
 const N_SYS = ["M68 480V528", "M180 480V528", "M292 480V528"];
-const N_DEV = ["M124 480V636", "M236 480V636"];
+const N_DEV = ["M124 480V614H68V636", "M236 480V614H292V636"];
+const N_PLUGIN = ["M180 592V636"];
+const N_OUT = ["M344 454H350V752H212", "M180 759V788H96V808", "M180 788H264V808"];
 
 function NarrowMap({ m }: { m: Dict["map"] }) {
   return (
@@ -288,14 +274,11 @@ function NarrowMap({ m }: { m: Dict["map"] }) {
       <g className="core">
         <rect x={16} y={176} width={328} height={304} rx={14} />
       </g>
-      <Links paths={[...N_TOP, ...N_SYS, ...N_DEV]} />
-      <Links paths={["M180 480V745", "M180 759V808"]} out />
-      <g className="flow">
-        <Packets paths={N_TOP} dur={1.6} step={0.5} />
-        <Packets paths={N_SYS} dur={1.6} step={0.4} />
-        <Packets paths={N_DEV} dur={2.2} step={0.8} />
-        <Packets paths={["M180 480V808"]} dur={4.6} cls="pk out" />
-      </g>
+      <Links paths={N_TOP} mode="access" />
+      <Links paths={N_SYS} mode="systems" />
+      <Links paths={N_PLUGIN} mode="systems" />
+      <Links paths={N_DEV} mode="execution" />
+      <Links paths={N_OUT} mode="systems" external />
       <Kernel x={16} y={176} w={328} gap={52} m={m} />
       <Tile x={16} y={68} w={104} icon="monitor" title={m.webNarrow} plug={false} />
       <LTile x={128} y={68} w={104} logos={IM} title={m.im} plug />
@@ -318,8 +301,17 @@ function NarrowMap({ m }: { m: Dict["map"] }) {
 
 export function OverviewMap() {
   const { t } = useSite();
+  const [mode, setMode] = useState<Mode>("all");
+
   return (
-    <div className="map-wrap">
+    <div className="map-wrap" data-focus={mode}>
+      <div className="map-modes" role="group" aria-label={t.map.trace.label}>
+        {(["all", ...MODES] as const).map((option) => (
+          <button key={option} type="button" aria-pressed={mode === option} onClick={() => setMode(option)}>
+            {t.map.trace[option]}
+          </button>
+        ))}
+      </div>
       <WideMap m={t.map} />
       <NarrowMap m={t.map} />
     </div>
