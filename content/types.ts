@@ -10,20 +10,14 @@ export interface Dict {
   theme: { system: string; light: string; dark: string };
   hero: {
     category: string;
-    /** The two lines of the headline. */
-    title: readonly [string, string];
+    title: string;
     lead: string;
     github: string;
     deploy: string;
-    cap: string;
-    demo: {
-      caption: string;
-      prompt: readonly (string | { kind: "file" | "connector"; name: string })[];
-      references: string;
-    };
   };
   workspace: {
     title: string;
+    shortTitle: string;
     lead: string;
     walkthrough: {
       controls: string;
@@ -80,13 +74,10 @@ export interface Dict {
     gate: string;
     web: string;
     webSub: string;
-    webNarrow: string;
     im: string;
     id: string;
-    idNarrow: string;
     sso: string;
     models: string;
-    modelsNarrow: string;
     internal: string;
     store: string;
     storeSub: string;
@@ -100,7 +91,6 @@ export interface Dict {
     outside: string;
     cloud: string;
     saas: string;
-    saasNarrow: string;
   };
   features: {
     title: string;
@@ -115,6 +105,22 @@ export interface Dict {
   plugins: {
     title: string;
     lead: string;
+    skill: { title: string; desc: string };
+    extension: { title: string; desc: string };
+    authorGuide: string;
+    marketplace: string;
+    workspace: {
+      example: string; navigation: string;
+      cases: Record<"operations" | "support", {
+        name: string; title: string; period: string; updated: string;
+        minutes?: string;
+        metrics: readonly { label: string; detail: string }[];
+        chart: string; categories: readonly string[];
+        legend?: readonly [string, string];
+        queue: string; items: readonly { title: string; owner: string; status: string }[];
+        sources: string;
+      }>;
+    };
     groups: Record<PluginGroup, string>;
     names: Partial<Record<string, string>>;
     catalog: string;

@@ -1,23 +1,18 @@
 import type { Dict } from "./types";
 
 export const zh: Dict = {
-  nav: { map: "架构", features: "特性", workspace: "演示", plugins: "插件", deploy: "部署", docs: "文档", contact: "社区" },
+  nav: { map: "架构", features: "平台能力", workspace: "演示", plugins: "插件", deploy: "部署", docs: "文档", contact: "社区" },
   theme: { system: "跟随系统", light: "浅色", dark: "深色" },
   hero: {
     category: "开源企业智能体平台",
-    title: ["团队共建智能体", "规则由你掌控"],
-    lead: "用企业自己的工具、模型和技能搭建智能体。团队可以共享智能体、设置哪些操作需要审批，并查看每次运行的记录。",
+    title: "让智能体参与团队日常工作",
+    lead: "把团队、文件和业务工具放在同一个工作区。智能体准备材料，关键的发送和修改由人确认。",
     github: "查看 GitHub",
     deploy: "用 Docker 试用",
-    cap: "Capybara 工作区 · 交互演示",
-    demo: {
-      caption: "对话草稿",
-      prompt: ["把 ", { kind: "file", name: "财务报告.xlsx" }, " 通过 ", { kind: "connector", name: "Slack" }, " 发给 Stella。"],
-      references: "引用文件和组织连接器",
-    },
   },
   workspace: {
-    title: "从月度账目到 Slack",
+    title: "财务工作区 · 从月度账目到 Slack",
+    shortTitle: "财务工作区",
     lead: "财务智能体把三个月的账目汇总成报表。你可以在对话中预览，确认后再通过 Slack 发给 Stella。",
     walkthrough: {
       controls: "演示播放控制",
@@ -74,13 +69,10 @@ export const zh: Dict = {
     gate: "出网受控",
     web: "网页 · 桌面 · 手机",
     webSub: "桌面 · 手机",
-    webNarrow: "网页 · 手机",
     im: "聊天软件",
     id: "登录与通讯录",
-    idNarrow: "登录",
     sso: "你的 SSO",
     models: "自部署模型",
-    modelsNarrow: "模型",
     internal: "内部系统",
     store: "文件存储",
     storeSub: "S3 · MinIO · SeaweedFS",
@@ -94,7 +86,6 @@ export const zh: Dict = {
     outside: "外部（可选）",
     cloud: "云端模型",
     saas: "SaaS · MCP 服务",
-    saasNarrow: "SaaS · MCP",
   },
   features: {
     title: "员工共建，企业可管",
@@ -108,14 +99,57 @@ export const zh: Dict = {
       { title: "把工作分配给成员和智能体", desc: "用项目协作插件为事项指定负责人，也可以指定执行智能体。在指定阶段要求人工确认，并把决策和交付物留在该事项中。" },
       { title: "按时间或事件触发工作", desc: "按时间表运行周期任务，也可以响应已安装插件发出的事件。例如，收到项目指派后，智能体可以在该事项的对话中开始工作。" },
       { title: "让文件和经验随工作延续", desc: "在对话里引用个人文件库中的资料。启用记忆插件后，智能体还可以回顾与你以往协作的笔记。" },
-      { title: "在浏览器中工作", desc: "启用浏览器插件后，智能体可使用成员已连接设备上的浏览器。成员可实时查看，并在需要时接管。" },
+      { title: "在浏览器中工作", desc: "启用浏览器插件后，智能体可使用成员已连接设备上的浏览器。成员可实时查看，并在需要时接管。例如，工程团队可以在本地预览中验证代码改动。" },
       { title: "按成员授权连接器", desc: "通过 MCP 或 OpenAPI 接入内部接口。根据连接器的配置，可以使用共享凭据，也可以由成员授权自己的账号。" },
       { title: "从团队已有的工具开始", desc: "使用网页工作区，或通过渠道插件接入 Slack、飞书和 Telegram。桌面和移动客户端都可以打开你自己的 Capybara 部署。" },
     ],
   },
   plugins: {
-    title: "围绕你已有的工具扩展平台",
-    lead: "选择模型服务、接入业务系统，并为智能体配置执行环境。官方插件市场提供扩展、连接器模板和技能。",
+    title: "把团队的做法做成工具",
+    lead: "从模型、连接器和执行环境，到员工日常使用的页面，Capybara 都能通过插件扩展。团队可以自己编写并在组织里启用。",
+    skill: { title: "共享技能", desc: "把团队的周度检查清单做成技能，让智能体每次都按同样的规则整理进展。" },
+    extension: { title: "编写插件", desc: "把接入的项目进展或客服工单汇总成页面。管理员审核并启用插件后，团队就能在工作区里直接使用。" },
+    authorGuide: "查看插件示例",
+    marketplace: "官方插件",
+    workspace: {
+      example: "插件示例 · 示例数据",
+      navigation: "运营",
+      cases: {
+        operations: {
+          name: "运营总览", title: "订单履约总览", period: "11 月 23–27 日 · 周度汇总", updated: "运营智能体于 20 分钟前更新",
+          metrics: [
+            { label: "已发货订单", detail: "本周计划发货 136 单" },
+            { label: "准时发货率", detail: "128 单中有 120 单准时" },
+            { label: "待处理异常", detail: "其中 3 项纳入今日交接" },
+          ],
+          chart: "每日实际发货与计划", categories: ["周一", "周二", "周三", "周四", "周五"],
+          legend: ["实际发货", "计划发货"],
+          queue: "交接时需跟进",
+          items: [
+            { title: "东区仓库错过取件", owner: "Maya Chen · 物流", status: "今日重新预约" },
+            { title: "Atlas 订单缺货 3 件", owner: "Leo Park · 库存", status: "待确认库存" },
+            { title: "发货前需核实收件地址", owner: "Nina Shah · 履约", status: "等待确认" },
+          ],
+          sources: "数据来源：订单跟踪器、仓库数据和运营收件箱",
+        },
+        support: {
+          name: "客户支持", title: "客户支持队列", period: "11 月 27 日 · 当日交接", updated: "客服智能体于 8 分钟前更新", minutes: "分钟",
+          metrics: [
+            { label: "待处理工单", detail: "其中 4 张为紧急工单" },
+            { label: "首次响应中位时间", detail: "目标 30 分钟" },
+            { label: "今日已解决", detail: "另有 7 张交给下一班" },
+          ],
+          chart: "待处理工单按优先级分布", categories: ["紧急", "高", "普通", "低"],
+          queue: "即将到回复时限",
+          items: [
+            { title: "未收到定时导出文件", owner: "Atlas Logistics · Maya Chen", status: "还有 12 分钟" },
+            { title: "账单联系人无法查看发票", owner: "Harbor Labs · Nina Shah", status: "还有 34 分钟" },
+            { title: "新成员无法接受工作区邀请", owner: "Northline · Leo Park", status: "还有 58 分钟" },
+          ],
+          sources: "数据来源：工单系统和共享客服收件箱",
+        },
+      },
+    },
     groups: {
       models: "模型服务",
       systems: "业务系统与连接器",

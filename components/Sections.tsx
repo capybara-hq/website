@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Rich } from "@/content/types";
 import { MARKETPLACE, PLUGIN_GROUPS, type PluginGroup } from "@/lib/plugins";
 import { Icon } from "./icons";
+import { PluginWorkspace } from "./PluginWorkspace";
 import { OverviewMap } from "./OverviewMap";
 import { LogoMark } from "./pixel";
 import { Section } from "./Section";
@@ -56,28 +57,46 @@ export function Features() {
 
 export function Plugins() {
   const { t } = useSite();
+  const { plugins } = t;
   const groups = Object.keys(PLUGIN_GROUPS) as PluginGroup[];
 
   return (
-    <Section id="plugins" title={t.plugins.title} lead={t.plugins.lead}>
-      <div className="plugin-grid">
-        {groups.map((key) => (
-          <div className="plugin-group" key={key}>
-            <h3>{t.plugins.groups[key]}</h3>
-            <ul>
-              {PLUGIN_GROUPS[key].map(([name, slug]) => (
-                <li key={slug}>
-                  <a href={`${MARKETPLACE}/tree/main/plugins/${slug}`}>{t.plugins.names[slug] ?? name}</a>
-                </li>
-              ))}
-            </ul>
+    <section id="plugins" aria-labelledby="plugin-title">
+      <div className="wrap">
+        <div className="plugin-story">
+          <div className="plugin-story-copy">
+            <h2 id="plugin-title">{plugins.title}</h2>
+            <p>{plugins.lead}</p>
+            <dl className="plugin-paths">
+              <div><dt>{plugins.skill.title}</dt><dd>{plugins.skill.desc}</dd></div>
+              <div><dt>{plugins.extension.title}</dt><dd>{plugins.extension.desc}</dd></div>
+            </dl>
+            <a className="text-link" href={`${MARKETPLACE}/tree/main/plugins/example-board`}>
+              {plugins.authorGuide}<Icon name="arrow" />
+            </a>
           </div>
-        ))}
+        </div>
+        <PluginWorkspace />
+        <h3 className="plugin-catalog-title">{plugins.marketplace}</h3>
+        <div className="plugin-grid">
+          {groups.map((key) => (
+            <div className="plugin-group" key={key}>
+              <h4>{plugins.groups[key]}</h4>
+              <ul>
+                {PLUGIN_GROUPS[key].map(([name, slug]) => (
+                  <li key={slug}>
+                    <a href={`${MARKETPLACE}/tree/main/plugins/${slug}`}>{plugins.names[slug] ?? name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <a className="text-link" href={MARKETPLACE}>
+          {plugins.catalog}<Icon name="arrow" />
+        </a>
       </div>
-      <a className="text-link" href={MARKETPLACE}>
-        {t.plugins.catalog}<Icon name="arrow" />
-      </a>
-    </Section>
+    </section>
   );
 }
 
