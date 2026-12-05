@@ -1,5 +1,6 @@
 import type { EntryId, ResourceId, SocketId } from "@/lib/architecture";
 import type { DownloadRowId, PlatformId } from "@/lib/downloads";
+import type { ExTarget } from "@/lib/execution";
 import type { PluginId, PluginKind } from "@/lib/plugins";
 
 export type Lang = "zh" | "en";
@@ -10,7 +11,7 @@ export interface Blurb { title: string; line: string }
 /** Copy of the redesigned homepage (spec docs/superpowers/specs/2026-12-05-homepage-redesign-design.md). */
 export interface Dict {
   theme: { system: string; light: string; dark: string };
-  nav: { docs: string; marketplace: string; changelog: string; menu: string };
+  nav: { plugins: string; download: string; docs: string; changelog: string; menu: string };
   hero: { badge: string; title: string; line: string; download: string; selfHost: string; also: string; allDownloads: string };
   demo: {
     label: string;
@@ -65,10 +66,14 @@ export interface Dict {
   };
   execution: {
     eyebrow: string; title: string; line: string;
-    server: { title: string; rows: readonly [string, string, string] };
-    guard: string;
-    targets: Record<"laptop" | "sandbox", Blurb>;
-    caps: readonly [string, string, string];
+    switch: Record<ExTarget, string>;
+    columns: { chat: string; server: string };
+    server: { think: string; review: string; footer: string };
+    runs: Record<ExTarget, {
+      ask: string; machine: string; status: string; profile: string;
+      cmd1: string; out1: string; cmd2: string; out2: string;
+      reply: string; file: string;
+    }>;
   };
   plugins: {
     eyebrow: string; title: string; line: string; browse: string;

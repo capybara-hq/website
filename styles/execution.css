@@ -1,43 +1,61 @@
-/* The execution model: the deployment on the left, the machines that do the work on the right. */
-.ex { display: grid; grid-template-columns: 260px minmax(120px, 1fr) minmax(0, 420px); align-items: center; padding: 36px 32px; }
-.ex-server { border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 16px; padding: 18px; background: var(--panel); box-shadow: 0 0 60px var(--glow); }
-.ex-server-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+/* The execution section: one request from chat, through the company server, to the machine. */
+.ex { position: relative; padding: 28px 28px 32px; }
+.ex-switch { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.ex-switch button { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 7px; color: var(--muted); font-size: 13px; transition: background-color .15s var(--ease), color .15s var(--ease); }
+.ex-switch button:hover { color: var(--ink); }
+.ex-switch button[aria-pressed="true"] { background: var(--hover); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.ex-switch svg.i { width: 14px; height: 14px; }
+
+.ex-flow { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1.15fr); align-items: stretch; }
+.ex-col { display: flex; flex-direction: column; min-width: 0; }
+.ex-label { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; color: var(--muted); font: 400 11.5px/1.4 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ex-label > span { width: 18px; height: 18px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-size: 10.5px; }
+.ex-label svg.i { flex: none; width: 13px; height: 13px; }
+.ex-pane { flex: 1; min-height: 190px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 14px; }
+
+.ex-chat { display: flex; flex-direction: column; gap: 12px; }
+.ex-bubble { align-self: flex-end; max-width: 92%; padding: 9px 13px; border-radius: 12px 12px 4px 12px; background: var(--tile); border: 1px solid var(--line); font-size: 13px; line-height: 1.55; }
+.ex-reply { display: flex; gap: 9px; font-size: 13px; line-height: 1.6; animation: ex-in .35s var(--ease); }
+.ex-reply .px { flex: none; margin-top: 4px; color: var(--accent); }
+.ex-file { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font: 400 11.5px/1 var(--mono); }
+.ex-file svg.i { width: 12px; height: 12px; color: var(--ok); }
+
+.ex-server { display: flex; flex-direction: column; border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 0 50px var(--glow); }
+.ex-server-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .ex-server-head .px { color: var(--accent); }
-.ex-server-head b { font-size: 14px; }
-.ex-server ul { list-style: none; display: grid; gap: 8px; }
-.ex-server li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--tile); border: 1px solid var(--line); font-size: 13px; }
-.ex-server li svg.i { width: 15px; height: 15px; color: var(--accent); }
+.ex-server-head b { font-size: 13.5px; }
+.ex-server ul { list-style: none; display: grid; gap: 7px; }
+.ex-server li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--tile); font-size: 12.5px; opacity: .35; transition: opacity .3s var(--ease); }
+.ex-server li[data-on="true"] { opacity: 1; }
+.ex-server li svg.i { flex: none; width: 13px; height: 13px; color: var(--accent); }
+.ex-server li[data-on="true"] svg.i { color: var(--accent); }
+.ex-foot { margin-top: auto; padding-top: 12px; color: var(--faint); font: 400 10.5px/1.4 var(--mono); }
 
-.ex-links { position: relative; align-self: stretch; display: grid; grid-template-rows: 1fr 1fr; padding-bottom: 44px; }
-.ex-link { position: relative; display: flex; align-items: center; }
-.ex-link i { display: block; width: 100%; height: 1px; background: repeating-linear-gradient(90deg, var(--accent-soft) 0 5px, transparent 5px 10px); background-size: 20px 1px; animation: ex-flow 1.2s linear infinite; opacity: .8; }
-.ex-link::after { content: ""; position: absolute; right: -1px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--glow); }
-.ex-guard { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font: 400 10.5px/1.4 var(--mono); text-align: center; }
-.ex-guard svg.i { flex: none; width: 12px; height: 12px; color: var(--accent); }
+.ex-term { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.ex-term-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.ex-term-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.ex-status { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--faint); font: 400 10.5px/1 var(--mono); white-space: nowrap; }
+.ex-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+.ex-term pre { margin: 0; padding: 14px; font-size: 12px; line-height: 1.85; white-space: pre-wrap; word-break: break-all; color: var(--ink); }
+.ex-line { animation: ex-in .3s var(--ease); }
+.ex-line b { color: var(--accent); font-weight: 400; }
+.ex-out { color: var(--muted); }
+.ex-ok { color: var(--ok); }
 
-.ex-targets { display: grid; gap: 12px; }
-.ex-target { display: flex; gap: 14px; padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
-.ex-target .tile { width: 40px; height: 40px; }
-.ex-target .tile svg.i { width: 18px; height: 18px; color: var(--ink); }
-.ex-target-body { min-width: 0; }
-.ex-target b { font-size: 15px; }
-.ex-target p { margin: 4px 0 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.ex-plugins { display: flex; flex-wrap: wrap; gap: 6px; }
-.ex-plugins .chip { height: 22px; font-size: 10.5px; }
-.ex-caps { display: flex; justify-content: center; gap: 18px; padding-top: 4px; color: var(--faint); font: 400 11px/1 var(--mono); }
-.ex-caps span { display: inline-flex; align-items: center; gap: 6px; }
-.ex-caps svg.i { width: 13px; height: 13px; }
+.ex-arrows { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding-top: 28px; color: var(--line-strong); }
+.ex-arrows span { display: inline-flex; transition: color .25s var(--ease), transform .25s var(--ease); }
+.ex-arrows .back { transform: scaleX(-1); }
+.ex-arrows svg.i { width: 18px; height: 18px; }
+.ex-arrows span[data-on="true"] { color: var(--accent); }
 
-@keyframes ex-flow { to { background-position: 20px 0; } }
-@media (prefers-reduced-motion: reduce) { .ex-link i { animation: none; } }
+@keyframes ex-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ex *, .ex-server li { animation: none !important; transition: none !important; } }
 
 @media (max-width: 900px) {
-  .ex { grid-template-columns: 1fr; padding: 28px 20px; }
-  .ex-links { height: 76px; grid-template-rows: none; grid-template-columns: 1fr; padding: 0; }
-  .ex-link + .ex-link { display: none; }
-  .ex-link { justify-content: center; }
-  .ex-link i { width: 1px; height: 100%; background: repeating-linear-gradient(180deg, var(--accent-soft) 0 5px, transparent 5px 10px); background-size: 1px 20px; animation-name: ex-flow-down; }
-  .ex-link::after { right: auto; bottom: -1px; }
-  .ex-guard { white-space: normal; width: max-content; max-width: 80vw; }
+  .ex { padding: 22px 18px 24px; }
+  .ex-flow { grid-template-columns: 1fr; }
+  .ex-pane { min-height: 0; }
+  .ex-arrows { flex-direction: row; padding: 10px 0; }
+  .ex-arrows span { transform: rotate(90deg); }
+  .ex-arrows .back { transform: rotate(-90deg); }
 }
-@keyframes ex-flow-down { to { background-position: 0 20px; } }

@@ -2,7 +2,7 @@ import type { Dict } from "./types";
 
 export const zh: Dict = {
   theme: { system: "跟随系统", light: "浅色", dark: "深色" },
-  nav: { docs: "文档", marketplace: "插件市场", changelog: "更新日志", menu: "菜单" },
+  nav: { plugins: "插件", download: "下载", docs: "文档", changelog: "更新日志", menu: "菜单" },
   hero: {
     badge: "桌面客户端已发布",
     title: "企业自己的智能体引擎",
@@ -105,15 +105,25 @@ export const zh: Dict = {
   },
   execution: {
     eyebrow: "Execution",
-    title: "在服务端思考，在身边动手",
-    line: "推理、权限和记录留在你们的部署里；命令和文件落在员工自己的电脑，或每个会话一台的沙箱。",
-    server: { title: "你们的 Capybara", rows: ["模型推理", "权限与审批", "会话日志"] },
-    guard: "按权限档执行 · 每条命令过审查",
-    targets: {
-      laptop: { title: "员工电脑", line: "装上 capybara-device 接入，只供本人的会话使用。" },
-      sandbox: { title: "云端沙箱", line: "每个会话一台隔离环境，跑在 Docker 或 E2B 上，空闲自动休眠。" },
+    title: "你说一句，它在你的电脑上动手",
+    line: "推理、权限和记录在公司服务器上；命令在员工自己的电脑，或每个会话一台的云端沙箱里执行。",
+    switch: { laptop: "我的电脑", sandbox: "云端沙箱" },
+    columns: { chat: "飞书", server: "公司服务器" },
+    server: { think: "思考了 3 秒", review: "命令审查通过", footer: "模型 · 权限 · 日志" },
+    runs: {
+      laptop: {
+        ask: "把下载里的发票整理成一张表", machine: "林悦的 MacBook", status: "capybara-device · 在线",
+        profile: "权限档：本人设备",
+        cmd1: "ls ~/Downloads/发票", out1: "12 个 PDF", cmd2: "python merge.py", out2: "发票汇总.xlsx",
+        reply: "整理好了：12 张发票，合计 ¥8,460。", file: "发票汇总.xlsx",
+      },
+      sandbox: {
+        ask: "跑一遍全量回归测试", machine: "云端沙箱", status: "E2B · 本会话专用",
+        profile: "权限档：沙箱内可写",
+        cmd1: "pnpm install", out1: "完成，用时 18 秒", cmd2: "pnpm test", out2: "412 个用例通过",
+        reply: "全部通过：412 个用例，用时 3 分 12 秒。", file: "test-report.html",
+      },
     },
-    caps: ["终端", "文件", "浏览器"],
   },
   plugins: {
     eyebrow: "Plugins",

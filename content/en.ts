@@ -2,7 +2,7 @@ import type { Dict } from "./types";
 
 export const en: Dict = {
   theme: { system: "System", light: "Light", dark: "Dark" },
-  nav: { docs: "Docs", marketplace: "Plugin marketplace", changelog: "Changelog", menu: "Menu" },
+  nav: { plugins: "Plugins", download: "Download", docs: "Docs", changelog: "Changelog", menu: "Menu" },
   hero: {
     badge: "The desktop client is out",
     title: "The agent engine your company owns",
@@ -105,15 +105,25 @@ export const en: Dict = {
   },
   execution: {
     eyebrow: "Execution",
-    title: "Thinks in your deployment, works where you choose",
-    line: "Reasoning, permissions and records stay in your deployment; commands and files run on an employee's own computer or a sandbox per conversation.",
-    server: { title: "Your Capybara", rows: ["Model reasoning", "Permissions and approvals", "Conversation log"] },
-    guard: "Permission profile · every command reviewed",
-    targets: {
-      laptop: { title: "Employee computer", line: "Connected with capybara-device, for the owner's own conversations only." },
-      sandbox: { title: "Cloud sandbox", line: "An isolated workspace per conversation on Docker or E2B, suspended when idle." },
+    title: "Ask in chat, it works on your computer",
+    line: "Reasoning, permissions and records stay on your company's server; commands run on the employee's own computer or a cloud sandbox per conversation.",
+    switch: { laptop: "My computer", sandbox: "Cloud sandbox" },
+    columns: { chat: "Lark", server: "Company server" },
+    server: { think: "Thought for 3 s", review: "Command review passed", footer: "Models · permissions · log" },
+    runs: {
+      laptop: {
+        ask: "Turn the invoices in Downloads into one sheet", machine: "Lin Yue's MacBook", status: "capybara-device · online",
+        profile: "Profile: owner's own device",
+        cmd1: "ls ~/Downloads/invoices", out1: "12 PDFs", cmd2: "python merge.py", out2: "invoices.xlsx",
+        reply: "Done: 12 invoices, ¥8,460 in total.", file: "invoices.xlsx",
+      },
+      sandbox: {
+        ask: "Run the full regression suite", machine: "Cloud sandbox", status: "E2B · this conversation only",
+        profile: "Profile: writes inside the sandbox",
+        cmd1: "pnpm install", out1: "done in 18 s", cmd2: "pnpm test", out2: "412 tests passed",
+        reply: "All green: 412 tests in 3 min 12 s.", file: "test-report.html",
+      },
     },
-    caps: ["Terminal", "Files", "Browser"],
   },
   plugins: {
     eyebrow: "Plugins",

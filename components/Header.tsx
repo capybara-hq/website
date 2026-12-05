@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import type { Lang } from "@/content/types";
-import { MARKETPLACE } from "@/lib/plugins";
 import { Icon } from "./icons";
 import { LogoMark } from "./pixel";
 import { useSite, type Theme } from "./site";
@@ -12,9 +11,11 @@ export const CHANGELOG = "https://github.com/capybara-hq/core/releases";
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useSite();
+  // Plugins and Download jump within the page; Docs and Changelog live on GitHub.
   const links: [string, string][] = [
+    ["#plugins", t.nav.plugins],
+    ["#download", t.nav.download],
     [DOCS, t.nav.docs],
-    [MARKETPLACE, t.nav.marketplace],
     [CHANGELOG, t.nav.changelog],
   ];
   return (

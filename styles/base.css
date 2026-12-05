@@ -102,3 +102,7 @@ svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-widt
 .btn.secondary { border: 1px solid var(--line); background: var(--panel); }
 .btn.secondary:hover { border-color: var(--line-strong); }
 .btn.light { height: 40px; padding: 0 16px; background: var(--btn); color: var(--on-btn); }
+
+/* In-page jumps land below the sticky header. */
+html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
