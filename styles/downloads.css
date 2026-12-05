@@ -15,5 +15,4 @@ a.dl-row:hover svg.i { color: var(--accent); }
 .dl-ext { margin-left: 8px; font: 400 11px/1 var(--mono); color: var(--faint); }
 .dl-version { font: 400 11px/1 var(--mono); color: var(--muted); }
 .dl-row svg.i { width: 14px; height: 14px; color: var(--muted); }
-.dl-row[aria-disabled="true"] svg.i { color: var(--faint); }
 @media (max-width: 760px) { .dl-grid { grid-template-columns: 1fr; } }

@@ -1,3 +1,7 @@
+import type { EntryId, ResourceId, SocketId } from "@/lib/architecture";
+import type { DownloadRowId, PlatformId } from "@/lib/downloads";
+import type { PluginKind } from "@/lib/plugins";
+
 export type Lang = "zh" | "en";
 
 /** A label and one line, the shape of every card and capability tile. */
@@ -54,22 +58,23 @@ export interface Dict {
     eyebrow: string; title: string; line: string;
     entriesTitle: string; resourcesTitle: string; boundary: string; kernel: string; controlPlane: string;
     caps: readonly [Blurb, Blurb, Blurb, Blurb];
-    sockets: Record<"model" | "channel" | "connector" | "execution" | "storage" | "identity" | "ui" | "skills", string>;
+    sockets: Record<SocketId, string>;
     socketNote: string;
-    entries: Record<"web" | "mobile" | "im" | "sso", string>;
-    resources: Record<"models" | "erp" | "api" | "saas" | "laptop" | "sandbox" | "storage", string>;
+    entries: Record<EntryId, string>;
+    resources: Record<ResourceId, string>;
   };
   plugins: {
     eyebrow: string; title: string; line: string; browse: string;
-    kinds: Record<"all" | "models" | "channels" | "connectors" | "execution" | "storage" | "tools" | "ui", string>;
+    kinds: Record<PluginKind | "all", string>;
+    /** Localized names; a plugin without one shows its `SHOWCASE` name. */
     names: Partial<Record<string, string>>;
     yours: Blurb;
     flow: string;
   };
   downloads: {
     eyebrow: string; title: string; line: string;
-    platforms: Record<"mac" | "windows" | "linux", string>;
-    rows: Record<string, string>;
+    platforms: Record<PlatformId, string>;
+    rows: Record<DownloadRowId, string>;
     soon: string;
   };
   selfHost: { eyebrow: string; title: string; line: string; steps: readonly [string, string, string]; copy: string; copied: string; copyFailed: string };

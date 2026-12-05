@@ -16,9 +16,10 @@ export function Demo() {
   const ref = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const { step, playing, play, pause, replay } = usePlayback(ref);
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState<number | null>(null);
 
   // The frame keeps its desktop layout on a fixed canvas and scales down to fit narrow widths.
+  // Before hydration (and without JS) styles/demo.css gives a stepped scale that never overflows.
   useEffect(() => {
     const stage = ref.current;
     if (!stage) return;
@@ -35,7 +36,7 @@ export function Demo() {
     <section className="demo-section" id="demo" aria-label={copy.label}>
       <div className="demo-glow" aria-hidden="true" />
       <div className="wrap">
-        <div className="demo-stage" ref={ref} style={{ "--demo-scale": scale } as CSSProperties}>
+        <div className="demo-stage" ref={ref} style={scale === null ? undefined : ({ "--demo-scale": scale } as CSSProperties)}>
           <div className="demo" ref={canvas} aria-hidden="true">
             <DemoSidebar copy={copy.sidebar} step={step} />
             <div className="d-paper">

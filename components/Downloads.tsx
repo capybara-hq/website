@@ -10,7 +10,6 @@ const PLATFORM_ICONS: Record<PlatformId, string> = { mac: "laptop", windows: "mo
 export function Downloads() {
   const { t } = useSite();
   const d = t.downloads;
-  const rows: Record<string, string> = d.rows;
   return (
     <section className="section" id="download" aria-labelledby="download-title">
       <div className="wrap">
@@ -31,14 +30,14 @@ export function Downloads() {
                 {platform.rows.map((row) => {
                   const body = (
                     <>
-                      <span className="dl-label">{rows[row.id]}<span className="dl-ext">{row.ext}</span></span>
+                      <span className="dl-label">{d.rows[row.id]}<span className="dl-ext">{row.ext}</span></span>
                       {row.href && <span className="dl-version">v{CLIENT_VERSION}</span>}
-                      <Icon name="download" />
+                      {row.href && <Icon name="download" />}
                     </>
                   );
                   return (
                     <li key={row.id}>
-                      {row.href ? <a className="dl-row" href={row.href}>{body}</a> : <span className="dl-row" aria-disabled="true">{body}</span>}
+                      {row.href ? <a className="dl-row" href={row.href}>{body}</a> : <span className="dl-row">{body}</span>}
                     </li>
                   );
                 })}

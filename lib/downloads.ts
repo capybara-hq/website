@@ -7,7 +7,8 @@ export function releaseAsset(file: string): string {
 }
 
 export type PlatformId = "mac" | "windows" | "linux";
-export interface DownloadRow { id: string; ext: string; href?: string }
+export type DownloadRowId = "mac-dmg" | "mac-zip" | "win-x64" | "win-arm64" | "linux-x64" | "linux-arm64";
+export interface DownloadRow { id: DownloadRowId; ext: string; href?: string }
 
 export const MAC_DMG = releaseAsset(`Capybara-${CLIENT_VERSION}-universal.dmg`);
 

@@ -48,14 +48,15 @@ export function Architecture() {
               </div>
             </div>
             <div className="arch-drops" aria-hidden="true">{SOCKETS.map((s) => <span key={s} />)}</div>
-            <div className="arch-sockets" onMouseLeave={() => setActive(null)}>
+            <div className="arch-sockets" onMouseLeave={(e) => { if (!e.currentTarget.contains(document.activeElement)) setActive(null); }}>
               {SOCKETS.map((s) => (
                 <button
                   type="button"
                   className="arch-socket"
                   key={s}
                   data-dim={active !== null && active !== s}
-                  aria-pressed={active === s}
+                  data-active={active === s}
+                  onClick={() => setActive((a) => (a === s ? null : s))}
                   onMouseEnter={() => setActive(s)}
                   onFocus={() => setActive(s)}
                   onBlur={() => setActive(null)}

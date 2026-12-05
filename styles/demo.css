@@ -1,12 +1,20 @@
 /* Section 2: the product replica. Everything inside .demo uses product tokens (--d-*) and the
    product's UI font, so the frame matches apps/web in both themes. */
 
-.demo-section { position: relative; }
+.demo-section { position: relative; overflow-x: clip; }
 .demo-glow { position: absolute; inset: -60px 0 -40px; pointer-events: none; background: radial-gradient(ellipse 55% 45% at 50% 50%, var(--glow), transparent 70%); }
-.demo-stage { position: relative; height: calc(640px * var(--demo-scale, 1)); }
+.demo-stage { --demo-scale: 1; position: relative; height: calc(640px * var(--demo-scale)); }
+/* Stepped fallback scale (the lower edge of each band, so it never overflows); JS sets the exact value. */
+@media (max-width: 1119px) { .demo-stage { --demo-scale: .848; } }
+@media (max-width: 959px) { .demo-stage { --demo-scale: .697; } }
+@media (max-width: 799px) { .demo-stage { --demo-scale: .622; } }
+@media (max-width: 720px) { .demo-stage { --demo-scale: .725; } }
+@media (max-width: 639px) { .demo-stage { --demo-scale: .554; } }
+@media (max-width: 479px) { .demo-stage { --demo-scale: .44; } }
+@media (max-width: 389px) { .demo-stage { --demo-scale: .352; } }
 
 .demo {
-  position: absolute; top: 0; left: 50%; width: 1056px; height: 640px; transform: translateX(-50%) scale(var(--demo-scale, 1)); transform-origin: top center;
+  position: absolute; top: 0; left: 50%; width: 1056px; height: 640px; transform: translateX(-50%) scale(var(--demo-scale)); transform-origin: top center;
   display: flex; overflow: hidden; border-radius: 14px; background: var(--d-side); color: var(--d-ink);
   border: 1px solid color-mix(in srgb, var(--d-acc) 18%, var(--d-line));
   box-shadow: 0 40px 140px -20px color-mix(in srgb, var(--d-acc) 22%, transparent), 0 20px 60px rgba(0,0,0,.35);

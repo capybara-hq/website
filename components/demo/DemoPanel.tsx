@@ -6,7 +6,8 @@ const CONTEXT: Partial<Record<StepId, number>> = { ask: 12, think: 14, connector
 /** The right panel: context, to-dos and files fill in as the run goes. */
 export function DemoPanel({ copy, file, step }: { copy: Dict["demo"]["panel"]; file: string; step: StepId }) {
   const percent = CONTEXT[step] ?? 31;
-  const done = [reached(step, "connector"), reached(step, "read"), reached(step, "reply"), reached(step, "approved")];
+  // The last item stays current at the end: the skill is in the org, the run is still open (spec §2).
+  const done = [reached(step, "connector"), reached(step, "read"), reached(step, "write"), false];
   const current = done.indexOf(false);
   const files: [string, string, string, StepId][] = [
     ["XLSX", file, "18 KB", "reply"],

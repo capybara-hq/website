@@ -5,7 +5,7 @@
 .arch-res { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; transition: opacity .2s var(--ease); }
 .arch-res .tile { width: 28px; height: 28px; border-radius: 8px; }
 .arch-res .tile svg.i { width: 14px; height: 14px; }
-[data-dim="true"] { opacity: .35; }
+.arch [data-dim="true"] { opacity: .35; }
 
 .arch-boundary { position: relative; border: 1px dashed var(--boundary); border-radius: 20px; padding: 30px 24px 22px; background: radial-gradient(ellipse at 50% 30%, var(--glow), transparent 70%); }
 .arch-boundary-label { position: absolute; top: -9px; left: 20px; padding: 0 8px; background: var(--card-top); font: 400 10.5px/1.6 var(--mono); color: var(--accent-soft); }
@@ -26,9 +26,9 @@
 .arch-plug { width: 54px; height: 54px; border-radius: 14px; border: 1px dashed var(--boundary); display: flex; align-items: center; justify-content: center; background: var(--bg); transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
 .arch-plug .tile { width: 42px; height: 42px; color: var(--ink); }
 .arch-plug .tile svg.i { width: 18px; height: 18px; }
-.arch-socket[aria-pressed="true"] { color: var(--ink); }
-.arch-socket[aria-pressed="true"] .arch-plug { border-style: solid; border-color: var(--accent); box-shadow: 0 0 24px var(--glow); }
-.arch-socket[aria-pressed="true"] .tile { color: var(--accent); }
+.arch-socket[data-active="true"] { color: var(--ink); }
+.arch-socket[data-active="true"] .arch-plug { border-style: solid; border-color: var(--accent); box-shadow: 0 0 24px var(--glow); }
+.arch-socket[data-active="true"] .tile { color: var(--accent); }
 .arch-note { margin-top: 16px; text-align: center; font: 400 10.5px/1.5 var(--mono); color: var(--faint); }
 
 @media (max-width: 1024px) {
