@@ -1,3 +1,4 @@
+import { homeZh } from "./home-zh";
 import type { Dict } from "./types";
 
 export const zh: Dict = {
@@ -203,4 +204,5 @@ export const zh: Dict = {
     discuss: "GitHub 讨论区",
   },
   footer: { license: "Capybara 以 Apache-2.0 协议开源", discuss: "讨论区" },
+  home: homeZh,
 };

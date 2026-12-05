@@ -1,3 +1,4 @@
+import { homeEn } from "./home-en";
 import type { Dict } from "./types";
 
 export const en: Dict = {
@@ -185,4 +186,5 @@ export const en: Dict = {
     discuss: "GitHub Discussions",
   },
   footer: { license: "Capybara is open source under Apache-2.0", discuss: "Discussions" },
+  home: homeEn,
 };

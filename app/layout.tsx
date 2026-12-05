@@ -1,6 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "../styles/base.css";
+import "../styles/header.css";
+import "../styles/hero.css";
+import "../styles/demo.css";
+import "../styles/highlights.css";
+import "../styles/architecture.css";
+import "../styles/plugins.css";
+import "../styles/downloads.css";
+import "../styles/selfhost.css";
+import "../styles/footer.css";
 
 const title = "Capybara · Open-source enterprise AI agent platform";
 const description =
