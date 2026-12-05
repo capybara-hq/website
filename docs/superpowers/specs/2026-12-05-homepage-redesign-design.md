@@ -209,8 +209,8 @@ and execution live; the maintainer picked a split screen (option B). The section
 every device runs under the company's rules, execution happens on a real or a virtual device, and
 the artifact comes back to the private deployment to be shared, referenced and audited.
 
-Eyebrow `EXECUTION`; title `推理在你们的服务器，执行在员工的设备` / "Reasoning on your server, execution on
-your people's devices". Top: the private server card with a `推理在这里` pill, two columns (the
+Eyebrow `EXECUTION`; title `服务器思考，设备动手` / "Server thinks, devices act" (shortened 12-06 to match the other titles; was "Reasoning on your server, execution on
+your people's devices"). Top: the private server card with a `推理在这里` pill, two columns (the
 reasoning stream: thought, permission profile, approval, "sent to <device>"; the shared artifacts:
 the file, shared with a department, referenced by a colleague, audit opens). Middle: a dashed
 org-policy bar (device types, network allowlist, permission profiles, resource limits; what admins

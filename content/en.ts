@@ -105,7 +105,7 @@ export const en: Dict = {
   },
   execution: {
     eyebrow: "Execution",
-    title: "Reasoning on your server, execution on your people's devices",
+    title: "Server thinks, devices act",
     line: "Every device runs under the company's rules: an employee's own computer or a cloud sandbox assigned to a team. Artifacts come back to your deployment to be shared, referenced and audited.",
     server: {
       title: "Private server", here: "Reasoning happens here", reasoning: "Reasoning", shared: "Shared artifacts",
