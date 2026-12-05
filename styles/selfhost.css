@@ -1,1 +1,23 @@
-/* selfhost section styles. */
+/* Section 7: steps beside a terminal. */
+.sh { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px; align-items: center; }
+.sh-text .section-line { margin-bottom: 28px; }
+.sh-steps { list-style: none; display: grid; gap: 14px; counter-reset: none; }
+.sh-steps li { display: flex; align-items: baseline; gap: 14px; font-size: 15px; }
+.sh-steps .mono { color: var(--accent); font-size: 12px; }
+.sh-term { border-radius: 14px; overflow: hidden; padding: 0; }
+.sh-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.sh-dots { display: inline-flex; gap: 6px; }
+.sh-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+.sh-path { font-size: 11.5px; color: var(--faint); }
+.sh-copy { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.sh-copy:hover { color: var(--ink); border-color: var(--line-strong); }
+.sh-copy svg.i { width: 12px; height: 12px; }
+.sh-term pre { margin: 0; padding: 18px 20px 20px; overflow-x: auto; font-size: 11.5px; line-height: 1.75; color: var(--ink); }
+.sh-p, .sh-operator { color: var(--faint); }
+.sh-command { color: var(--accent); }
+.sh-option { color: var(--muted); }
+.sh-value { color: var(--ink); }
+.sh-variable { color: var(--ink); }
+.sh-ok { color: var(--ok); }
+.sh-link { color: var(--accent); }
+@media (max-width: 1023px) { .sh { grid-template-columns: 1fr; gap: 32px; } }

@@ -1,1 +1,19 @@
-/* downloads section styles. */
+/* Section 6: one card per platform; unbuilt platforms dimmed. */
+.dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dl-card { padding: 22px; border-radius: 16px; }
+.dl-card[data-live="false"] { opacity: .55; }
+.dl-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.dl-head .tile { width: 40px; height: 40px; }
+.dl-head .tile svg.i { width: 18px; height: 18px; }
+.dl-head b { font-size: 16px; }
+.dl-soon { margin-left: auto; font: 400 10.5px/1 var(--mono); color: var(--faint); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; }
+.dl-rows { list-style: none; display: grid; gap: 8px; }
+.dl-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-size: 13px; transition: border-color .15s var(--ease); }
+a.dl-row:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+a.dl-row:hover svg.i { color: var(--accent); }
+.dl-label { flex: 1; min-width: 0; }
+.dl-ext { margin-left: 8px; font: 400 11px/1 var(--mono); color: var(--faint); }
+.dl-version { font: 400 11px/1 var(--mono); color: var(--muted); }
+.dl-row svg.i { width: 14px; height: 14px; color: var(--muted); }
+.dl-row[aria-disabled="true"] svg.i { color: var(--faint); }
+@media (max-width: 900px) { .dl-grid { grid-template-columns: 1fr; } }
