@@ -224,7 +224,10 @@ copy says commands and files only), 浏览器 (`browser`: a supplier portal in a
 view · take over"), 多智能体协作 (`local-agents`: Claude Code fixes an issue on Chen Chen's Mac and
 Codex reviews it). The script is `lib/execution.ts` (13 s loop), played by the demo's
 `usePlayback`: paused off-screen; each loop moves to the next run until the visitor picks one, which
-replays it; under reduced motion and before hydration the picked run shows finished. At 1023 px
+replays it; under reduced motion and before hydration the picked run shows finished. The section
+keeps one height: each device screen reserves the tallest finished run; an idle device shows its
+setup under the policy (system and tools, network, resources, wake on work), and the artifact slot
+waits as a dashed row naming the device. At 1023 px
 and below the devices take two columns; at 640 px the server card is one column.
 
 ### 5. Plugins and the marketplace
