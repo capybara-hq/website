@@ -99,7 +99,7 @@ export const en: Dict = {
     socketNote: "Every socket is a plugin: official, from a marketplace, or your own",
     entries: { web: "Web · desktop", mobile: "Mobile", im: "Lark · Slack · Telegram", sso: "SSO · directory" },
     resources: {
-      models: "Self-hosted / cloud models", erp: "ERP · CRM · databases", api: "Internal APIs · MCP", saas: "SaaS",
+      models: "Local · cloud models", erp: "ERP · CRM · databases", api: "Internal APIs · MCP", saas: "SaaS",
       laptop: "Employee computers", sandbox: "Cloud sandboxes", storage: "S3 · NAS",
     },
   },

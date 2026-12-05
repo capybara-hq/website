@@ -1,13 +1,13 @@
 /* Section 4: entry points, the kernel inside the company boundary with its plugin sockets, resources. */
-.arch { display: grid; grid-template-columns: 224px minmax(0, 1fr) 224px; gap: 32px; align-items: center; padding: 36px 32px; }
+.arch { display: grid; grid-template-columns: 212px minmax(0, 1fr) 212px; gap: 24px; align-items: center; padding: 36px 32px; }
 .arch-col { display: flex; flex-direction: column; gap: 8px; }
 .arch-label { font: 400 10.5px/1.4 var(--mono); color: var(--faint); margin-bottom: 2px; }
-.arch-res { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; transition: opacity .2s var(--ease); }
+.arch-res { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; transition: opacity .2s var(--ease); }
 .arch-res .tile { width: 28px; height: 28px; border-radius: 8px; }
 .arch-res .tile svg.i { width: 14px; height: 14px; }
 .arch [data-dim="true"] { opacity: .35; }
 
-.arch-boundary { position: relative; border: 1px dashed var(--boundary); border-radius: 20px; padding: 30px 24px 22px; background: radial-gradient(ellipse at 50% 30%, var(--glow), transparent 70%); }
+.arch-boundary { position: relative; border: 1px dashed var(--boundary); border-radius: 20px; padding: 30px 16px 22px; background: radial-gradient(ellipse at 50% 30%, var(--glow), transparent 70%); }
 .arch-boundary-label { position: absolute; top: -9px; left: 20px; padding: 0 8px; background: var(--card-top); font: 400 10.5px/1.6 var(--mono); color: var(--accent-soft); }
 .arch-kernel { border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 16px; padding: 18px; background: var(--panel); box-shadow: 0 0 60px var(--glow); }
 .arch-kernel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -19,19 +19,19 @@
 .arch-cap svg.i { color: var(--accent); width: 16px; height: 16px; }
 .arch-cap b { font-size: 13px; }
 .arch-cap span { grid-column: 2; font-size: 11.5px; color: var(--muted); }
-.arch-drops { display: grid; grid-template-columns: repeat(8, 1fr); height: 24px; }
+.arch-drops { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; height: 24px; }
 .arch-drops span { justify-self: center; width: 1px; background: repeating-linear-gradient(180deg, var(--boundary) 0 3px, transparent 3px 7px); }
-.arch-sockets { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
-.arch-socket { display: flex; flex-direction: column; align-items: center; gap: 6px; font: 400 10.5px/1.3 var(--mono); color: var(--muted); transition: opacity .2s var(--ease), color .2s var(--ease); }
-.arch-plug { width: 54px; height: 54px; border-radius: 14px; border: 1px dashed var(--boundary); display: flex; align-items: center; justify-content: center; background: var(--bg); transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
-.arch-plug .tile { width: 42px; height: 42px; color: var(--ink); }
+.arch-sockets { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.arch-socket { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 400 10px/1.3 var(--mono); white-space: nowrap; color: var(--muted); transition: opacity .2s var(--ease), color .2s var(--ease); }
+.arch-plug { width: min(54px, 100%); aspect-ratio: 1; border-radius: 14px; border: 1px dashed var(--boundary); display: flex; align-items: center; justify-content: center; background: var(--bg); transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
+.arch-plug .tile { width: 78%; height: 78%; color: var(--ink); }
 .arch-plug .tile svg.i { width: 18px; height: 18px; }
 .arch-socket[data-active="true"] { color: var(--ink); }
 .arch-socket[data-active="true"] .arch-plug { border-style: solid; border-color: var(--accent); box-shadow: 0 0 24px var(--glow); }
 .arch-socket[data-active="true"] .tile { color: var(--accent); }
 .arch-note { margin-top: 16px; text-align: center; font: 400 10.5px/1.5 var(--mono); color: var(--faint); }
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .arch { grid-template-columns: 1fr; gap: 24px; padding: 28px 20px; }
   .arch-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .arch-label { grid-column: 1 / -1; }

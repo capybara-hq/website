@@ -2,7 +2,7 @@
    product's UI font, so the frame matches apps/web in both themes. */
 
 .demo-section { position: relative; overflow-x: clip; }
-.demo-glow { position: absolute; inset: -60px 0 -40px; pointer-events: none; background: radial-gradient(ellipse 55% 45% at 50% 50%, var(--glow), transparent 70%); }
+.demo-glow { position: absolute; inset: -60px 0 -40px; pointer-events: none; background: radial-gradient(ellipse 55% 45% at 50% 50%, var(--stage-glow), transparent 70%); }
 .demo-stage { --demo-scale: 1; position: relative; height: calc(640px * var(--demo-scale)); }
 /* Stepped fallback scale (the lower edge of each band, so it never overflows); JS sets the exact value. */
 @media (max-width: 1119px) { .demo-stage { --demo-scale: .848; } }
@@ -16,8 +16,8 @@
 .demo {
   position: absolute; top: 0; left: 50%; width: 1056px; height: 640px; transform: translateX(-50%) scale(var(--demo-scale)); transform-origin: top center;
   display: flex; overflow: hidden; border-radius: 14px; background: var(--d-side); color: var(--d-ink);
-  border: 1px solid color-mix(in srgb, var(--d-acc) 18%, var(--d-line));
-  box-shadow: 0 40px 140px -20px color-mix(in srgb, var(--d-acc) 22%, transparent), 0 20px 60px rgba(0,0,0,.35);
+  border: 1px solid var(--frame-border);
+  box-shadow: var(--frame-shadow);
   font: 400 12.5px/1.55 var(--mono); text-align: left;
 }
 .demo svg.i { width: 14px; height: 14px; }
