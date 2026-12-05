@@ -9,7 +9,7 @@ const PLATFORM_ICONS: Record<PlatformId, string> = { mac: "laptop", windows: "mo
 /** Section 6: the desktop client, one column per platform; only built platforms link. */
 export function Downloads() {
   const { t } = useSite();
-  const d = t.home.downloads;
+  const d = t.downloads;
   const rows: Record<string, string> = d.rows;
   return (
     <section className="section" id="download" aria-labelledby="download-title">

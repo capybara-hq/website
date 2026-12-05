@@ -10,7 +10,7 @@ const KINDS: readonly (PluginKind | "all")[] = ["all", "models", "channels", "co
 /** Section 5: a curated slice of the marketplace, filterable, ending with the plugin you write. */
 export function Plugins() {
   const { t } = useSite();
-  const p = t.home.plugins;
+  const p = t.plugins;
   const names: Partial<Record<string, string>> = p.names;
   const [kind, setKind] = useState<PluginKind | "all">("all");
   return (

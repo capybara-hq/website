@@ -33,7 +33,7 @@ const SHELL_SCRIPT = SHELL_LINES
 /** Section 7: three steps beside the real commands; copy copies the commands only. */
 export function SelfHost() {
   const { t } = useSite();
-  const s = t.home.selfHost;
+  const s = t.selfHost;
   const [status, setStatus] = useState<"idle" | "copied" | "copyFailed">("idle");
   useEffect(() => {
     if (status === "idle") return;

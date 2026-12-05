@@ -6,7 +6,7 @@ import { useSite } from "./site";
 
 export function Hero() {
   const { t } = useSite();
-  const hero = t.home.hero;
+  const hero = t.hero;
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="wrap">

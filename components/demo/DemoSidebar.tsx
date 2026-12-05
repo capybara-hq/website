@@ -1,10 +1,10 @@
-import type { Home } from "@/content/types";
+import type { Dict } from "@/content/types";
 import { reached, type StepId } from "@/lib/timeline";
 import { Icon } from "../icons";
 import { LogoMark } from "../pixel";
 
 /** The workspace sidebar as core's nav redesign draws it (#54). */
-export function DemoSidebar({ copy, step }: { copy: Home["demo"]["sidebar"]; step: StepId }) {
+export function DemoSidebar({ copy, step }: { copy: Dict["demo"]["sidebar"]; step: StepId }) {
   const nav: [string, string][] = [
     ["plus", copy.newChat],
     ["agent", copy.agents],

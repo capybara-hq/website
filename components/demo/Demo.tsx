@@ -12,7 +12,7 @@ import { usePlayback } from "./usePlayback";
 /** Section 2: a 1:1 replica of the Capybara workspace playing the skill-authoring run. */
 export function Demo() {
   const { t } = useSite();
-  const copy = t.home.demo;
+  const copy = t.demo;
   const ref = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const { step, playing, play, pause, replay } = usePlayback(ref);

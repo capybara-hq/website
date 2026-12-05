@@ -1,10 +1,10 @@
-import type { Home } from "@/content/types";
+import type { Dict } from "@/content/types";
 import { reached, type StepId } from "@/lib/timeline";
 
 const CONTEXT: Partial<Record<StepId, number>> = { ask: 12, think: 14, connector: 18, read: 22, bash: 25, write: 27, reply: 29, approval: 30 };
 
 /** The right panel: context, to-dos and files fill in as the run goes. */
-export function DemoPanel({ copy, file, step }: { copy: Home["demo"]["panel"]; file: string; step: StepId }) {
+export function DemoPanel({ copy, file, step }: { copy: Dict["demo"]["panel"]; file: string; step: StepId }) {
   const percent = CONTEXT[step] ?? 31;
   const done = [reached(step, "connector"), reached(step, "read"), reached(step, "reply"), reached(step, "approved")];
   const current = done.indexOf(false);

@@ -69,7 +69,7 @@ function EvolveVisual({ copy }: { copy: { org: string; rows: readonly (readonly 
 /** Section 3: the three reasons, each a visual first and one line. */
 export function Highlights() {
   const { t } = useSite();
-  const h = t.home.highlights;
+  const h = t.highlights;
   const visuals = [<PrivateVisual key="p" copy={h.deploy} />, <FdeVisual key="f" nodes={h.fde.nodes} />, <EvolveVisual key="e" copy={h.evolve} />];
   return (
     <section className="section" id="highlights" aria-labelledby="highlights-title">

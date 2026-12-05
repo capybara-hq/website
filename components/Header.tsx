@@ -13,9 +13,9 @@ export const CHANGELOG = "https://github.com/capybara-hq/core/releases";
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useSite();
   const links: [string, string][] = [
-    [DOCS, t.home.nav.docs],
-    [MARKETPLACE, t.home.nav.marketplace],
-    [CHANGELOG, t.home.nav.changelog],
+    [DOCS, t.nav.docs],
+    [MARKETPLACE, t.nav.marketplace],
+    [CHANGELOG, t.nav.changelog],
   ];
   return (
     <>
@@ -94,7 +94,7 @@ export function Header() {
           <button
             type="button"
             className="menu"
-            aria-label={t.home.nav.menu}
+            aria-label={t.nav.menu}
             aria-expanded={open}
             aria-controls="sheet"
             onClick={() => setOpen(!open)}

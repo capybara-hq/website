@@ -18,7 +18,7 @@ const CAP_ICONS = ["shield", "users", "history", "lock"];
 /** Section 4: the kernel as the enterprise control plane, every capability a plugin socket. */
 export function Architecture() {
   const { t } = useSite();
-  const a = t.home.arch;
+  const a = t.arch;
   const [active, setActive] = useState<SocketId | null>(null);
   const dimEntry = (e: EntryId) => active !== null && !TRACE[active].entries.includes(e);
   const dimResource = (r: ResourceId) => active !== null && !TRACE[active].resources.includes(r);

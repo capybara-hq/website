@@ -30,7 +30,7 @@ function Dither() {
 
 export function Footer() {
   const { t } = useSite();
-  const f = t.home.footer;
+  const f = t.footer;
   const links: [string, string][] = [
     [DOCS, f.docs],
     [MARKETPLACE, f.marketplace],

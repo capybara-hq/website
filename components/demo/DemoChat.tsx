@@ -1,8 +1,8 @@
-import type { Home } from "@/content/types";
+import type { Dict } from "@/content/types";
 import { reached, type StepId } from "@/lib/timeline";
 import { Icon } from "../icons";
 
-type Copy = Home["demo"];
+type Copy = Dict["demo"];
 
 /** The conversation: the question, the process block, the reply, the approval and the composer. */
 export function DemoChat({ copy, step }: { copy: Copy; step: StepId }) {
