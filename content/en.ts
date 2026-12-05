@@ -122,6 +122,7 @@ export const en: Dict = {
     browse: "Browse the marketplace",
     kinds: { all: "All", models: "Models", channels: "Channels", push: "Push", connectors: "Connectors", execution: "Execution", storage: "Storage", tools: "Tools", ui: "UI" },
     names: { "anthropic": "Anthropic", "openai": "OpenAI", "openai-compatible": "OpenAI-compatible", "deepseek": "DeepSeek", "bailian": "Alibaba Model Studio", "ark": "Volcengine Ark", "lark": "Lark", "slack": "Slack", "telegram": "Telegram", "push-apns": "APNs push", "push-fcm": "FCM push", "push-jpush": "JPush", "connector-mcp": "MCP connector", "connector-openapi": "OpenAPI connector", "github": "GitHub", "google": "Google", "atlassian": "Atlassian", "device-local": "This machine", "device-docker": "Docker sandbox", "device-e2b": "E2B sandbox", "browser": "Browser", "local-agents": "Local agents", "object-store-s3": "S3 object storage", "skills-core": "Core skills", "memory": "Memory", "todo": "Todo list", "jina": "Jina web search", "file-preview": "File preview", "collab": "Projects", "theme-cyberpunk": "Cyberpunk theme" },
+    more: { title: "{n} more", line: "Browse all" },
     yours: { title: "Your plugin", line: "Any extension point" },
     flow: "pack → import in the admin console → approve → available company-wide",
   },

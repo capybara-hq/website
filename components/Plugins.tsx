@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { countByKind, filterPlugins, MARKETPLACE, PLUGIN_KINDS, type PluginKind } from "@/lib/plugins";
+import { CATALOG, countByKind, FEATURED, filterPlugins, MARKETPLACE, NARROW_FEATURED, PLUGIN_KINDS, type PluginKind } from "@/lib/plugins";
 import { Icon } from "./icons";
 import { useSite } from "./site";
 
 const KINDS: readonly (PluginKind | "all")[] = ["all", ...PLUGIN_KINDS];
 const COUNTS = countByKind();
+const FEATURED_PLUGINS = FEATURED.map((id) => CATALOG.find((p) => p.id === id)!);
 
-/** Section 5: every official plugin, filterable by kind, ending with the plugin you write. */
+/** Section 5: the official plugins, four rows of them under "all", filterable by kind, ending with the plugin you write. */
 export function Plugins() {
   const { t } = useSite();
   const p = t.plugins;
@@ -30,12 +31,26 @@ export function Plugins() {
           ))}
         </div>
         <ul className="pl-grid">
-          {filterPlugins(kind).map((plugin) => (
-            <li className="card pl-card" key={plugin.id}>
+          {(kind === "all" ? FEATURED_PLUGINS : filterPlugins(kind)).map((plugin, i) => (
+            <li className="card pl-card" key={plugin.id} data-wide-only={kind === "all" && i >= NARROW_FEATURED}>
               <span className="tile"><Icon name={plugin.icon} /></span>
               <span className="pl-text"><b>{p.names[plugin.id]}</b><span>{p.kinds[plugin.kind]}</span></span>
             </li>
           ))}
+          {kind === "all" && (
+            <li className="card pl-card pl-more">
+              <a href={MARKETPLACE}>
+                <span className="tile"><Icon name="more" /></span>
+                <span className="pl-text">
+                  <b>
+                    <span className="pl-wide">{p.more.title.replace("{n}", String(CATALOG.length - FEATURED.length))}</span>
+                    <span className="pl-narrow">{p.more.title.replace("{n}", String(CATALOG.length - NARROW_FEATURED))}</span>
+                  </b>
+                  <span>{p.more.line}<Icon name="external" /></span>
+                </span>
+              </a>
+            </li>
+          )}
           <li className="pl-card pl-yours">
             <span className="tile"><Icon name="plus" /></span>
             <span className="pl-text"><b>{p.yours.title}</b><span>{p.yours.line}</span></span>

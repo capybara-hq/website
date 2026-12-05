@@ -74,6 +74,8 @@ export interface Dict {
     eyebrow: string; title: string; line: string; browse: string;
     kinds: Record<PluginKind | "all", string>;
     names: Record<PluginId, string>;
+    /** `{n}` is the number of plugins not shown. */
+    more: Blurb;
     yours: Blurb;
     flow: string;
   };

@@ -49,6 +49,16 @@ export const CATALOG: readonly CatalogPlugin[] = [
   { id: "theme-cyberpunk", kind: "ui", icon: "palette" },
 ];
 
+/**
+ * The "all" view of the homepage shows four rows: these plugins, then a "more" card and the
+ * dashed "your plugin" card. Four columns fit all fourteen; two columns fit the first six.
+ */
+export const FEATURED: readonly PluginId[] = [
+  "anthropic", "lark", "connector-mcp", "device-local", "device-e2b", "browser",
+  "openai", "deepseek", "slack", "connector-openapi", "github", "device-docker", "local-agents", "skills-core",
+];
+export const NARROW_FEATURED = 6;
+
 export function filterPlugins(kind: PluginKind | "all"): readonly CatalogPlugin[] {
   return kind === "all" ? CATALOG : CATALOG.filter((p) => p.kind === kind);
 }
