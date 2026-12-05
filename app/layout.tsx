@@ -6,6 +6,7 @@ import "../styles/hero.css";
 import "../styles/demo.css";
 import "../styles/highlights.css";
 import "../styles/architecture.css";
+import "../styles/execution.css";
 import "../styles/plugins.css";
 import "../styles/downloads.css";
 import "../styles/selfhost.css";

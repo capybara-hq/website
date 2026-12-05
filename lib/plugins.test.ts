@@ -1,17 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { filterPlugins, SHOWCASE } from "./plugins";
+import { CATALOG, countByKind, filterPlugins } from "./plugins";
 
-const REPO = "anthropic ark atlassian bailian browser collab connector-mcp connector-openapi deepseek device-docker device-e2b device-local file-preview github google jina lark memory object-store-s3 openai openai-compatible push-apns push-fcm push-jpush sandbox-docker sandbox-e2b skills-core slack telegram theme-cyberpunk todo".split(" ");
+// The official marketplace (capybara-hq/plugins .capybara-plugin/marketplace.json), sorted.
+const MARKETPLACE_IDS = "anthropic ark atlassian bailian browser collab connector-mcp connector-openapi deepseek device-docker device-e2b device-local file-preview github google jina lark local-agents memory object-store-s3 openai openai-compatible push-apns push-fcm push-jpush skills-core slack telegram theme-cyberpunk todo".split(" ");
 
-describe("plugin showcase", () => {
-  it("shows the curated eleven in order", () =>
-    expect(SHOWCASE.map((p) => p.id)).toEqual([
-      "anthropic", "openai-compatible", "lark", "slack", "connector-mcp", "connector-openapi",
-      "device-docker", "browser", "memory", "object-store-s3", "theme-cyberpunk",
-    ]));
-  it("filters by kind", () => expect(filterPlugins("tools").map((p) => p.id)).toEqual(["browser", "memory"]));
-  it("shows everything for all", () => expect(filterPlugins("all")).toHaveLength(11));
-  it("only names plugins that exist in capybara-hq/plugins", () => {
-    for (const p of SHOWCASE) expect(REPO).toContain(p.id);
+describe("plugin catalog", () => {
+  it("lists every official plugin exactly once", () =>
+    expect(CATALOG.map((p) => p.id).sort()).toEqual(MARKETPLACE_IDS));
+  it("puts every execution environment under execution", () =>
+    expect(filterPlugins("execution").map((p) => p.id)).toEqual(["device-local", "device-docker", "device-e2b", "browser", "local-agents"]));
+  it("shows everything for all", () => expect(filterPlugins("all")).toHaveLength(30));
+  it("counts each kind, all included", () => {
+    const counts = countByKind();
+    expect(counts.all).toBe(30);
+    expect(counts.models).toBe(6);
   });
 });

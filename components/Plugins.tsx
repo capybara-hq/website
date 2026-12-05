@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { filterPlugins, MARKETPLACE, type PluginKind } from "@/lib/plugins";
+import { countByKind, filterPlugins, MARKETPLACE, PLUGIN_KINDS, type PluginKind } from "@/lib/plugins";
 import { Icon } from "./icons";
 import { useSite } from "./site";
 
-const KINDS: readonly (PluginKind | "all")[] = ["all", "models", "channels", "connectors", "execution", "storage", "tools", "ui"];
+const KINDS: readonly (PluginKind | "all")[] = ["all", ...PLUGIN_KINDS];
+const COUNTS = countByKind();
 
-/** Section 5: a curated slice of the marketplace, filterable, ending with the plugin you write. */
+/** Section 5: every official plugin, filterable by kind, ending with the plugin you write. */
 export function Plugins() {
   const { t } = useSite();
   const p = t.plugins;
-  const names: Partial<Record<string, string>> = p.names;
   const [kind, setKind] = useState<PluginKind | "all">("all");
   return (
     <section className="section" id="plugins" aria-labelledby="plugins-title">
@@ -26,14 +26,14 @@ export function Plugins() {
         </div>
         <div className="pl-chips" role="group" aria-label={p.eyebrow}>
           {KINDS.map((k) => (
-            <button type="button" className="chip" key={k} aria-pressed={kind === k} onClick={() => setKind(k)}>{p.kinds[k]}</button>
+            <button type="button" className="chip" key={k} aria-pressed={kind === k} onClick={() => setKind(k)}>{p.kinds[k]}<span className="pl-count">{COUNTS[k]}</span></button>
           ))}
         </div>
         <ul className="pl-grid">
           {filterPlugins(kind).map((plugin) => (
             <li className="card pl-card" key={plugin.id}>
               <span className="tile"><Icon name={plugin.icon} /></span>
-              <span className="pl-text"><b>{names[plugin.id] ?? plugin.name}</b><span>{p.kinds[plugin.kind]}</span></span>
+              <span className="pl-text"><b>{p.names[plugin.id]}</b><span>{p.kinds[plugin.kind]}</span></span>
             </li>
           ))}
           <li className="pl-card pl-yours">

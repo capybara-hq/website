@@ -201,6 +201,19 @@ One large card on a grid background, three columns:
 Interaction: hovering a socket highlights it, the resources it reaches, and the entry points that
 use it; others dim. This keeps the "trace" idea of the current `OverviewMap` in the new look.
 
+### 4b. Execution: where the work runs
+
+Added 2026-12-06 at the maintainer's request, between the architecture and the plugins. Eyebrow
+`EXECUTION`; title `在服务端思考，在身边动手` / "Thinks in your deployment, works where you choose";
+line: reasoning, permissions and records stay in the deployment; commands and files run on an
+employee's own computer or a sandbox per conversation. A card: on the left the deployment (logo,
+"你们的 Capybara", rows model reasoning / permissions and approvals / conversation log); two dashed
+links (flowing unless reduced motion) under a pill `按权限档执行 · 每条命令过审查` / "Permission
+profile · every command reviewed"; on the right two targets, the employee computer (capybara-device,
+the owner's own conversations only; chips device-local, local-agents) and the cloud sandbox (one per
+conversation on Docker or E2B, suspended when idle; chips device-docker, device-e2b), then the shared
+capabilities terminal · files · browser. At 900 px and below it stacks with one vertical link.
+
 ### 5. Plugins and the marketplace
 
 Eyebrow `PLUGINS`; title `按需装，随时换` / "Install what you need, swap any time"; line
@@ -208,12 +221,12 @@ Eyebrow `PLUGINS`; title `按需装，随时换` / "Install what you need, swap 
 you can run your own. No restarts." A light button `浏览插件市场 ↗` links to the marketplace
 (today `https://github.com/capybara-hq/plugins`).
 
-Category filter chips (all, models, channels, connectors, execution, storage, tools, UI) filter a
-4-column grid of a **curated** set of about 11 plugin cards (icon tile, name, kind), not the whole
-catalog: anthropic, openai-compatible, lark, slack, connector-mcp, connector-openapi,
-device-docker, browser (tools), memory (tools), object-store-s3, theme-cyberpunk (UI). Every plugin
-is official today, so cards carry no official / community tag. The list lives in `lib/plugins.ts`
-(add a kind and an icon; keep the full list for the marketplace link only if still used). The last card is always the dashed accent `＋ 你写的
+Category filter chips (all, models, channels, push, connectors, execution, storage, tools, UI), each
+with its count, filter a 4-column grid (2 on phones) of **every official plugin** of the marketplace
+(30 today, maintainer's call 2026-12-06: the curated eleven left out device-e2b, device-local and
+others), compact cards with an icon tile, the localized name and the kind. Every plugin is official
+today, so cards carry no official / community tag. The list lives in `lib/plugins.ts` as `CATALOG`,
+and a test keeps it equal to the marketplace's list. The last card is always the dashed accent `＋ 你写的
 插件 · 任何一个扩展点` / "Your plugin · any extension point". Under the grid, a mono strip:
 `$ npx capybara-plugin init my-erp-connector` … `pack → 管理后台导入 → 审批 → 全公司可用`.
 

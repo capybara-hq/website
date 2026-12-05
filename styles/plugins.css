@@ -3,14 +3,15 @@
 .pl-head .btn svg.i { width: 13px; height: 13px; }
 .pl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .pl-chips .chip { cursor: pointer; }
+.pl-count { margin-left: 2px; font: 400 10.5px/1 var(--mono); color: var(--faint); }
 .pl-chips .chip:hover { color: var(--ink); border-color: var(--line-strong); }
 .pl-chips .chip[aria-pressed="true"] { color: var(--ink); border-color: color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.pl-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.pl-card { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 14px; animation: pl-in .3s var(--ease); }
-.pl-card .tile { width: 40px; height: 40px; }
-.pl-card .tile svg.i { width: 18px; height: 18px; }
+.pl-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pl-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; animation: pl-in .3s var(--ease); }
+.pl-card .tile { width: 34px; height: 34px; border-radius: 9px; }
+.pl-card .tile svg.i { width: 16px; height: 16px; }
 .pl-text { display: flex; flex-direction: column; min-width: 0; }
-.pl-text b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-text b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl-text span { font: 400 11px/1.6 var(--mono); color: var(--faint); }
 .pl-yours { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 5%, transparent); }
 .pl-yours .tile { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }

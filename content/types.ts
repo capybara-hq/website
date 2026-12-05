@@ -1,6 +1,6 @@
 import type { EntryId, ResourceId, SocketId } from "@/lib/architecture";
 import type { DownloadRowId, PlatformId } from "@/lib/downloads";
-import type { PluginKind } from "@/lib/plugins";
+import type { PluginId, PluginKind } from "@/lib/plugins";
 
 export type Lang = "zh" | "en";
 
@@ -63,11 +63,17 @@ export interface Dict {
     entries: Record<EntryId, string>;
     resources: Record<ResourceId, string>;
   };
+  execution: {
+    eyebrow: string; title: string; line: string;
+    server: { title: string; rows: readonly [string, string, string] };
+    guard: string;
+    targets: Record<"laptop" | "sandbox", Blurb>;
+    caps: readonly [string, string, string];
+  };
   plugins: {
     eyebrow: string; title: string; line: string; browse: string;
     kinds: Record<PluginKind | "all", string>;
-    /** Localized names; a plugin without one shows its `SHOWCASE` name. */
-    names: Partial<Record<string, string>>;
+    names: Record<PluginId, string>;
     yours: Blurb;
     flow: string;
   };

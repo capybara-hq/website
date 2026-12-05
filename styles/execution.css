@@ -1,0 +1,43 @@
+/* The execution model: the deployment on the left, the machines that do the work on the right. */
+.ex { display: grid; grid-template-columns: 260px minmax(120px, 1fr) minmax(0, 420px); align-items: center; padding: 36px 32px; }
+.ex-server { border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 16px; padding: 18px; background: var(--panel); box-shadow: 0 0 60px var(--glow); }
+.ex-server-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ex-server-head .px { color: var(--accent); }
+.ex-server-head b { font-size: 14px; }
+.ex-server ul { list-style: none; display: grid; gap: 8px; }
+.ex-server li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--tile); border: 1px solid var(--line); font-size: 13px; }
+.ex-server li svg.i { width: 15px; height: 15px; color: var(--accent); }
+
+.ex-links { position: relative; align-self: stretch; display: grid; grid-template-rows: 1fr 1fr; padding-bottom: 44px; }
+.ex-link { position: relative; display: flex; align-items: center; }
+.ex-link i { display: block; width: 100%; height: 1px; background: repeating-linear-gradient(90deg, var(--accent-soft) 0 5px, transparent 5px 10px); background-size: 20px 1px; animation: ex-flow 1.2s linear infinite; opacity: .8; }
+.ex-link::after { content: ""; position: absolute; right: -1px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--glow); }
+.ex-guard { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font: 400 10.5px/1.4 var(--mono); text-align: center; }
+.ex-guard svg.i { flex: none; width: 12px; height: 12px; color: var(--accent); }
+
+.ex-targets { display: grid; gap: 12px; }
+.ex-target { display: flex; gap: 14px; padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.ex-target .tile { width: 40px; height: 40px; }
+.ex-target .tile svg.i { width: 18px; height: 18px; color: var(--ink); }
+.ex-target-body { min-width: 0; }
+.ex-target b { font-size: 15px; }
+.ex-target p { margin: 4px 0 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.ex-plugins { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-plugins .chip { height: 22px; font-size: 10.5px; }
+.ex-caps { display: flex; justify-content: center; gap: 18px; padding-top: 4px; color: var(--faint); font: 400 11px/1 var(--mono); }
+.ex-caps span { display: inline-flex; align-items: center; gap: 6px; }
+.ex-caps svg.i { width: 13px; height: 13px; }
+
+@keyframes ex-flow { to { background-position: 20px 0; } }
+@media (prefers-reduced-motion: reduce) { .ex-link i { animation: none; } }
+
+@media (max-width: 900px) {
+  .ex { grid-template-columns: 1fr; padding: 28px 20px; }
+  .ex-links { height: 76px; grid-template-rows: none; grid-template-columns: 1fr; padding: 0; }
+  .ex-link + .ex-link { display: none; }
+  .ex-link { justify-content: center; }
+  .ex-link i { width: 1px; height: 100%; background: repeating-linear-gradient(180deg, var(--accent-soft) 0 5px, transparent 5px 10px); background-size: 1px 20px; animation-name: ex-flow-down; }
+  .ex-link::after { right: auto; bottom: -1px; }
+  .ex-guard { white-space: normal; width: max-content; max-width: 80vw; }
+}
+@keyframes ex-flow-down { to { background-position: 0 20px; } }

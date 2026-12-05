@@ -1,6 +1,7 @@
 import { Architecture } from "@/components/Architecture";
 import { Demo } from "@/components/demo/Demo";
 import { Downloads } from "@/components/Downloads";
+import { Execution } from "@/components/Execution";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -20,6 +21,7 @@ export default function Home() {
         <Demo />
         <Highlights />
         <Architecture />
+        <Execution />
         <Plugins />
         <Downloads />
         <SelfHost />
