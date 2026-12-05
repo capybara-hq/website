@@ -17,7 +17,8 @@ header .gh { height: 32px; display: inline-flex; align-items: center; gap: 6px; 
 header .gh svg.i { width: 14px; height: 14px; }
 header .gh svg.i:last-child { width: 12px; height: 12px; color: var(--muted); }
 header .gh:hover { border-color: var(--line-strong); background: var(--hover); }
-header .menu { display: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; align-items: center; justify-content: center; }
+header .menu { display: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 999px; align-items: center; justify-content: center; transition: border-color .15s var(--ease), background-color .15s var(--ease); }
+header .menu:hover { border-color: var(--line-strong); background: var(--hover); }
 header .sheet { display: none; }
 
 @media (max-width: 860px) {
@@ -28,4 +29,6 @@ header .sheet { display: none; }
   header .sheet-tools .seg button { height: 32px; min-width: 40px; }
   header nav.links, header .tools > .seg, header .gh .t, header .gh svg.i:last-child { display: none; }
   header .menu { display: inline-flex; }
+  /* Icon-only on narrow screens: GitHub and the menu are the same round button. */
+  header .gh { width: 34px; height: 34px; padding: 0; justify-content: center; }
 }

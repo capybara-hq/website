@@ -105,7 +105,7 @@ export const zh: Dict = {
   },
   execution: {
     eyebrow: "Execution",
-    title: "推理在你们的服务器，执行在员工的设备",
+    title: "服务器思考，设备动手",
     line: "所有设备都在企业的规则里运行：员工自己的电脑，或分配给团队的云端沙箱。产物回到私有部署，可共享、可引用、可审计。",
     server: {
       title: "私有化服务器", here: "推理在这里", reasoning: "推理", shared: "共享产物",
