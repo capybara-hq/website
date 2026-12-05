@@ -109,16 +109,16 @@ export const zh: Dict = {
     line: "所有设备都在企业的规则里运行：员工自己的电脑，或分配给团队的云端沙箱。产物回到私有部署，可共享、可引用、可审计。",
     server: {
       title: "私有化服务器", here: "推理在这里", reasoning: "推理", shared: "共享产物",
-      think: "思考：{x}", send: "发往 {x}",
+      think: "思考：{x}", send: "发往 {x}", waiting: "等待 {x} 回传产物",
     },
     policy: { label: "组织策略", items: ["设备类型", "网络白名单", "权限档", "资源上限"] },
     here: "执行在这里",
     kinds: { laptop: "员工电脑", sandbox: "分配的虚拟设备" },
     devices: {
-      lin: { name: "林悦的 MacBook", team: "财务部", idle: "在线" },
-      proc: { name: "采购部沙箱", team: "E2B", idle: "休眠" },
-      chen: { name: "陈晨的 MacBook Pro", team: "研发部", idle: "在线" },
-      rd: { name: "研发部沙箱", team: "Docker", idle: "休眠" },
+      lin: { name: "林悦的 MacBook", team: "财务部", idle: "在线", specs: ["macOS · capybara-device", "本人设备 · 网络白名单"] },
+      proc: { name: "采购部沙箱", team: "E2B", idle: "休眠", specs: ["2 vCPU · 4 GB · 网络白名单", "有任务时自动唤醒"] },
+      chen: { name: "陈晨的 MacBook Pro", team: "研发部", idle: "在线", specs: ["macOS · Claude Code · Codex", "本人设备 · 网络白名单"] },
+      rd: { name: "研发部沙箱", team: "Docker", idle: "休眠", specs: ["4 vCPU · 8 GB · 不出网", "有任务时自动唤醒"] },
     },
     runs: {
       computer: {

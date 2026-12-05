@@ -109,16 +109,16 @@ export const en: Dict = {
     line: "Every device runs under the company's rules: an employee's own computer or a cloud sandbox assigned to a team. Artifacts come back to your deployment to be shared, referenced and audited.",
     server: {
       title: "Private server", here: "Reasoning happens here", reasoning: "Reasoning", shared: "Shared artifacts",
-      think: "Thinking: {x}", send: "Sent to {x}",
+      think: "Thinking: {x}", send: "Sent to {x}", waiting: "Waiting for {x} to send it back",
     },
     policy: { label: "Org policy", items: ["Device types", "Network allowlist", "Permission profiles", "Resource limits"] },
     here: "Execution happens here",
     kinds: { laptop: "Employee computer", sandbox: "Assigned sandbox" },
     devices: {
-      lin: { name: "Lin Yue's MacBook", team: "Finance", idle: "online" },
-      proc: { name: "Procurement sandbox", team: "E2B", idle: "asleep" },
-      chen: { name: "Chen Chen's MacBook Pro", team: "R&D", idle: "online" },
-      rd: { name: "R&D sandbox", team: "Docker", idle: "asleep" },
+      lin: { name: "Lin Yue's MacBook", team: "Finance", idle: "online", specs: ["macOS · capybara-device", "Own device · allowlisted network"] },
+      proc: { name: "Procurement sandbox", team: "E2B", idle: "asleep", specs: ["2 vCPU · 4 GB · allowlisted network", "Wakes when work arrives"] },
+      chen: { name: "Chen Chen's MacBook Pro", team: "R&D", idle: "online", specs: ["macOS · Claude Code · Codex", "Own device · allowlisted network"] },
+      rd: { name: "R&D sandbox", team: "Docker", idle: "asleep", specs: ["4 vCPU · 8 GB · no network", "Wakes when work arrives"] },
     },
     runs: {
       computer: {

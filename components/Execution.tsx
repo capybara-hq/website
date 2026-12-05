@@ -11,6 +11,28 @@ const SCRIPT: Script<ExStepId> = { stepAt: exStepAt, loopMs: EX_LOOP_MS, initial
 const RUN_ICONS: Record<ExRun, string> = { computer: "terminal", browser: "globe", agents: "agent" };
 const RUN_PLUGINS: Record<ExRun, string> = { computer: "device-local", browser: "browser", agents: "local-agents" };
 
+/** What a device screen shows once a run has finished there. */
+function ScreenRun({ run }: { run: { url?: string; lines: readonly [string, string]; live?: string } }) {
+  return (
+    <>
+      {run.url && <span className="ex-url"><Icon name="globe" />{run.url}</span>}
+      <span className="ex-line"><DeviceLine text={run.lines[0]} /></span>
+      <span className="ex-line ex-ok"><Icon name="check" /><DeviceLine text={run.lines[1]} /></span>
+      {run.live && <span className="ex-live"><span className="ex-dot" />{run.live}</span>}
+    </>
+  );
+}
+
+/** An idle device: its status, then its setup under the org policy. */
+function IdleScreen({ copy, asleep }: { copy: { idle: string; specs: readonly [string, string] }; asleep: boolean }) {
+  return (
+    <>
+      <span className="ex-idle"><span className="ex-dot" data-asleep={asleep} />{copy.idle}</span>
+      {copy.specs.map((spec) => <span className="ex-spec" key={spec}>{spec}</span>)}
+    </>
+  );
+}
+
 /** A device line: "Claude Code  fixed #142" shows the agent's name in bold. */
 function DeviceLine({ text }: { text: string }) {
   const [head, ...rest] = text.split("  ");
@@ -64,17 +86,18 @@ export function Execution() {
               </div>
               <div>
                 <p className="ex-sub">{e.server.shared}</p>
+                {/* The rows keep their place before the artifact returns, so the card never grows. */}
                 <div className="ex-shared">
                   {at("back") ? (
-                    <>
-                      <div className="ex-artifact"><Icon name="file" /><b>{run.out}</b><span>{e.devices[active].team}</span></div>
-                      <ul className="ex-events">
-                        <li data-on={at("share")}><Icon name="users" />{run.share}</li>
-                        <li data-on={at("ref")}><Icon name="chat" />{run.ref}</li>
-                        <li data-on={at("audit")}><Icon name="history" />{run.audit}</li>
-                      </ul>
-                    </>
-                  ) : <p className="ex-empty">…</p>}
+                    <div className="ex-artifact" key={runId}><Icon name="file" /><b>{run.out}</b><span>{e.devices[active].team}</span></div>
+                  ) : (
+                    <div className="ex-artifact ex-waiting"><Icon name="file" /><span>{e.server.waiting.replace("{x}", e.devices[active].name)}</span></div>
+                  )}
+                  <ul className="ex-events">
+                    <li data-on={at("share")}><Icon name="users" />{run.share}</li>
+                    <li data-on={at("ref")}><Icon name="chat" />{run.ref}</li>
+                    <li data-on={at("audit")}><Icon name="history" />{run.audit}</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -98,6 +121,10 @@ export function Execution() {
                       <span className="ex-device-name"><b>{copy.name}</b><span>{copy.team} · {e.kinds[device.kind]}</span></span>
                     </div>
                     <div className="ex-screen mono">
+                      {/* Every run's finished screen, invisible, reserves the tallest height. */}
+                      {EX_RUNS.map((id) => <div className="ex-layer ex-ghost" aria-hidden="true" key={id}><ScreenRun run={e.runs[id]} /></div>)}
+                      <div className="ex-layer ex-ghost" aria-hidden="true"><IdleScreen copy={copy} asleep={device.kind === "sandbox"} /></div>
+                      <div className="ex-layer">
                       {on && at("cmd") ? (
                         <>
                           {run.url && <span className="ex-url"><Icon name="globe" />{run.url}</span>}
@@ -106,8 +133,9 @@ export function Execution() {
                           {run.live && <span className="ex-live"><span className="ex-dot" />{run.live}</span>}
                         </>
                       ) : (
-                        <span className="ex-idle"><span className="ex-dot" data-idle={copy.idle} />{copy.idle}</span>
+                        <IdleScreen copy={copy} asleep={device.kind === "sandbox"} />
                       )}
+                      </div>
                     </div>
                   </div>
                 </div>

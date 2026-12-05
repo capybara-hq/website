@@ -68,13 +68,16 @@ export interface Dict {
     eyebrow: string; title: string; line: string;
     server: {
       title: string; here: string; reasoning: string; shared: string;
+      /** Shown in the artifact slot until it returns; `{x}` is the device's name. */
+      waiting: string;
       /** `{x}` is the run's thought or the device's name. */
       think: string; send: string;
     };
     policy: { label: string; items: readonly [string, string, string, string] };
     here: string;
     kinds: Record<"laptop" | "sandbox", string>;
-    devices: Record<ExDeviceId, { name: string; team: string; idle: string }>;
+    /** `specs`: what an idle device shows, its setup under the org policy. */
+    devices: Record<ExDeviceId, { name: string; team: string; idle: string; specs: readonly [string, string] }>;
     /** One highlight per run; `lines` are what the device shows, the second ending in `out`. */
     runs: Record<ExRun, {
       highlight: string; thought: string; profile: string; gate: string;
