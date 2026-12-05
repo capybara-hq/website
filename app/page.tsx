@@ -1,8 +1,14 @@
+import { Architecture } from "@/components/Architecture";
+import { Demo } from "@/components/demo/Demo";
+import { Downloads } from "@/components/Downloads";
+import { Execution } from "@/components/Execution";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { Highlights } from "@/components/Highlights";
 import { IconSprite } from "@/components/icons";
-import { Contact, Deploy, Features, Overview, Plugins } from "@/components/Sections";
+import { Plugins } from "@/components/Plugins";
+import { SelfHost } from "@/components/SelfHost";
 import { SiteProvider } from "@/components/site";
 
 export default function Home() {
@@ -12,11 +18,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Features />
-        <Overview />
+        <Demo />
+        <Highlights />
+        <Architecture />
+        <Execution />
         <Plugins />
-        <Deploy />
-        <Contact />
+        <Downloads />
+        <SelfHost />
       </main>
       <Footer />
     </SiteProvider>

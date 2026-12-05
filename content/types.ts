@@ -1,144 +1,105 @@
-import type { PluginGroup } from "@/lib/plugins";
-
-/** A run of text where some parts render as inline `<code>`. */
-export type Rich = ReadonlyArray<string | { code: string }>;
+import type { EntryId, ResourceId, SocketId } from "@/lib/architecture";
+import type { DownloadRowId, PlatformId } from "@/lib/downloads";
+import type { ExDeviceId, ExRun } from "@/lib/execution";
+import type { PluginId, PluginKind } from "@/lib/plugins";
 
 export type Lang = "zh" | "en";
 
+/** A label and one line, the shape of every card and capability tile. */
+export interface Blurb { title: string; line: string }
+
+/** Copy of the redesigned homepage (spec docs/superpowers/specs/2026-12-05-homepage-redesign-design.md). */
 export interface Dict {
-  nav: { map: string; features: string; workspace: string; plugins: string; deploy: string; docs: string; contact: string };
   theme: { system: string; light: string; dark: string };
-  hero: {
-    category: string;
-    title: string;
-    lead: string;
-    github: string;
-    deploy: string;
-  };
-  workspace: {
-    title: string;
-    shortTitle: string;
-    lead: string;
-    walkthrough: {
-      controls: string;
-      play: string;
-      pause: string;
-      replay: string;
-      agent: string;
-      request: string;
-      file: string;
-      attachment: string;
-      composer: string;
-      running: string;
-      sent: string;
-      delivered: string;
-      note: string;
-      think: { label: string; detail: string };
-      read: { label: string; detail: string };
-      write: { label: string; detail: string };
-      waiting: string;
-      approval: string;
-      allow: string;
-      upload: string;
-      shell: {
-        newChat: string; agents: string; skills: string; automations: string;
-        projects: string; more: string; admin: string;
-        greeting: string; chooseAgent: string;
-        session: string; history: readonly string[];
-        freeMode: string; approvalMode: string;
-      };
-      preview: {
-        title: string;
-        sheet: string;
-        headers: readonly [string, string, string, string];
-        rows: readonly [string, string, string, string];
-      };
+  nav: { plugins: string; download: string; docs: string; changelog: string; menu: string };
+  hero: { badge: string; title: string; line: string; download: string; selfHost: string; also: string; allDownloads: string };
+  demo: {
+    label: string;
+    controls: { label: string; play: string; pause: string; replay: string };
+    sidebar: {
+      org: string; newChat: string; agents: string; automations: string; personalize: string; board: string; more: string;
+      conversations: string;
+      groups: readonly { name: string; items: readonly { title: string; dot?: "accent" | "warn" }[] }[];
+      admin: string; user: string; userInitial: string;
     };
-  };
-  map: {
-    trace: { label: string; all: string; access: string; systems: string; execution: string };
     title: string;
-    lead: string;
-    edge: string;
-    legendCore: string;
-    legendPlugin: string;
-    kernel: string;
-    run: string;
-    runV: string;
-    ctx: string;
-    ctxV: string;
-    gov: string;
-    govV: string;
-    plat: string;
-    platV: string;
-    gate: string;
-    web: string;
-    webSub: string;
-    im: string;
-    id: string;
-    sso: string;
-    models: string;
-    internal: string;
-    store: string;
-    storeSub: string;
-    market: string;
-    marketSub: string;
-    yours: string;
-    yoursSub: string;
-    laptop: string;
-    sandbox: string;
-    own: string;
-    outside: string;
-    cloud: string;
-    saas: string;
+    ask: string;
+    steps: {
+      think: string;
+      connector: { tool: string; arg: string };
+      read: { tool: string; arg: string };
+      bash: { tool: string; arg: string };
+      write: { tool: string; arg: string };
+    };
+    reply: { before: string; amount: string; middle: string; file: string; after: string; skill: string; end: string };
+    approval: {
+      need: string; kind: string; tool: string;
+      fields: readonly (readonly [string, string])[];
+      approve: string; approveSession: string; reject: string; policy: string;
+    };
+    submitted: string;
+    approved: string;
+    composer: { placeholder: string; model: string; effort: string };
+    panel: {
+      context: string;
+      facts: readonly (readonly [string, string])[];
+      todo: string; todos: readonly [string, string, string, string];
+      files: string;
+    };
+    pluginsLabel: string;
   };
-  features: {
-    title: string;
-    lead: string;
-    pillars: readonly [
-      { title: string; desc: string },
-      { title: string; desc: string },
-      { title: string; desc: string },
-    ];
-    items: ReadonlyArray<{ title: string; desc: string }>;
+  highlights: {
+    eyebrow: string; title: string; line: string;
+    cards: readonly [Blurb, Blurb, Blurb];
+    deploy: { infra: string; racks: readonly [string, string, string]; external: string };
+    fde: { nodes: readonly [string, string, string, string, string, string] };
+    evolve: { org: string; rows: readonly (readonly [string, string])[] };
+  };
+  arch: {
+    eyebrow: string; title: string; line: string;
+    entriesTitle: string; resourcesTitle: string; boundary: string; kernel: string; controlPlane: string;
+    caps: readonly [Blurb, Blurb, Blurb, Blurb];
+    sockets: Record<SocketId, string>;
+    socketNote: string;
+    entries: Record<EntryId, string>;
+    resources: Record<ResourceId, string>;
+  };
+  execution: {
+    eyebrow: string; title: string; line: string;
+    server: {
+      title: string; here: string; reasoning: string; shared: string;
+      /** Shown in the artifact slot until it returns; `{x}` is the device's name. */
+      waiting: string;
+      /** `{x}` is the run's thought or the device's name. */
+      think: string; send: string;
+    };
+    policy: { label: string; items: readonly [string, string, string, string] };
+    here: string;
+    kinds: Record<"laptop" | "sandbox", string>;
+    /** `specs`: what an idle device shows, its setup under the org policy. */
+    devices: Record<ExDeviceId, { name: string; team: string; idle: string; specs: readonly [string, string] }>;
+    /** One highlight per run; `lines` are what the device shows, the second ending in `out`. */
+    runs: Record<ExRun, {
+      highlight: string; thought: string; profile: string; gate: string;
+      lines: readonly [string, string]; out: string; url?: string; live?: string;
+      share: string; ref: string; audit: string;
+    }>;
   };
   plugins: {
-    title: string;
-    lead: string;
-    skill: { title: string; desc: string };
-    extension: { title: string; desc: string };
-    authorGuide: string;
-    marketplace: string;
-    workspace: {
-      example: string; navigation: string;
-      cases: Record<"operations" | "support", {
-        name: string; title: string; period: string; updated: string;
-        minutes?: string;
-        metrics: readonly { label: string; detail: string }[];
-        chart: string; categories: readonly string[];
-        legend?: readonly [string, string];
-        queue: string; items: readonly { title: string; owner: string; status: string }[];
-        sources: string;
-      }>;
-    };
-    groups: Record<PluginGroup, string>;
-    names: Partial<Record<string, string>>;
-    catalog: string;
+    eyebrow: string; title: string; line: string; browse: string;
+    kinds: Record<PluginKind | "all", string>;
+    names: Record<PluginId, string>;
+    /** `{n}` is the number of plugins not shown. */
+    more: Blurb;
+    yours: Blurb;
+    flow: string;
   };
-  deploy: {
-    title: string;
-    lead: string;
-    steps: ReadonlyArray<{ title: string; desc: Rich }>;
-    copy: string;
-    copied: string;
-    copyFailed: string;
-    releases: string;
+  downloads: {
+    eyebrow: string; title: string; line: string;
+    platforms: Record<PlatformId, string>;
+    rows: Record<DownloadRowId, string>;
+    soon: string;
   };
-  contact: {
-    title: string;
-    lead: string;
-    items: ReadonlyArray<{ title: string; desc: string }>;
-    discuss: string;
-  };
-  footer: { license: string; discuss: string };
+  selfHost: { eyebrow: string; title: string; line: string; steps: readonly [string, string, string]; copy: string; copied: string; copyFailed: string };
+  footer: { license: string; docs: string; marketplace: string; changelog: string; discuss: string };
 }

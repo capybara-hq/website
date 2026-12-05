@@ -6,18 +6,17 @@ import { Icon } from "./icons";
 import { LogoMark } from "./pixel";
 import { useSite, type Theme } from "./site";
 
-const DOCS = "https://github.com/capybara-hq/core#readme";
+export const DOCS = "https://github.com/capybara-hq/core#readme";
+export const CHANGELOG = "https://github.com/capybara-hq/core/releases";
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useSite();
+  // Plugins and Download jump within the page; Docs and Changelog live on GitHub.
   const links: [string, string][] = [
-    ["#workspace", t.nav.workspace],
-    ["#features", t.nav.features],
-    ["#map", t.nav.map],
     ["#plugins", t.nav.plugins],
-    ["#deploy", t.nav.deploy],
+    ["#download", t.nav.download],
     [DOCS, t.nav.docs],
-    ["#contact", t.nav.contact],
+    [CHANGELOG, t.nav.changelog],
   ];
   return (
     <>
@@ -73,13 +72,14 @@ function ThemeSeg({ titled }: { titled: boolean }) {
 }
 
 export function Header() {
+  const { t } = useSite();
   const [open, setOpen] = useState(false);
   return (
     <header>
       <div className="wrap bar">
         <a className="brand" href="#" aria-label="Capybara">
-          <LogoMark width={28} height={20} />
-          Capybara
+          <LogoMark width={24} height={17} />
+          <span>CAPYBARA</span>
         </a>
         <nav className="links">
           <NavLinks />
@@ -90,11 +90,12 @@ export function Header() {
           <a className="gh" href="https://github.com/capybara-hq/core">
             <Icon name="github" />
             <span className="t">GitHub</span>
+            <Icon name="external" />
           </a>
           <button
             type="button"
             className="menu"
-            aria-label="Menu"
+            aria-label={t.nav.menu}
             aria-expanded={open}
             aria-controls="sheet"
             onClick={() => setOpen(!open)}

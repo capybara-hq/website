@@ -29,6 +29,8 @@ jobs:
           if [ ! -f package.json ]; then echo "No site yet"; exit 0; fi
           corepack enable
           pnpm install --frozen-lockfile
+          pnpm typecheck
+          pnpm test
           pnpm build
 
   ci-ok:

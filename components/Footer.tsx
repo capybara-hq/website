@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { dither, wordmark } from "@/lib/bitmaps";
+import { CHANGELOG, DOCS } from "./Header";
+import { LogoMark } from "./pixel";
 import { useSite } from "./site";
+import { MARKETPLACE } from "@/lib/plugins";
 
 const MARK = wordmark("CAPYBARA");
 
@@ -27,20 +30,35 @@ function Dither() {
 
 export function Footer() {
   const { t } = useSite();
+  const f = t.footer;
+  const links: [string, string][] = [
+    [DOCS, f.docs],
+    [MARKETPLACE, f.marketplace],
+    [CHANGELOG, f.changelog],
+    ["https://github.com/capybara-hq/core/discussions", f.discuss],
+    ["https://github.com/capybara-hq", "GitHub"],
+  ];
   return (
-    <footer>
+    <footer className="site-footer">
       <div className="wrap">
         <Dither />
         <svg className="bigmark px" viewBox={MARK.viewBox} aria-hidden="true">
-          <path fill="currentColor" d={MARK.d} />
+          <defs>
+            <linearGradient id="bigmark-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" className="bigmark-top" />
+              <stop offset="1" className="bigmark-bottom" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#bigmark-fill)" d={MARK.d} />
         </svg>
-        <div className="status">
-          <span>capybarahq.com</span>
-          <span>{t.footer.license}</span>
-          <span className="r">
-            <a href="https://github.com/capybara-hq">GitHub</a>
-            <a href="https://github.com/capybara-hq/core/discussions">{t.footer.discuss}</a>
+        <div className="foot-row">
+          <span className="foot-id">
+            <LogoMark width={18} height={13} />
+            capybarahq.com · {f.license}
           </span>
+          <nav className="foot-links">
+            {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+          </nav>
         </div>
       </div>
     </footer>

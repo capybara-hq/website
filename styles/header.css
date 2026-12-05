@@ -1,0 +1,31 @@
+/* Header: sticky bar with brand, links, language and theme switches. */
+header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.2) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s var(--ease); }
+header .bar { height: 64px; display: flex; align-items: center; gap: 32px; }
+header .brand { display: flex; align-items: center; gap: 10px; font: 700 14px/1 var(--mono); letter-spacing: .04em; }
+header .brand .px { color: var(--accent); }
+header nav.links { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+header nav.links a { transition: color .15s var(--ease); }
+header nav.links a:hover { color: var(--ink); }
+header .tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+header .seg { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; }
+header .seg button { height: 26px; min-width: 26px; padding: 0 8px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; color: var(--muted); transition: background-color .15s var(--ease), color .15s var(--ease); }
+header .seg button:hover { color: var(--ink); }
+header .seg button[aria-pressed="true"] { background: var(--hover); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+header .seg.icons button { padding: 0; width: 26px; }
+header .seg.icons svg.i { width: 13px; height: 13px; }
+header .gh { height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; transition: border-color .15s var(--ease), background-color .15s var(--ease); }
+header .gh svg.i { width: 14px; height: 14px; }
+header .gh svg.i:last-child { width: 12px; height: 12px; color: var(--muted); }
+header .gh:hover { border-color: var(--line-strong); background: var(--hover); }
+header .menu { display: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; align-items: center; justify-content: center; }
+header .sheet { display: none; }
+
+@media (max-width: 860px) {
+  header .sheet:not([hidden]) { display: block; border-top: 1px solid var(--line-soft); padding: 8px 20px 16px; }
+  header .sheet-links { display: grid; }
+  header .sheet-links a { height: 44px; display: flex; align-items: center; font-size: 15px; border-bottom: 1px solid var(--line-soft); }
+  header .sheet-tools { display: flex; gap: 12px; margin-top: 16px; }
+  header .sheet-tools .seg button { height: 32px; min-width: 40px; }
+  header nav.links, header .tools > .seg, header .gh .t, header .gh svg.i:last-child { display: none; }
+  header .menu { display: inline-flex; }
+}

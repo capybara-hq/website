@@ -16,10 +16,13 @@ A Next.js App Router site exported as static files (`output: "export"`).
 pnpm install
 pnpm dev     # http://localhost:3000
 pnpm build   # static site in out/
+pnpm test    # unit tests of lib/
+pnpm shots   # screenshots at 1440 / 900 / 390 into shots/ (needs pnpm dev -p 3100)
 ```
 
-Copy lives in `content/zh.ts` and `content/en.ts`. The workspace walkthrough is a DOM simulation
-of an agent generating a financial report, opening the workbook preview, and sharing it through Slack.
+Copy lives in `content/zh.ts` and `content/en.ts`; each section has its own stylesheet in `styles/`.
+The demo is a DOM replica of the Capybara workspace in which an agent reviews expense reports,
+turns the check into a skill and submits it for approval.
 
 For English site copy, use sentence case for headings, navigation, and button labels. Keep
 official spellings such as GitHub, OpenAI, and MCP. Use end punctuation for paragraphs and
