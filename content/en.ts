@@ -105,23 +105,37 @@ export const en: Dict = {
   },
   execution: {
     eyebrow: "Execution",
-    title: "Ask in chat, it works on your computer",
-    line: "Reasoning, permissions and records stay on your company's server; commands run on the employee's own computer or a cloud sandbox per conversation.",
-    switch: { laptop: "My computer", sandbox: "Cloud sandbox" },
-    columns: { chat: "Lark", server: "Company server" },
-    server: { think: "Thought for 3 s", review: "Command review passed", footer: "Models · permissions · log" },
+    title: "Reasoning on your server, execution on your people's devices",
+    line: "Every device runs under the company's rules: an employee's own computer or a cloud sandbox assigned to a team. Artifacts come back to your deployment to be shared, referenced and audited.",
+    server: {
+      title: "Private server", here: "Reasoning happens here", reasoning: "Reasoning", shared: "Shared artifacts",
+      think: "Thinking: {x}", send: "Sent to {x}",
+    },
+    policy: { label: "Org policy", items: ["Device types", "Network allowlist", "Permission profiles", "Resource limits"] },
+    here: "Execution happens here",
+    kinds: { laptop: "Employee computer", sandbox: "Assigned sandbox" },
+    devices: {
+      lin: { name: "Lin Yue's MacBook", team: "Finance", idle: "online" },
+      proc: { name: "Procurement sandbox", team: "E2B", idle: "asleep" },
+      chen: { name: "Chen Chen's MacBook Pro", team: "R&D", idle: "online" },
+      rd: { name: "R&D sandbox", team: "Docker", idle: "asleep" },
+    },
     runs: {
-      laptop: {
-        ask: "Turn the invoices in Downloads into one sheet", machine: "Lin Yue's MacBook", status: "capybara-device · online",
-        profile: "Profile: owner's own device",
-        cmd1: "ls ~/Downloads/invoices", out1: "12 PDFs", cmd2: "python merge.py", out2: "invoices.xlsx",
-        reply: "Done: 12 invoices, ¥8,460 in total.", file: "invoices.xlsx",
+      computer: {
+        highlight: "Computer use", thought: "merge the 12 invoices in Downloads", profile: "Profile: owner's own device", gate: "Command review passed",
+        lines: ["$ python merge.py invoices/", "invoices.xlsx"], out: "invoices.xlsx",
+        share: "Shared with Procurement", ref: "Wang Lei referenced it in a chat", audit: "Audit · opened 3 times",
       },
-      sandbox: {
-        ask: "Run the full regression suite", machine: "Cloud sandbox", status: "E2B · this conversation only",
-        profile: "Profile: writes inside the sandbox",
-        cmd1: "pnpm install", out1: "done in 18 s", cmd2: "pnpm test", out2: "412 tests passed",
-        reply: "All green: 412 tests in 3 min 12 s.", file: "test-report.html",
+      browser: {
+        highlight: "Browser", thought: "download November's statement from the supplier portal", profile: "Profile: writes inside the sandbox", gate: "Browser actions allowed",
+        url: "portal.supplier.com/statements", live: "Live view · take over any time",
+        lines: ["Click Download statement", "statement-nov.pdf"], out: "statement-nov.pdf",
+        share: "Shared with Finance", ref: "Lin Yue referenced it in a chat", audit: "Audit · opened 4 times",
+      },
+      agents: {
+        highlight: "Agents working together", thought: "hand the fix for #142 to Chen Chen's Claude Code", profile: "Chen Chen's local agents online", gate: "Chen Chen accepted the handoff",
+        lines: ["Claude Code  fixed #142, patch committed", "Codex  review passed"], out: "fix-142.patch",
+        share: "Shared with R&D", ref: "Codex referenced it in review", audit: "Audit · opened 2 times",
       },
     },
   },

@@ -203,21 +203,29 @@ use it; others dim. This keeps the "trace" idea of the current `OverviewMap` in 
 
 ### 4b. Execution: where the work runs
 
-Added 2026-12-06 at the maintainer's request, between the architecture and the plugins; the first
-static diagram read as too abstract, so it plays one request end to end (maintainer's pick, option
-A). Eyebrow `EXECUTION`; title `你说一句，它在你的电脑上动手` / "Ask in chat, it works on your
-computer"; line: reasoning, permissions and records stay on the company server; commands run on the
-employee's own computer or a cloud sandbox per conversation.
+Added 2026-12-06 at the maintainer's request, between the architecture and the plugins. Two earlier
+takes (a static diagram, then one request walked through three columns) did not show where reasoning
+and execution live; the maintainer picked a split screen (option B). The section is enterprise:
+every device runs under the company's rules, execution happens on a real or a virtual device, and
+the artifact comes back to the private deployment to be shared, referenced and audited.
 
-A switch `我的电脑 | 云端沙箱` above three numbered columns joined by arrows (forward while the
-request travels, back while the result returns): ① Lark, the request and finally the reply with a
-file; ② the company server, lighting "thought for 3 s", the permission profile and "command review
-passed", with "models · permissions · log" underneath; ③ the machine as a terminal (Lin Yue's
-MacBook through capybara-device: list the invoices, merge them into a sheet; or an E2B sandbox for
-this conversation: install, run 412 tests). The script is `lib/execution.ts` (12 s loop), played by
-the demo's `usePlayback`: paused off-screen, the finished run under reduced motion and before
-hydration; each loop alternates the machine until the visitor picks one. At 900 px and below the
-columns stack with vertical arrows.
+Eyebrow `EXECUTION`; title `推理在你们的服务器，执行在员工的设备` / "Reasoning on your server, execution on
+your people's devices". Top: the private server card with a `推理在这里` pill, two columns (the
+reasoning stream: thought, permission profile, approval, "sent to <device>"; the shared artifacts:
+the file, shared with a department, referenced by a colleague, audit opens). Middle: a dashed
+org-policy bar (device types, network allowlist, permission profiles, resource limits; what admins
+set today, with no claim of a fleet inventory page). Bottom: `执行在这里`, four devices (two
+employee Macs, an E2B and a Docker sandbox assigned to departments); a beam runs down to the active
+device while it works and back up when the artifact returns.
+
+Three highlight buttons under the devices name the runs, each with its plugin id: 电脑操作
+(`device-local`: a command and a file on the employee's Mac; there is no GUI desktop control, so the
+copy says commands and files only), 浏览器 (`browser`: a supplier portal in a sandbox, with "live
+view · take over"), 多智能体协作 (`local-agents`: Claude Code fixes an issue on Chen Chen's Mac and
+Codex reviews it). The script is `lib/execution.ts` (13 s loop), played by the demo's
+`usePlayback`: paused off-screen; each loop moves to the next run until the visitor picks one, which
+replays it; under reduced motion and before hydration the picked run shows finished. At 1023 px
+and below the devices take two columns; at 640 px the server card is one column.
 
 ### 5. Plugins and the marketplace
 

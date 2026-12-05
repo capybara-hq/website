@@ -105,23 +105,37 @@ export const zh: Dict = {
   },
   execution: {
     eyebrow: "Execution",
-    title: "你说一句，它在你的电脑上动手",
-    line: "推理、权限和记录在公司服务器上；命令在员工自己的电脑，或每个会话一台的云端沙箱里执行。",
-    switch: { laptop: "我的电脑", sandbox: "云端沙箱" },
-    columns: { chat: "飞书", server: "公司服务器" },
-    server: { think: "思考了 3 秒", review: "命令审查通过", footer: "模型 · 权限 · 日志" },
+    title: "推理在你们的服务器，执行在员工的设备",
+    line: "所有设备都在企业的规则里运行：员工自己的电脑，或分配给团队的云端沙箱。产物回到私有部署，可共享、可引用、可审计。",
+    server: {
+      title: "私有化服务器", here: "推理在这里", reasoning: "推理", shared: "共享产物",
+      think: "思考：{x}", send: "发往 {x}",
+    },
+    policy: { label: "组织策略", items: ["设备类型", "网络白名单", "权限档", "资源上限"] },
+    here: "执行在这里",
+    kinds: { laptop: "员工电脑", sandbox: "分配的虚拟设备" },
+    devices: {
+      lin: { name: "林悦的 MacBook", team: "财务部", idle: "在线" },
+      proc: { name: "采购部沙箱", team: "E2B", idle: "休眠" },
+      chen: { name: "陈晨的 MacBook Pro", team: "研发部", idle: "在线" },
+      rd: { name: "研发部沙箱", team: "Docker", idle: "休眠" },
+    },
     runs: {
-      laptop: {
-        ask: "把下载里的发票整理成一张表", machine: "林悦的 MacBook", status: "capybara-device · 在线",
-        profile: "权限档：本人设备",
-        cmd1: "ls ~/Downloads/发票", out1: "12 个 PDF", cmd2: "python merge.py", out2: "发票汇总.xlsx",
-        reply: "整理好了：12 张发票，合计 ¥8,460。", file: "发票汇总.xlsx",
+      computer: {
+        highlight: "电脑操作", thought: "整理下载里的 12 张发票", profile: "权限档：本人设备", gate: "命令审查通过",
+        lines: ["$ python merge.py 发票/", "发票汇总.xlsx"], out: "发票汇总.xlsx",
+        share: "分享给 采购部", ref: "王磊 在会话中引用", audit: "审计 · 3 次打开",
       },
-      sandbox: {
-        ask: "跑一遍全量回归测试", machine: "云端沙箱", status: "E2B · 本会话专用",
-        profile: "权限档：沙箱内可写",
-        cmd1: "pnpm install", out1: "完成，用时 18 秒", cmd2: "pnpm test", out2: "412 个用例通过",
-        reply: "全部通过：412 个用例，用时 3 分 12 秒。", file: "test-report.html",
+      browser: {
+        highlight: "浏览器", thought: "去供应商门户下载 11 月对账单", profile: "权限档：沙箱内可写", gate: "浏览器操作已授权",
+        url: "portal.supplier.cn/statements", live: "实时查看 · 可接管",
+        lines: ["点击 下载对账单", "对账单-11月.pdf"], out: "对账单-11月.pdf",
+        share: "分享给 财务部", ref: "林悦 在会话中引用", audit: "审计 · 4 次打开",
+      },
+      agents: {
+        highlight: "多智能体协作", thought: "把 #142 的修复交给陈晨的 Claude Code", profile: "陈晨的本地智能体在线", gate: "陈晨同意交接",
+        lines: ["Claude Code  修复 #142，已提交补丁", "Codex  审查通过"], out: "fix-142.patch",
+        share: "分享给 研发部", ref: "Codex 审查时引用", audit: "审计 · 2 次打开",
       },
     },
   },

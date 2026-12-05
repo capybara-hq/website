@@ -1,6 +1,6 @@
 import type { EntryId, ResourceId, SocketId } from "@/lib/architecture";
 import type { DownloadRowId, PlatformId } from "@/lib/downloads";
-import type { ExTarget } from "@/lib/execution";
+import type { ExDeviceId, ExRun } from "@/lib/execution";
 import type { PluginId, PluginKind } from "@/lib/plugins";
 
 export type Lang = "zh" | "en";
@@ -66,13 +66,20 @@ export interface Dict {
   };
   execution: {
     eyebrow: string; title: string; line: string;
-    switch: Record<ExTarget, string>;
-    columns: { chat: string; server: string };
-    server: { think: string; review: string; footer: string };
-    runs: Record<ExTarget, {
-      ask: string; machine: string; status: string; profile: string;
-      cmd1: string; out1: string; cmd2: string; out2: string;
-      reply: string; file: string;
+    server: {
+      title: string; here: string; reasoning: string; shared: string;
+      /** `{x}` is the run's thought or the device's name. */
+      think: string; send: string;
+    };
+    policy: { label: string; items: readonly [string, string, string, string] };
+    here: string;
+    kinds: Record<"laptop" | "sandbox", string>;
+    devices: Record<ExDeviceId, { name: string; team: string; idle: string }>;
+    /** One highlight per run; `lines` are what the device shows, the second ending in `out`. */
+    runs: Record<ExRun, {
+      highlight: string; thought: string; profile: string; gate: string;
+      lines: readonly [string, string]; out: string; url?: string; live?: string;
+      share: string; ref: string; audit: string;
     }>;
   };
   plugins: {

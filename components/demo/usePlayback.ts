@@ -65,5 +65,5 @@ export function usePlayback<S = StepId>(ref: RefObject<HTMLElement | null>, scri
     setPreference(true);
   }, [script]);
 
-  return { step, loops, playing, play, pause, replay };
+  return { step, loops, playing, reducedMotion, play, pause, replay };
 }
