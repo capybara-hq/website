@@ -148,7 +148,7 @@ export const zh: Dict = {
     names: { "anthropic": "Anthropic", "openai": "OpenAI", "openai-compatible": "OpenAI 兼容", "deepseek": "DeepSeek", "bailian": "阿里云百炼", "ark": "火山方舟", "lark": "飞书", "slack": "Slack", "telegram": "Telegram", "push-apns": "APNs 推送", "push-fcm": "FCM 推送", "push-jpush": "极光推送", "connector-mcp": "MCP 连接器", "connector-openapi": "OpenAPI 连接器", "github": "GitHub", "google": "Google", "atlassian": "Atlassian", "device-local": "本机", "device-docker": "Docker 沙箱", "device-e2b": "E2B 沙箱", "browser": "浏览器", "local-agents": "本地智能体", "object-store-s3": "S3 对象存储", "skills-core": "核心技能", "memory": "记忆", "todo": "待办清单", "jina": "Jina 网页搜索", "file-preview": "文件预览", "collab": "项目协作", "theme-cyberpunk": "赛博朋克主题" },
     more: { title: "还有 {n} 个", line: "浏览插件市场" },
     yours: { title: "你写的插件", line: "任何一个扩展点" },
-    flow: "pack → 管理后台导入 → 审批 → 全公司可用",
+    flow: "开发插件 → 打包 → 管理后台导入 → 审批 → 团队可用",
   },
   downloads: {
     eyebrow: "Download",
