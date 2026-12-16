@@ -3,18 +3,17 @@ import type { ReactNode } from "react";
 import "../styles/base.css";
 import "../styles/header.css";
 import "../styles/hero.css";
-import "../styles/demo.css";
-import "../styles/highlights.css";
-import "../styles/architecture.css";
-import "../styles/execution.css";
 import "../styles/plugins.css";
 import "../styles/downloads.css";
 import "../styles/selfhost.css";
 import "../styles/footer.css";
+import "../styles/valley.css";
+import "../styles/workspace.css";
+import "../styles/details.css";
 
 const title = "Capybara · Open-source enterprise AI agent platform";
 const description =
-  "Build and share AI agents with your company’s tools and models. Set approval policies, inspect run history, and self-host Capybara.";
+  "Connect local Claude Code and Codex sessions, run AI agents on your infrastructure and share skills with your team. Open source under Apache 2.0.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.capybarahq.com"),
@@ -25,6 +24,7 @@ export const metadata: Metadata = {
     title,
     description,
     locale: "en_US",
+    images: [{ url: "/social.png", width: 1280, height: 640, alt: "Capybara · Self-hosted AI agents for your team" }],
     url: "https://www.capybarahq.com/",
   },
 };

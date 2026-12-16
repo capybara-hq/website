@@ -1,11 +1,7 @@
-import { Architecture } from "@/components/Architecture";
-import { Demo } from "@/components/demo/Demo";
 import { Downloads } from "@/components/Downloads";
-import { Execution } from "@/components/Execution";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Highlights } from "@/components/Highlights";
+import { Hero, Tour, Devices } from "@/components/Hero";
 import { IconSprite } from "@/components/icons";
 import { Plugins } from "@/components/Plugins";
 import { SelfHost } from "@/components/SelfHost";
@@ -18,10 +14,8 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Demo />
-        <Highlights />
-        <Architecture />
-        <Execution />
+        <Tour />
+        <Devices />
         <Plugins />
         <Downloads />
         <SelfHost />

@@ -10,13 +10,14 @@ export const DOCS = "https://github.com/capybara-hq/core#readme";
 export const CHANGELOG = "https://github.com/capybara-hq/core/releases";
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  const { t } = useSite();
+  const { t, lang } = useSite();
   // Plugins and Download jump within the page; Docs and Changelog live on GitHub.
   const links: [string, string][] = [
+    ["#workspace", lang === "zh" ? "工作区" : "Workspace"],
+    ["#devices", lang === "zh" ? "本地接入" : "Local agents"],
     ["#plugins", t.nav.plugins],
     ["#download", t.nav.download],
     [DOCS, t.nav.docs],
-    [CHANGELOG, t.nav.changelog],
   ];
   return (
     <>
@@ -72,14 +73,14 @@ function ThemeSeg({ titled }: { titled: boolean }) {
 }
 
 export function Header() {
-  const { t } = useSite();
+  const { t, lang } = useSite();
   const [open, setOpen] = useState(false);
   return (
     <header>
       <div className="wrap bar">
         <a className="brand" href="#" aria-label="Capybara">
-          <LogoMark width={24} height={17} />
-          <span>CAPYBARA</span>
+          <LogoMark width={34} height={24} />
+          <span>Capybara</span>
         </a>
         <nav className="links">
           <NavLinks />
