@@ -7,6 +7,9 @@ import { useSite } from "./site";
 type ShellToken = string | readonly [string, "command" | "option" | "value" | "variable" | "operator"];
 const CREDENTIALS = [
   ["POSTGRES_PASSWORD", "-hex", "24"],
+  ["CAPYBARA_DB_OWNER_PASSWORD", "-hex", "24"],
+  ["CAPYBARA_DB_RUNTIME_PASSWORD", "-hex", "24"],
+  ["CAPYBARA_DB_PROVISIONER_PASSWORD", "-hex", "24"],
   ["CAPYBARA_MASTER_KEY", "-base64", "32"],
   ["CAPYBARA_S3_ACCESS_KEY", "-hex", "24"],
   ["CAPYBARA_S3_SECRET_KEY", "-hex", "24"],
@@ -14,7 +17,7 @@ const CREDENTIALS = [
 ] as const;
 
 const SHELL_LINES: readonly (readonly ShellToken[])[] = [
-  [["git", "command"], " clone ", ["--branch", "option"], " ", ["'<release-tag>'", "value"],
+  [["git", "command"], " clone ", ["--branch", "option"], " ", ["v0.1.0-rc.221", "value"],
     " ", ["https://github.com/capybara-hq/core.git", "value"], " ", ["&&", "operator"]],
   [["cd", "command"], " ", ["core/docker", "value"], " ", ["&&", "operator"]],
   [["{", "operator"]],
@@ -32,7 +35,7 @@ const SHELL_SCRIPT = SHELL_LINES
 
 /** Section 7: three steps beside the real commands; copy copies the commands only. */
 export function SelfHost() {
-  const { t } = useSite();
+  const { t, lang } = useSite();
   const s = t.selfHost;
   const [status, setStatus] = useState<"idle" | "copied" | "copyFailed">("idle");
   useEffect(() => {
@@ -60,11 +63,12 @@ export function SelfHost() {
               <li key={step}><span className="mono">{String(i + 1).padStart(2, "0")}</span>{step}</li>
             ))}
           </ol>
+          <a className="inline-link" href="https://github.com/capybara-hq/core/blob/v0.1.0-rc.221/docs/deploy/README.md">{lang==="zh" ? "完整部署指南" : "Deployment guide"}<Icon name="external" /></a>
         </div>
         <div className="card sh-term">
           <div className="sh-bar">
             <span className="sh-dots" aria-hidden="true"><i /><i /><i /></span>
-            <span className="mono sh-path">~/capybara</span>
+            <span className="mono sh-path">core/docker · bash</span>
             <button type="button" className="sh-copy" onClick={copy}>
               <Icon name={status === "copied" ? "check" : "copy"} />
               <span aria-live="polite">{status === "idle" ? s.copy : s[status]}</span>
@@ -79,8 +83,6 @@ export function SelfHost() {
               {"\n"}
             </span>
           ))}
-            <span className="sh-ok" aria-hidden="true">{"\n✓ kernel ready\n✓ web ready\n"}</span>
-            <span className="sh-link" aria-hidden="true">→ http://localhost:3000</span>
           </code></pre>
         </div>
       </div>

@@ -1,0 +1,793 @@
+.tour-head,
+.story-picker,
+.story-picker button,
+.tour figcaption button,
+.player,
+.player button,
+.timeline,
+.studio .w-link,
+.studio .passed,
+.studio .token,
+.studio .doc-link,
+.studio .tool button,
+.desk aside > div,
+.desk aside > b,
+.desk aside button,
+.session b,
+.crumb,
+.compose div,
+.inspector > b,
+.peer-card > b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tour-head {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.tour-head .eyebrow {
+  margin: 0;
+}
+.story-picker {
+  background: var(--tile);
+  padding: 4px;
+  border-radius: 11px;
+  gap: 2px;
+  border: 1px solid var(--line-soft);
+}
+.story-picker button {
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+  justify-content: center;
+}
+.story-picker button[aria-pressed="true"] {
+  background: var(--btn);
+  color: var(--on-btn);
+}
+.story-picker button:hover svg,
+.story-picker button[aria-pressed="true"] svg {
+  color: var(--brand);
+}
+.tour-grid > * {
+  min-width: 0;
+}
+.tour .stops .shots-link {
+  display: block;
+  color: var(--accent-soft);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0;
+  border: none;
+  grid-column: 1 / -1;
+}
+.tour .stops .shots-link:hover {
+  text-decoration: underline;
+}
+.tour dialog > div {
+  display: flex;
+  position: sticky;
+  left: 0;
+  top: 0;
+  background: #191919;
+  color: white;
+  padding: 8px;
+}
+.tour dialog button {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.tour dialog button:last-child {
+  margin-left: auto;
+}
+.tour dialog button[aria-pressed="true"] {
+  background: #393939;
+}
+.studio {
+  border-radius: 16px;
+  background: var(--d-side);
+  box-shadow:
+    0 1px 2px #170e0810,
+    0 14px 40px -12px #24130b40;
+  border: 1px solid var(--d-line);
+  overflow: hidden;
+  color: var(--d-ink);
+  font:
+    13px / 1.52 system-ui,
+    sans-serif;
+  container-type: inline-size;
+}
+.studio svg.i {
+  width: 15px;
+  height: 15px;
+}
+.studio .px {
+  color: #ff7014;
+}
+.studio button:hover {
+  background-color: var(--d-active);
+}
+.desk {
+  height: 472px;
+  display: flex;
+  position: relative;
+  padding: 6px;
+  isolation: isolate;
+}
+.desk aside {
+  flex: 0 0 22%;
+  min-width: 144px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px 5px 2px;
+  font-size: 12px;
+  overflow-y: auto;
+}
+.desk aside > div,
+.desk aside > b,
+.desk aside button,
+.session b {
+  padding: 5px 7px;
+  border-radius: 6px;
+  text-align: left;
+}
+.desk aside .word {
+  font: 700 12px var(--mono);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.word svg.i:first-of-type,
+.word svg.i:nth-last-child(2),
+.org svg,
+.account svg,
+.compose svg:last-child,
+.peer-card > b button,
+.inspector > b button,
+.doc-link svg:last-child {
+  margin-left: auto;
+}
+.desk aside .org {
+  margin-bottom: 8px;
+}
+.org span,
+.account span,
+.codex {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  background: var(--d-active);
+  border-radius: 4px;
+}
+.account {
+  margin-top: auto;
+}
+.account span {
+  border-radius: 50%;
+}
+.desk aside small {
+  color: var(--d-muted);
+  padding: 10px 7px 2px;
+  font-size: 11px;
+}
+.desk aside .session {
+  display: block;
+  padding: 0;
+}
+.session button {
+  width: 100%;
+  padding-left: 14px !important;
+}
+.session button[aria-pressed="true"] {
+  background: var(--d-active);
+}
+.session i,
+.tool i {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  display: block;
+  background: var(--d-ok);
+  flex: none;
+}
+.session i {
+  margin-left: auto;
+}
+.codex {
+  background: #447fdf;
+  color: white;
+  width: 16px;
+  height: 16px;
+}
+.room,
+.inspector {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  border-radius: 10px;
+  background: var(--d-bg);
+  overflow: hidden;
+}
+.crumb {
+  padding: 13px 16px;
+  white-space: nowrap;
+  font-size: 12px;
+  gap: 6px;
+}
+.crumb small,
+.crumb span:not(.codex) {
+  color: var(--d-muted);
+}
+.crumb small {
+  margin-left: auto;
+}
+.crumb strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toggle-side,
+.veil {
+  display: none;
+}
+.transcript {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 14px 7% 20px;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.transcript > * + * {
+  margin-top: 13px;
+}
+.bubble {
+  margin-left: auto;
+  max-width: 86%;
+  width: fit-content;
+  padding: 9px 13px;
+  background: var(--d-active);
+  border-radius: 13px;
+  line-height: 1.6;
+}
+.studio .tool {
+  font-size: 12px;
+}
+.studio .tool button {
+  padding: 3px 5px;
+  border-radius: 5px;
+  text-align: left;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tool code {
+  color: var(--d-muted);
+  font: 12px var(--mono);
+}
+.tool span {
+  font-weight: 550;
+}
+.tool button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.tool-detail,
+.decision,
+.diff {
+  border-left: 2px solid var(--d-line);
+  padding: 6px 12px;
+  background: var(--d-panel);
+  margin-top: 8px;
+}
+.tool-detail button,
+.studio .w-link {
+  color: var(--d-acc);
+  font-weight: 600;
+}
+.studio .w-link {
+  font-size: 12px;
+  width: fit-content;
+  padding: 4px;
+  border-radius: 5px;
+}
+.studio .doc-link {
+  border: 1px solid var(--d-line);
+  background: var(--d-raised);
+  padding: 10px;
+  border-radius: 9px;
+  text-align: left;
+  max-width: 100%;
+  font-size: 12px;
+  min-width: min(220px, 100%);
+}
+.studio .doc-link svg:first-child,
+.studio .passed {
+  color: var(--d-ok);
+}
+.doc-link small,
+.compose,
+.inspector small {
+  color: var(--d-muted);
+}
+.compose {
+  margin: 0 6% 14px;
+  padding: 11px 14px 8px;
+  border-radius: 13px;
+  background: var(--d-panel);
+  border: 1px solid var(--d-line);
+  font-size: 12px;
+}
+.compose div {
+  margin-top: 13px;
+  font-size: 11px;
+}
+.compose svg:last-child {
+  box-sizing: content-box;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--d-active);
+}
+.inspector {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 46%;
+  padding: 16px;
+  gap: 18px;
+  box-shadow: -12px 0 28px #0001;
+  border-left: 1px solid var(--d-line);
+  overflow: auto;
+}
+.inspector > b {
+  border-bottom: 1px solid var(--d-line);
+  padding-bottom: 10px;
+}
+.inspector button,
+.peer-card button,
+.toggle-side {
+  line-height: 1.5;
+}
+.inspector table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.inspector :is(th, td) {
+  border: 1px solid var(--d-line);
+  padding: 9px 5px;
+}
+.inspector th,
+.inspector tr:last-child td {
+  background: var(--d-panel);
+  font-weight: 600;
+}
+.inspector td:last-child {
+  color: var(--d-acc);
+}
+.inspector :is(th, td):first-child {
+  text-align: left;
+}
+.diff code {
+  display: block;
+  color: var(--d-ok);
+  font-size: 12px;
+}
+.diff code:first-child {
+  color: #d45446;
+}
+.studio .token {
+  display: inline-flex;
+  background: var(--d-raised);
+  border: 1px solid var(--d-line);
+  padding: 2px 5px;
+  border-radius: 6px;
+  font: 600 12px / 1.6 system-ui;
+  gap: 4px;
+  text-align: left;
+  margin-bottom: 5px;
+}
+.peer-card {
+  position: absolute;
+  top: var(--anchor);
+  right: 7%;
+  background: var(--d-raised);
+  padding: 16px;
+  box-shadow: 0 8px 34px #0003;
+  border: 1px solid var(--d-line);
+  border-radius: 12px;
+  display: grid;
+  gap: 9px;
+  width: 244px;
+  z-index: 5;
+  font-size: 13px;
+}
+.peer-card > b {
+  margin-bottom: 4px;
+}
+.player {
+  padding: 5px 10px;
+  gap: 10px;
+  background: var(--d-panel);
+  border-top: 1px solid var(--d-line);
+}
+.player button {
+  justify-content: center;
+  border-radius: 7px;
+  width: 34px;
+  height: 34px;
+}
+.player button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.player button:nth-last-child(2) svg {
+  transform: rotate(180deg);
+}
+.player > button:first-child {
+  background: var(--d-ink);
+  color: var(--d-bg);
+}
+.player svg.i {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+.timeline {
+  flex: 1;
+  gap: 0;
+  min-width: 0;
+}
+.timeline button {
+  flex: 1;
+  padding: 0 2px;
+  min-width: 0;
+}
+.timeline button::before {
+  content: "";
+  width: 100%;
+  background: var(--d-line);
+  height: 4px;
+  border-radius: 4px;
+}
+.timeline button[data-filled="true"]::before {
+  background: var(--brand);
+}
+.timeline button[data-split="true"] {
+  padding-left: 6px;
+}
+.player output {
+  font: 12px var(--mono);
+  color: var(--d-muted);
+}
+@container (min-width: 641px) {
+  .desk[data-panel="true"] aside {
+    display: none;
+  }
+  .desk[data-panel="true"] .room {
+    margin-right: 46%;
+  }
+  .desk[data-panel="true"] .transcript {
+    padding: 8px 5%;
+  }
+  .desk[data-panel="true"] .bubble {
+    max-width: 98%;
+  }
+}
+@container (max-width: 640px) {
+  .desk aside {
+    display: none;
+    position: absolute;
+    inset: 0 auto 0 0;
+    padding: 14px;
+    width: 72%;
+    max-width: 245px;
+    z-index: 4;
+    background: var(--d-side);
+  }
+  .desk aside[data-open="true"] {
+    display: flex;
+  }
+  .desk-shade,
+  .veil {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: #0004 !important;
+    z-index: 3;
+  }
+  .toggle-side {
+    display: inline-flex;
+    padding: 4px;
+  }
+  .transcript {
+    padding: 10px 5% 16px;
+  }
+  .crumb {
+    padding: 10px;
+  }
+  .compose {
+    margin: 0 4% 12px;
+  }
+  .inspector {
+    width: auto;
+    left: 6px;
+  }
+  .peer-card {
+    inset: auto 0 0;
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+    padding: 20px;
+    gap: 12px;
+  }
+  .peer-card button.w-link {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+}
+@container (max-width: 440px) {
+  .crumb small {
+    display: none;
+  }
+  .bubble {
+    max-width: 96%;
+  }
+  .player button {
+    flex-shrink: 0;
+  }
+  .timeline button {
+    flex: 1 1 0;
+    width: 0;
+  }
+  .player {
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  .player output {
+    display: none;
+  }
+  .desk {
+    height: 456px;
+  }
+  .transcript > * + * {
+    margin-top: 9px;
+  }
+  .bubble {
+    padding: 8px 10px;
+  }
+  .studio .token {
+    font-size: 11px;
+  }
+  .transcript {
+    padding: 8px 12px;
+  }
+  .compose {
+    padding: 8px 12px;
+  }
+  .compose div {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 965px) {
+  .tour figure {
+    grid-row: 1;
+  }
+  .tour .stops {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .tour .stops button:not(.shots-link) {
+    display: flex;
+    gap: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 9px 0;
+  }
+  .tour .stops b {
+    font-size: 15px;
+  }
+  .tour .stops small {
+    display: none;
+  }
+  .tour-grid {
+    gap: 18px;
+  }
+}
+@media (max-width: 640px) {
+  .tour-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .story-picker button {
+    flex: 1;
+    font-size: 13px;
+    padding: 9px 2px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .tour .section-title {
+    font-size: 25px;
+    min-height: 2.34em;
+  }
+  .tour .stops b {
+    font-size: 13px;
+  }
+  .tour .stops .shots-link {
+    text-align: center;
+  }
+  .tour-grid {
+    margin-top: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .transcript > *,
+  .session,
+  .peer-card,
+  .tool-detail,
+  .inspector,
+  .decision,
+  .diff {
+    animation: rise 0.32s ease-out;
+  }
+  .inspector {
+    animation: panel-in 0.36s ease-out;
+  }
+  .studio[data-playing="true"] .session i {
+    animation: pulse-dot 1.2s infinite alternate;
+  }
+}
+@keyframes panel-in {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-dot {
+  to {
+    opacity: 0.35;
+  }
+}
+@container (max-width: 350px) {
+  .desk {
+    height: 486px;
+  }
+  .studio .token {
+    white-space: normal;
+  }
+  .transcript > * + * {
+    margin-top: 7px;
+  }
+}
+
+/* The walkthrough stays in the current conversation. Only the screenshot gallery uses a modal. */
+.map-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: rgb(0 0 0 / 48%);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+.task-map {
+  width: min(100%, 486px);
+  padding: 10px 16px 16px;
+  background: var(--d-panel);
+  border: 1px solid var(--d-line);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px #0003;
+  overflow-wrap: anywhere;
+}
+.map-title,
+.map-child button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.map-title {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--d-line);
+  padding-bottom: 7px;
+  font-size: 15px;
+}
+.map-title button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+.task-map p,
+.task-map small {
+  color: var(--d-muted);
+  font-size: 12px;
+}
+.task-map > p {
+  margin: 12px 0;
+}
+.map-root,
+.map-child {
+  position: relative;
+  margin-left: 6px;
+  padding-left: 18px;
+}
+.map-root small {
+  display: block;
+}
+.map-root:before,
+.map-child button:before {
+  position: absolute;
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--d-muted);
+  left: -3px;
+  top: 6px;
+  z-index: 1;
+}
+.map-child:before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: 0;
+  height: 50px;
+  width: 20px;
+  border-left: 1px solid var(--d-line);
+  border-bottom: 1px solid var(--d-line);
+}
+.map-child:not(:last-child):after {
+  content: "";
+  position: absolute;
+  inset: 22px auto 0 0;
+  border-left: 1px solid var(--d-line);
+}
+.map-child button {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 7px 4px 7px 17px;
+  border-radius: 7px;
+}
+.map-child button:before {
+  top: 19px;
+  left: 0;
+  background: var(--d-ok);
+}
+.map-child small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.map-child p {
+  margin: 0 5px 8px 17px;
+}
+@container (max-width: 400px) {
+  .map-child small {
+    display: none;
+  }
+  .map-child svg {
+    margin-left: auto;
+  }
+  .task-map {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .tour dialog button {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
