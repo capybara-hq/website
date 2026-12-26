@@ -6,6 +6,8 @@
   "packageManager": "pnpm@10.34.9",
   "scripts": {
     "prepare": "node .githooks/install.mjs",
+    "doctor:env": "node scripts/doctor.mjs",
+    "verify": "node scripts/verify.mjs",
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc --noEmit",
