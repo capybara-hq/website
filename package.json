@@ -5,11 +5,16 @@
   "license": "Apache-2.0",
   "packageManager": "pnpm@10.34.9",
   "scripts": {
+    "prepare": "node .githooks/install.mjs",
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "wt:new": "node scripts/worktree.mjs new",
+    "wt:rm": "node scripts/worktree.mjs rm",
+    "wt:ls": "node scripts/worktree.mjs ls",
+    "wt:prune": "node scripts/worktree.mjs prune"
   },
   "dependencies": {
     "next": "15.5.29",
