@@ -5,5 +5,7 @@ out/
 .vercel
 .DS_Store
 next-env.d.ts
+.worktrees/
+.claude/worktrees/
 shots/
 .superpowers/
