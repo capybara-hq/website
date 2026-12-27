@@ -1,19 +1,55 @@
 export const MARKETPLACE = "https://github.com/capybara-hq/plugins";
-export type PluginKind = "models" | "channels" | "push" | "connectors" | "execution" | "storage" | "tools" | "ui";
-export const PLUGIN_KINDS: readonly PluginKind[] = ["models", "channels", "push", "connectors", "execution", "storage", "tools", "ui"];
+export type PluginKind =
+  "models" | "channels" | "push" | "connectors" | "execution" | "storage" | "tools" | "ui";
+export const PLUGIN_KINDS: readonly PluginKind[] = [
+  "models",
+  "channels",
+  "push",
+  "connectors",
+  "execution",
+  "storage",
+  "tools",
+  "ui",
+];
 
 export type PluginId =
-  | "anthropic" | "openai" | "openai-compatible" | "deepseek" | "bailian" | "ark"
-  | "lark" | "slack" | "telegram"
-  | "push-apns" | "push-fcm" | "push-jpush"
-  | "connector-mcp" | "connector-openapi" | "github" | "google" | "atlassian"
-  | "device-local" | "device-docker" | "device-e2b" | "browser" | "local-agents"
+  | "anthropic"
+  | "openai"
+  | "openai-compatible"
+  | "deepseek"
+  | "bailian"
+  | "ark"
+  | "lark"
+  | "slack"
+  | "telegram"
+  | "push-apns"
+  | "push-fcm"
+  | "push-jpush"
+  | "connector-mcp"
+  | "connector-openapi"
+  | "github"
+  | "google"
+  | "atlassian"
+  | "device-local"
+  | "device-docker"
+  | "device-e2b"
+  | "browser"
+  | "local-agents"
   | "object-store-s3"
-  | "skills-core" | "memory" | "todo" | "jina" | "file-preview" | "collab"
+  | "skills-core"
+  | "memory"
+  | "todo"
+  | "jina"
+  | "file-preview"
+  | "collab"
   | "theme-cyberpunk";
 
 /** `icon` is a sprite id from components/icons.tsx without the `i-` prefix; names live in content. */
-export interface CatalogPlugin { id: PluginId; kind: PluginKind; icon: string }
+export interface CatalogPlugin {
+  id: PluginId;
+  kind: PluginKind;
+  icon: string;
+}
 
 /** Every official plugin of the marketplace, grouped by kind. */
 export const CATALOG: readonly CatalogPlugin[] = [
@@ -54,8 +90,20 @@ export const CATALOG: readonly CatalogPlugin[] = [
  * dashed "your plugin" card. Four columns fit all fourteen; two columns fit the first six.
  */
 export const FEATURED: readonly PluginId[] = [
-  "anthropic", "lark", "connector-mcp", "device-local", "device-e2b", "browser",
-  "openai", "deepseek", "slack", "connector-openapi", "github", "device-docker", "local-agents", "skills-core",
+  "anthropic",
+  "lark",
+  "connector-mcp",
+  "device-local",
+  "device-e2b",
+  "browser",
+  "openai",
+  "deepseek",
+  "slack",
+  "connector-openapi",
+  "github",
+  "device-docker",
+  "local-agents",
+  "skills-core",
 ];
 export const NARROW_FEATURED = 6;
 

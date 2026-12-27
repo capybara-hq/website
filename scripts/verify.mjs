@@ -1,7 +1,7 @@
 /**
  * Runs the local checks before pushing (`pnpm verify [--fast] [--json]`).
  *
- * `--fast` runs typecheck and vitest unit tests. Without `--fast`, it also runs `pnpm build`.
+ * `--fast` runs lint, code-size, typecheck and vitest unit tests. Without `--fast`, it also runs `pnpm build`.
  * `--json` prints only the report on stdout: `{ ok, checks: [{ id, title, status, detail }] }`,
  * the contract the shared contributing skill reads.
  */
@@ -14,7 +14,15 @@ const fast = process.argv.includes("--fast");
 // In --json mode stdout carries only the report; progress goes to stderr.
 const say = (s) => (json ? console.error(s) : console.log(s));
 
+function formatFailureReason(r) {
+  if (r.error) return r.error.message;
+  if (r.signal) return `signal ${r.signal}`;
+  return `exit ${r.status}`;
+}
+
 const steps = [
+  { id: "lint", title: "Lint", cmd: ["pnpm", "lint"] },
+  { id: "code-size", title: "Code size", cmd: ["pnpm", "check:code-size"] },
   { id: "typecheck", title: "Typecheck", cmd: ["pnpm", "typecheck"] },
   { id: "test", title: "Tests", cmd: ["pnpm", "test"] },
 ];
@@ -34,11 +42,7 @@ for (const step of steps) {
   const tail = json
     ? `${r.stdout ?? ""}${r.stderr ?? ""}`.trimEnd().split("\n").slice(-20).join("\n")
     : "";
-  const reason = r.error
-    ? r.error.message
-    : r.signal
-      ? `signal ${r.signal}`
-      : `exit ${r.status}`;
+  const reason = formatFailureReason(r);
   checks.push({
     id: step.id,
     title: step.title,

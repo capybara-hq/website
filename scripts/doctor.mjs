@@ -60,22 +60,22 @@ function findUpstream(raw) {
   return { remote: hit.name, fork: hit.name !== "origin" };
 }
 
-function runDoctor() {
-  const checks = [];
-
+function checkNode() {
   const nodeMajor = major(process.version);
   const nodeOk = nodeMajor >= 22;
-  checks.push({
+  return {
     id: "node",
     title: "Node.js >= 22",
     status: nodeOk ? "pass" : "fail",
     detail: `found ${process.version}`,
     ...(nodeOk ? {} : { fix: "Install Node.js 22 or 24 (for example with nvm, fnm or mise)." }),
-  });
+  };
+}
 
+function checkPnpm() {
   const pnpm = exec("pnpm", ["--version"]);
   const pnpmOk = pnpm.status === 0 && major(pnpm.stdout) === 10;
-  checks.push({
+  return {
     id: "pnpm",
     title: "pnpm 10",
     status: pnpmOk ? "pass" : "fail",
@@ -83,25 +83,28 @@ function runDoctor() {
     ...(pnpmOk
       ? {}
       : { fix: "Install pnpm 10: corepack enable && corepack prepare pnpm@10 --activate" }),
-  });
+  };
+}
 
+function checkDeps() {
   const installed = readText("node_modules/.pnpm/lock.yaml");
   const lock = readText("pnpm-lock.yaml");
   const depsOk = installed !== null && lock !== null && installed === lock;
-  checks.push({
+  let detail = "node_modules differs from pnpm-lock.yaml";
+  if (depsOk) detail = "node_modules matches pnpm-lock.yaml";
+  else if (installed === null) detail = "dependencies are not installed";
+  return {
     id: "deps",
     title: "Dependencies match the lockfile",
     status: depsOk ? "pass" : "fail",
-    detail: depsOk
-      ? "node_modules matches pnpm-lock.yaml"
-      : installed === null
-        ? "dependencies are not installed"
-        : "node_modules differs from pnpm-lock.yaml",
+    detail,
     ...(depsOk ? {} : { fix: "pnpm install" }),
-  });
+  };
+}
 
+function checkSkillsLink() {
   const linkOk = isSymlinkTo(".claude/skills", "../.agents/skills");
-  checks.push({
+  return {
     id: "skills-link",
     title: ".claude/skills symlink",
     status: linkOk ? "pass" : "fail",
@@ -113,40 +116,48 @@ function runDoctor() {
       : {
           fix: "Run `git config core.symlinks true` and re-checkout the file: rm -rf .claude/skills && git checkout -- .claude/skills",
         }),
-  });
+  };
+}
 
+function checkGitHooks() {
   const hooksPath = exec("git", ["config", "--get", "core.hooksPath"]);
   const hooksVal = hooksPath.stdout.trim();
   const hooksOk = hooksPath.status === 0 && hooksVal === ".githooks";
-  checks.push({
+  let detail = "core.hooksPath is not set (.githooks are inactive)";
+  if (hooksOk) detail = "core.hooksPath is .githooks";
+  else if (hooksPath.status === 0 && hooksVal !== "") {
+    detail = `core.hooksPath is "${hooksVal}", expected ".githooks"`;
+  }
+  return {
     id: "git-hooks",
     title: "Git branch-safety hooks",
     status: hooksOk ? "pass" : "fail",
-    detail: hooksOk
-      ? "core.hooksPath is .githooks"
-      : hooksPath.status === 0 && hooksVal !== ""
-        ? `core.hooksPath is "${hooksVal}", expected ".githooks"`
-        : "core.hooksPath is not set (.githooks are inactive)",
+    detail,
     ...(hooksOk ? {} : { fix: "node .githooks/install.mjs --force" }),
-  });
+  };
+}
 
+function checkRemotes() {
   const remotes = exec("git", ["config", "--get-regexp", "^remote\\..*\\.url$"]);
   const upstream = findUpstream(remotes.stdout);
-  checks.push({
+  let detail = `no remote points to github.com/capybara-hq/${REPO}`;
+  if (upstream !== null) {
+    detail = upstream.fork
+      ? `fork clone; upstream is "${upstream.remote}"`
+      : 'main repository; upstream is "origin"';
+  }
+  return {
     id: "remotes",
     title: "Upstream remote",
     status: upstream !== null ? "pass" : "fail",
-    detail:
-      upstream === null
-        ? `no remote points to github.com/capybara-hq/${REPO}`
-        : upstream.fork
-          ? `fork clone; upstream is "${upstream.remote}"`
-          : 'main repository; upstream is "origin"',
+    detail,
     ...(upstream === null
       ? { fix: `git remote add upstream https://github.com/capybara-hq/${REPO}.git` }
       : {}),
-  });
+  };
+}
 
+function checkGitIdentity() {
   const name = exec("git", ["config", "user.name"]);
   const email = exec("git", ["config", "user.email"]);
   const identityOk =
@@ -154,7 +165,7 @@ function runDoctor() {
     name.stdout.trim() !== "" &&
     email.status === 0 &&
     email.stdout.trim() !== "";
-  checks.push({
+  return {
     id: "git-identity",
     title: "Git identity",
     status: identityOk ? "pass" : "fail",
@@ -166,17 +177,21 @@ function runDoctor() {
       : {
           fix: 'git config --global user.name "Your Name" && git config --global user.email "you@example.com"',
         }),
-  });
+  };
+}
 
+function checkGh() {
   const ghVersion = exec("gh", ["--version"]);
   const ghAuth = ghVersion.status === 0 ? exec("gh", ["auth", "status"]) : null;
   const ghOk = ghAuth !== null && ghAuth.status === 0;
-  checks.push({
+  let detail = "gh is not logged in";
+  if (ghAuth === null) detail = "gh not installed";
+  else if (ghOk) detail = "gh is authenticated";
+  return {
     id: "gh",
     title: "GitHub CLI logged in",
     status: ghOk ? "pass" : "warn",
-    detail:
-      ghAuth === null ? "gh not installed" : ghOk ? "gh is authenticated" : "gh is not logged in",
+    detail,
     ...(ghOk
       ? {}
       : {
@@ -185,9 +200,20 @@ function runDoctor() {
               ? "Install the GitHub CLI (https://cli.github.com), then run `gh auth login`."
               : "gh auth login",
         }),
-  });
+  };
+}
 
-  return checks;
+function runDoctor() {
+  return [
+    checkNode(),
+    checkPnpm(),
+    checkDeps(),
+    checkSkillsLink(),
+    checkGitHooks(),
+    checkRemotes(),
+    checkGitIdentity(),
+    checkGh(),
+  ];
 }
 
 function printReport(checks, json) {

@@ -4,7 +4,11 @@ import { type RefObject, useCallback, useEffect, useRef, useState } from "react"
 import { INITIAL_STEP, LOOP_MS, type StepId, stepAt } from "@/lib/timeline";
 
 /** A looping script: which step shows at a moment, how long a loop is, and the finished state. */
-export interface Script<S> { stepAt: (ms: number) => S; loopMs: number; initial: S }
+export interface Script<S> {
+  stepAt: (ms: number) => S;
+  loopMs: number;
+  initial: S;
+}
 
 const DEMO: Script<StepId> = { stepAt, loopMs: LOOP_MS, initial: INITIAL_STEP };
 
@@ -15,7 +19,10 @@ const VISIBLE_FRACTION = 0.15;
  * show the finished run (`initial`); playback starts from the first step. `loops` counts the
  * completed loops, so a caller can vary the next one.
  */
-export function usePlayback<S = StepId>(ref: RefObject<HTMLElement | null>, script: Script<S> = DEMO as unknown as Script<S>) {
+export function usePlayback<S = StepId>(
+  ref: RefObject<HTMLElement | null>,
+  script: Script<S> = DEMO as unknown as Script<S>,
+) {
   const elapsed = useRef(0);
   const [step, setStep] = useState<S>(script.initial);
   const [loops, setLoops] = useState(0);
@@ -34,9 +41,12 @@ export function usePlayback<S = StepId>(ref: RefObject<HTMLElement | null>, scri
 
   useEffect(() => {
     if (!ref.current) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= VISIBLE_FRACTION), {
-      threshold: VISIBLE_FRACTION,
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.intersectionRatio >= VISIBLE_FRACTION),
+      {
+        threshold: VISIBLE_FRACTION,
+      },
+    );
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, [ref]);

@@ -39,6 +39,11 @@ const captions = {
   ],
 };
 
+function toggleLabel(playing: boolean, zh: boolean): string {
+  if (playing) return zh ? "暂停" : "Pause";
+  return zh ? "播放" : "Play";
+}
+
 export function Phone({ lang, mode }: { lang: "zh" | "en"; mode: number }) {
   const zh = lang === "zh";
   const [frame, setFrame] = useState(4);
@@ -59,7 +64,7 @@ export function Phone({ lang, mode }: { lang: "zh" | "en"; mode: number }) {
       ([item]) => setVisible(item.intersectionRatio >= 0.3),
       { threshold: 0.3 },
     );
-    observer.observe(stage.current!);
+    if (stage.current) observer.observe(stage.current);
     motion.addEventListener("change", sync);
     return () => {
       observer.disconnect();
@@ -68,13 +73,11 @@ export function Phone({ lang, mode }: { lang: "zh" | "en"; mode: number }) {
   }, []);
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(
-      () => setFrame((frame + 1) % durations.length),
-      durations[frame],
-    );
+    void restart;
+    const timer = setTimeout(() => setFrame((frame + 1) % durations.length), durations[frame]);
     return () => clearTimeout(timer);
   }, [frame, playing, restart]);
-  const toggle = playing ? (zh ? "暂停" : "Pause") : zh ? "播放" : "Play";
+  const toggle = toggleLabel(playing, zh);
   return (
     <div className="handset-stage" ref={stage} data-playing={playing}>
       <div className="sun-disc" aria-hidden="true" />
@@ -91,39 +94,24 @@ export function Phone({ lang, mode }: { lang: "zh" | "en"; mode: number }) {
         <div className="system-line" aria-hidden="true">
           <strong>9:41</strong>
           <i />
-          <svg viewBox="0 0 48 12">
+          <svg viewBox="0 0 48 12" aria-hidden="true">
             <path
               fill="currentColor"
               d="M0 11V8h2v3zm4 0V6h2v5zm4 0V4h2v7zm4 0V1h2v10zM18 4q6-5 12 0l-6 7Z"
             />
-            <rect
-              x="33"
-              y="2"
-              width="14"
-              height="8"
-              rx="2"
-              stroke="currentColor"
-              fill="none"
-            />
-            <rect
-              x="35"
-              y="4"
-              width="10"
-              height="4"
-              rx="1"
-              fill="currentColor"
-            />
+            <rect x="33" y="2" width="14" height="8" rx="2" stroke="currentColor" fill="none" />
+            <rect x="35" y="4" width="10" height="4" rx="1" fill="currentColor" />
           </svg>
         </div>
         <div className="phone-screen" role="img" aria-label={steps[frame]}>
           {steps.map((label, i) => (
             <img
-              key={i}
+              key={label}
               loading="lazy"
               alt=""
               data-step={i}
               data-now={frame === i}
-              src={"/phone/" + lang + mode + i + ".png"}
+              src={`/phone/${lang}${mode}${i}.png`}
             />
           ))}
           {frame === 0 && <span key={restart} className="touch-mark" />}
@@ -131,11 +119,7 @@ export function Phone({ lang, mode }: { lang: "zh" | "en"; mode: number }) {
         <div className="home-line" />
       </div>
       <div className="phone-playback">
-        <button
-          aria-label={toggle}
-          title={toggle}
-          onClick={() => setPaused(!paused)}
-        >
+        <button type="button" aria-label={toggle} title={toggle} onClick={() => setPaused(!paused)}>
           <Icon name={playing ? "pause" : "play"} />
         </button>
         <div>
@@ -143,6 +127,7 @@ export function Phone({ lang, mode }: { lang: "zh" | "en"; mode: number }) {
           <div className="phone-track">
             {steps.map((label, i) => (
               <button
+                type="button"
                 key={label}
                 onClick={() => {
                   setPaused(true);
@@ -156,6 +141,7 @@ export function Phone({ lang, mode }: { lang: "zh" | "en"; mode: number }) {
           </div>
         </div>
         <button
+          type="button"
           aria-label={zh ? "从头播放手机演示" : "Restart phone demo"}
           onClick={() => {
             setPaused(false);

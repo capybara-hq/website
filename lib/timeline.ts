@@ -1,10 +1,31 @@
 // The homepage demo's script: which step shows at a given moment and which plugins it uses.
 // Language-free, so switching languages mid-run keeps the playback position.
 
-export type StepId = "ask" | "think" | "connector" | "read" | "bash" | "write" | "reply" | "approval" | "submitted" | "approved";
+export type StepId =
+  | "ask"
+  | "think"
+  | "connector"
+  | "read"
+  | "bash"
+  | "write"
+  | "reply"
+  | "approval"
+  | "submitted"
+  | "approved";
 export type PluginId = "anthropic" | "connector-openapi" | "skills-core" | "device-docker" | "lark";
 
-export const STEPS: readonly StepId[] = ["ask", "think", "connector", "read", "bash", "write", "reply", "approval", "submitted", "approved"];
+export const STEPS: readonly StepId[] = [
+  "ask",
+  "think",
+  "connector",
+  "read",
+  "bash",
+  "write",
+  "reply",
+  "approval",
+  "submitted",
+  "approved",
+];
 
 export const MOMENTS: readonly { at: number; step: StepId }[] = [
   { at: 0, step: "ask" },
@@ -25,7 +46,13 @@ export const LOOP_MS = 20000;
 export const INITIAL_STEP: StepId = "approved";
 
 /** The plugin strip under the frame, in display order (real IDs from capybara-hq/plugins). */
-export const PLUGINS: readonly PluginId[] = ["anthropic", "connector-openapi", "skills-core", "device-docker", "lark"];
+export const PLUGINS: readonly PluginId[] = [
+  "anthropic",
+  "connector-openapi",
+  "skills-core",
+  "device-docker",
+  "lark",
+];
 
 const STEP_PLUGINS: Partial<Record<StepId, readonly PluginId[]>> = {
   think: ["anthropic"],

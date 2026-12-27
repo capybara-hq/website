@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Lang } from "@/content/types";
 import { Icon } from "./icons";
 import { LogoMark } from "./pixel";
-import { useSite, type Theme } from "./site";
+import { type Theme, useSite } from "./site";
 
 export const DOCS = "https://github.com/capybara-hq/core#readme";
 export const CHANGELOG = "https://github.com/capybara-hq/core/releases";
@@ -37,13 +37,13 @@ function LangSeg() {
     ["zh", "中"],
   ];
   return (
-    <div className="seg" role="group" aria-label="Language">
+    <fieldset className="seg" aria-label="Language">
       {options.map(([l, label]) => (
         <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>
           {label}
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }
 
@@ -55,7 +55,7 @@ function ThemeSeg({ titled }: { titled: boolean }) {
     ["dark", "moon"],
   ];
   return (
-    <div className="seg icons" role="group" aria-label="Theme">
+    <fieldset className="seg icons" aria-label="Theme">
       {options.map(([value, icon]) => (
         <button
           key={value}
@@ -68,17 +68,17 @@ function ThemeSeg({ titled }: { titled: boolean }) {
           <Icon name={icon} />
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }
 
 export function Header() {
-  const { t, lang } = useSite();
+  const { t } = useSite();
   const [open, setOpen] = useState(false);
   return (
-    <header>
+    <header id="top">
       <div className="wrap bar">
-        <a className="brand" href="#" aria-label="Capybara">
+        <a className="brand" href="#top" aria-label="Capybara">
           <LogoMark width={34} height={24} />
           <span>Capybara</span>
         </a>

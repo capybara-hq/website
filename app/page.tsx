@@ -1,7 +1,7 @@
 import { Downloads } from "@/components/Downloads";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Hero, Tour, Devices } from "@/components/Hero";
+import { Devices, Hero, Tour } from "@/components/Hero";
 import { IconSprite } from "@/components/icons";
 import { Plugins } from "@/components/Plugins";
 import { SelfHost } from "@/components/SelfHost";
