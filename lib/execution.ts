@@ -2,11 +2,23 @@
 // device runs it, and the artifact comes back up to be shared, referenced and audited.
 // Language-free, like lib/timeline.ts.
 
-export type ExStepId = "think" | "profile" | "review" | "send" | "cmd" | "out" | "back" | "share" | "ref" | "audit";
+export type ExStepId =
+  "think" | "profile" | "review" | "send" | "cmd" | "out" | "back" | "share" | "ref" | "audit";
 export type ExRun = "computer" | "browser" | "agents";
 export type ExDeviceId = "lin" | "proc" | "chen" | "rd";
 
-export const EX_STEPS: readonly ExStepId[] = ["think", "profile", "review", "send", "cmd", "out", "back", "share", "ref", "audit"];
+export const EX_STEPS: readonly ExStepId[] = [
+  "think",
+  "profile",
+  "review",
+  "send",
+  "cmd",
+  "out",
+  "back",
+  "share",
+  "ref",
+  "audit",
+];
 
 export const EX_MOMENTS: readonly { at: number; step: ExStepId }[] = [
   { at: 0, step: "think" },
@@ -51,7 +63,9 @@ export function runOfLoop(loops: number): ExRun {
 }
 
 export function deviceOfRun(run: ExRun): ExDeviceId {
-  return EX_DEVICES.find((d) => d.run === run)!.id;
+  const device = EX_DEVICES.find((d) => d.run === run);
+  if (!device) throw new Error(`No device configured for run: ${run}`);
+  return device.id;
 }
 
 /** Which way the beam flows: down while the command travels and runs, up while the artifact returns. */

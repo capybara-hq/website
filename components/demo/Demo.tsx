@@ -1,8 +1,8 @@
 "use client";
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { useSite } from "../site";
 import { Icon } from "../icons";
+import { useSite } from "../site";
 import { DemoChat } from "./DemoChat";
 import { DemoPanel } from "./DemoPanel";
 import { DemoSidebar } from "./DemoSidebar";
@@ -23,12 +23,12 @@ export function Demo() {
   useEffect(() => {
     const stage = ref.current;
     if (!stage) return;
-    const fit = () => {
+    const fitStage = () => {
       const width = canvas.current?.offsetWidth ?? 1;
       setScale(Math.min(1, stage.clientWidth / width));
     };
-    fit();
-    const observer = new ResizeObserver(fit);
+    fitStage();
+    const observer = new ResizeObserver(fitStage);
     observer.observe(stage);
     return () => observer.disconnect();
   }, []);
@@ -36,13 +36,27 @@ export function Demo() {
     <section className="demo-section" id="demo" aria-label={copy.label}>
       <div className="demo-glow" aria-hidden="true" />
       <div className="wrap">
-        <div className="demo-stage" ref={ref} style={scale === null ? undefined : ({ "--demo-scale": scale } as CSSProperties)}>
+        <div
+          className="demo-stage"
+          ref={ref}
+          style={scale === null ? undefined : ({ "--demo-scale": scale } as CSSProperties)}
+        >
           <div className="demo" ref={canvas} aria-hidden="true">
             <DemoSidebar copy={copy.sidebar} step={step} />
             <div className="d-paper">
               <div className="d-head">
-                <b>{copy.title}<Icon name="chevron" /></b>
-                <span className="d-icons"><span className="d-on"><Icon name="sidebar" /></span><Icon name="file" /><Icon name="list" /><Icon name="branch" /></span>
+                <b>
+                  {copy.title}
+                  <Icon name="chevron" />
+                </b>
+                <span className="d-icons">
+                  <span className="d-on">
+                    <Icon name="sidebar" />
+                  </span>
+                  <Icon name="file" />
+                  <Icon name="list" />
+                  <Icon name="branch" />
+                </span>
               </div>
               <div className="d-body">
                 <DemoChat copy={copy} step={step} />
@@ -53,12 +67,18 @@ export function Demo() {
         </div>
         <div className="demo-under">
           <PluginStrip label={copy.pluginsLabel} step={step} />
-          <div className="demo-controls" role="group" aria-label={copy.controls.label}>
-            <button type="button" onClick={playing ? pause : play} aria-label={playing ? copy.controls.pause : copy.controls.play}>
+          <fieldset className="demo-controls" aria-label={copy.controls.label}>
+            <button
+              type="button"
+              onClick={playing ? pause : play}
+              aria-label={playing ? copy.controls.pause : copy.controls.play}
+            >
               <Icon name={playing ? "pause" : "play"} />
             </button>
-            <button type="button" onClick={replay} aria-label={copy.controls.replay}><Icon name="replay" /></button>
-          </div>
+            <button type="button" onClick={replay} aria-label={copy.controls.replay}>
+              <Icon name="replay" />
+            </button>
+          </fieldset>
         </div>
       </div>
     </section>

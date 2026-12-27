@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { dither, wordmark } from "@/lib/bitmaps";
+import { MARKETPLACE } from "@/lib/plugins";
 import { CHANGELOG, DOCS } from "./Header";
 import { LogoMark } from "./pixel";
 import { useSite } from "./site";
-import { MARKETPLACE } from "@/lib/plugins";
 
 const MARK = wordmark("CAPYBARA");
 
@@ -22,7 +22,13 @@ function Dither() {
     return () => removeEventListener("resize", draw);
   }, []);
   return (
-    <svg className="dither" ref={ref} viewBox={art?.viewBox} style={art ? { height: `${art.height}px` } : undefined} aria-hidden="true">
+    <svg
+      className="dither"
+      ref={ref}
+      viewBox={art?.viewBox}
+      style={art ? { height: `${art.height}px` } : undefined}
+      aria-hidden="true"
+    >
       {art && <path fill="currentColor" d={art.d} />}
     </svg>
   );
@@ -57,7 +63,11 @@ export function Footer() {
             capybarahq.com · {f.license}
           </span>
           <nav className="foot-links">
-            {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+            {links.map(([href, label]) => (
+              <a key={href} href={href}>
+                {label}
+              </a>
+            ))}
           </nav>
         </div>
       </div>

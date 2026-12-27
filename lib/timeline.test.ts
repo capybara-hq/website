@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { activePlugins, INITIAL_STEP, LOOP_MS, MOMENTS, PLUGINS, reached, stepAt, STEPS } from "./timeline";
+import {
+  activePlugins,
+  INITIAL_STEP,
+  LOOP_MS,
+  MOMENTS,
+  PLUGINS,
+  reached,
+  STEPS,
+  stepAt,
+} from "./timeline";
 
 describe("stepAt", () => {
   it("starts with the question", () => expect(stepAt(0)).toBe("ask"));
@@ -15,11 +24,15 @@ describe("reached", () => {
 });
 
 describe("activePlugins", () => {
-  it("lights Lark when the reviewer is notified", () => expect(activePlugins("submitted")).toEqual(["lark"]));
-  it("lights nothing for the kernel's approval", () => expect(activePlugins("approval")).toEqual([]));
-  it("lights the model and the skills for the reply", () => expect(activePlugins("reply")).toEqual(["anthropic", "skills-core"]));
+  it("lights Lark when the reviewer is notified", () =>
+    expect(activePlugins("submitted")).toEqual(["lark"]));
+  it("lights nothing for the kernel's approval", () =>
+    expect(activePlugins("approval")).toEqual([]));
+  it("lights the model and the skills for the reply", () =>
+    expect(activePlugins("reply")).toEqual(["anthropic", "skills-core"]));
   it("lights every strip plugin at some step", () => {
-    for (const plugin of PLUGINS) expect(STEPS.some((s) => activePlugins(s).includes(plugin))).toBe(true);
+    for (const plugin of PLUGINS)
+      expect(STEPS.some((s) => activePlugins(s).includes(plugin))).toBe(true);
   });
 });
 

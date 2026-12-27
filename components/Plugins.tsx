@@ -16,9 +16,11 @@ import { useSite } from "./site";
 
 const KINDS: readonly (PluginKind | "all")[] = ["all", ...PLUGIN_KINDS];
 const COUNTS = countByKind();
-const FEATURED_PLUGINS = FEATURED.map(
-  (id) => CATALOG.find((p) => p.id === id)!,
-);
+const FEATURED_PLUGINS = FEATURED.map((id) => {
+  const plugin = CATALOG.find((p) => p.id === id);
+  if (!plugin) throw new Error(`Unknown featured plugin: ${id}`);
+  return plugin;
+});
 
 /** Section 5: the official plugins, four rows of them under "all", filterable by kind, ending with the plugin you write. */
 export function Plugins() {
@@ -41,7 +43,7 @@ export function Plugins() {
             <Icon name="external" />
           </a>
         </div>
-        <div className="pl-chips" role="group" aria-label={p.eyebrow}>
+        <fieldset className="pl-chips" aria-label={p.eyebrow}>
           {KINDS.map((k) => (
             <button
               type="button"
@@ -54,37 +56,32 @@ export function Plugins() {
               <span className="pl-count">{COUNTS[k]}</span>
             </button>
           ))}
-        </div>
+        </fieldset>
         <ul className="pl-grid">
-          {(kind === "all" ? FEATURED_PLUGINS : filterPlugins(kind)).map(
-            (plugin, i) => (
-              <li
-                className="card pl-card"
-                key={plugin.id}
-                data-wide-only={kind === "all" && i >= NARROW_FEATURED}
-              >
-                <a
-                  className="pl-entry"
-                  href={MARKETPLACE + "/tree/main/plugins/" + plugin.id}
-                >
-                  <span className="tile">
-                    <img
-                      loading="lazy"
-                      alt=""
-                      width="26"
-                      height="26"
-                      src={"/plugin-icons/" + plugin.id + ".svg"}
-                    />
-                  </span>
-                  <span className="pl-text">
-                    <b>{p.names[plugin.id]}</b>
-                    <span>{p.kinds[plugin.kind]}</span>
-                  </span>
-                  <Icon name="external" />
-                </a>
-              </li>
-            ),
-          )}
+          {(kind === "all" ? FEATURED_PLUGINS : filterPlugins(kind)).map((plugin, i) => (
+            <li
+              className="card pl-card"
+              key={plugin.id}
+              data-wide-only={kind === "all" && i >= NARROW_FEATURED}
+            >
+              <a className="pl-entry" href={`${MARKETPLACE}/tree/main/plugins/${plugin.id}`}>
+                <span className="tile">
+                  <img
+                    loading="lazy"
+                    alt=""
+                    width="26"
+                    height="26"
+                    src={`/plugin-icons/${plugin.id}.svg`}
+                  />
+                </span>
+                <span className="pl-text">
+                  <b>{p.names[plugin.id]}</b>
+                  <span>{p.kinds[plugin.kind]}</span>
+                </span>
+                <Icon name="external" />
+              </a>
+            </li>
+          ))}
           {kind === "all" && (
             <li className="card pl-card pl-more">
               <a href={MARKETPLACE}>
@@ -94,16 +91,10 @@ export function Plugins() {
                 <span className="pl-text">
                   <b>
                     <span className="pl-wide">
-                      {p.more.title.replace(
-                        "{n}",
-                        String(CATALOG.length - FEATURED.length),
-                      )}
+                      {p.more.title.replace("{n}", String(CATALOG.length - FEATURED.length))}
                     </span>
                     <span className="pl-narrow">
-                      {p.more.title.replace(
-                        "{n}",
-                        String(CATALOG.length - NARROW_FEATURED),
-                      )}
+                      {p.more.title.replace("{n}", String(CATALOG.length - NARROW_FEATURED))}
                     </span>
                   </b>
                   <span>
@@ -132,8 +123,7 @@ export function Plugins() {
         </ul>
         <div className="pl-cli mono">
           <code>
-            <span className="pl-prompt">$</span> npx capybara-plugin init
-            my-erp-connector
+            <span className="pl-prompt">$</span> npx capybara-plugin init my-erp-connector
           </code>
           <span className="pl-flow">{p.flow}</span>
         </div>

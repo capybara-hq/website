@@ -179,9 +179,9 @@
   display: block;
   padding: 0;
 }
-.session button {
+.desk aside .session button {
   width: 100%;
-  padding-left: 14px !important;
+  padding-left: 14px;
 }
 .session button[aria-pressed="true"] {
   background: var(--d-active);
@@ -494,12 +494,12 @@
   .desk aside[data-open="true"] {
     display: flex;
   }
-  .desk-shade,
-  .veil {
+  .studio .desk button.desk-shade,
+  .studio .desk button.veil {
     display: block;
     position: absolute;
     inset: 0;
-    background: #0004 !important;
+    background: #0004;
     z-index: 3;
   }
   .toggle-side {

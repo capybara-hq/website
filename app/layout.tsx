@@ -24,7 +24,14 @@ export const metadata: Metadata = {
     title,
     description,
     locale: "en_US",
-    images: [{ url: "/social.png", width: 1280, height: 640, alt: "Capybara · Self-hosted AI agents for your team" }],
+    images: [
+      {
+        url: "/social.png",
+        width: 1280,
+        height: 640,
+        alt: "Capybara · Self-hosted AI agents for your team",
+      },
+    ],
     url: "https://www.capybarahq.com/",
   },
 };
@@ -38,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static inline script prevents theme flash before hydration */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>{children}</body>

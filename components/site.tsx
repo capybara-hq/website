@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { en } from "@/content/en";
 import type { Dict, Lang } from "@/content/types";
 import { zh } from "@/content/zh";
@@ -50,7 +58,9 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     const storedLanguage = read("lang");
     const browserLanguage = navigator.language || navigator.languages?.[0] || "";
     const detectedLanguage = /^(zh|cmn|yue)(-|$)/i.test(browserLanguage) ? "zh" : "en";
-    setLangState(storedLanguage === "zh" || storedLanguage === "en" ? storedLanguage : detectedLanguage);
+    setLangState(
+      storedLanguage === "zh" || storedLanguage === "en" ? storedLanguage : detectedLanguage,
+    );
   }, []);
 
   useEffect(() => {
@@ -68,7 +78,10 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     store("theme", t);
   }, []);
 
-  const value = useMemo(() => ({ lang, t: DICTS[lang], setLang, theme, setTheme }), [lang, setLang, theme, setTheme]);
+  const value = useMemo(
+    () => ({ lang, t: DICTS[lang], setLang, theme, setTheme }),
+    [lang, setLang, theme, setTheme],
+  );
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;
 }
 

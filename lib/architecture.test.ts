@@ -7,6 +7,7 @@ describe("architecture trace", () => {
     for (const e of ENTRIES) expect(SOCKETS.some((s) => TRACE[s].entries.includes(e))).toBe(true);
   });
   it("reaches every resource from some socket", () => {
-    for (const r of RESOURCES) expect(SOCKETS.some((s) => TRACE[s].resources.includes(r))).toBe(true);
+    for (const r of RESOURCES)
+      expect(SOCKETS.some((s) => TRACE[s].resources.includes(r))).toBe(true);
   });
 });

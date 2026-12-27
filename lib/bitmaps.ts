@@ -56,13 +56,18 @@ const BAYER = [
 ];
 
 /** Ordered (Bayer) dither for a strip `width` px wide: dense on the left, thinning to nothing. */
-export function dither(width: number, unit = 4, rows = 6): { d: string; viewBox: string; height: number } {
+export function dither(
+  width: number,
+  unit = 4,
+  rows = 6,
+): { d: string; viewBox: string; height: number } {
   const cols = Math.floor(width / unit);
   let d = "";
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
-      const density = Math.pow(1 - x / cols, 1.6) * (1 - y / (rows * 1.4));
-      if ((BAYER[y % 4][x % 4] + 0.5) / 16 < density) d += `M${x * unit} ${y * unit}h${unit}v${unit}h-${unit}z`;
+      const density = (1 - x / cols) ** 1.6 * (1 - y / (rows * 1.4));
+      if ((BAYER[y % 4][x % 4] + 0.5) / 16 < density)
+        d += `M${x * unit} ${y * unit}h${unit}v${unit}h-${unit}z`;
     }
   }
   return { d, viewBox: `0 0 ${cols * unit} ${rows * unit}`, height: rows * unit };

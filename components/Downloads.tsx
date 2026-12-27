@@ -27,10 +27,7 @@ export function Downloads() {
           </div>
           <a
             className="inline-link"
-            href={
-              "https://github.com/capybara-hq/clients/releases/tag/v" +
-              CLIENT_VERSION
-            }
+            href={`https://github.com/capybara-hq/clients/releases/tag/v${CLIENT_VERSION}`}
           >
             {lang === "zh" ? "版本说明" : "Release notes"} · v{CLIENT_VERSION}{" "}
             <Icon name="external" />
@@ -38,18 +35,14 @@ export function Downloads() {
         </div>
         <div className="dl-grid">
           {PLATFORMS.map((platform) => (
-            <div
-              className="dl-card"
-              key={platform.id}
-              data-live={platform.live}
-            >
+            <div className="dl-card" key={platform.id} data-live={platform.live}>
               <div className="dl-head">
                 <img
                   alt=""
                   width="24"
                   height="24"
                   data-os={platform.id}
-                  src={"/platform/" + PLATFORM_ICONS[platform.id] + ".svg"}
+                  src={`/platform/${PLATFORM_ICONS[platform.id]}.svg`}
                 />
                 <b>{d.platforms[platform.id]}</b>
                 {!platform.live && <span className="dl-soon">{d.soon}</span>}
@@ -66,9 +59,7 @@ export function Downloads() {
                           </span>
                         ))}
                       </span>
-                      {row.href && (
-                        <span className="dl-version">v{CLIENT_VERSION}</span>
-                      )}
+                      {row.href && <span className="dl-version">v{CLIENT_VERSION}</span>}
                       {row.href && <Icon name="download" />}
                     </>
                   );
